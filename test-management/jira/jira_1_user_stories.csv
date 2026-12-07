@@ -1,0 +1,174 @@
+Summary,Issue Type,Description,Priority,Labels,Labels
+"US_001 - As a new customer, I want to create an account with my personal details, so that I can place orders and track them later.",Story,"As a new customer, I want to create an account with my personal details, so that I can place orders and track them later.
+
+Acceptance criteria:
+1. Registration succeeds when all mandatory fields (first name, last name, email, telephone, password) are valid and the Privacy Policy is agreed.
+2. A confirmation message is shown and the customer is logged in after registration.
+3. An error is shown if the email is already registered.
+4. An error is shown if a mandatory field is empty or the password does not meet length rules.
+5. The Privacy Policy checkbox is required to submit the form.
+
+Requirement: Req_001",High,US_001,Req_001
+"US_002 - As a registered customer, I want to log in with my email and password, so that I can access my account and my order history.",Story,"As a registered customer, I want to log in with my email and password, so that I can access my account and my order history.
+
+Acceptance criteria:
+1. Login succeeds with a valid email and password and redirects to the account page.
+2. An error message is shown for a wrong password or an unregistered email.
+3. Repeated failed attempts temporarily block further login attempts.
+4. The customer can log out and the session ends.
+
+Requirement: Req_002",High,US_002,Req_002
+"US_003 - As a customer who forgot my password, I want to reset it by email, so that I can regain access to my account.",Story,"As a customer who forgot my password, I want to reset it by email, so that I can regain access to my account.
+
+Acceptance criteria:
+1. A reset link is sent to the email only if it belongs to a registered account.
+2. The reset link opens a page where a new password can be set.
+3. After resetting, the customer can log in with the new password and not the old one.
+4. An invalid or already used reset link shows an error message.
+
+Requirement: Req_002",High,US_003,Req_002
+"US_004 - As a shopper, I want to browse products by category, so that I can find items without knowing their exact names.",Story,"As a shopper, I want to browse products by category, so that I can find items without knowing their exact names.
+
+Acceptance criteria:
+1. Selecting a category (and sub-category) lists only the products that belong to it.
+2. Each product in the list shows its image, name, and price.
+3. Pagination or the items-per-page option works and keeps the same category.
+4. An empty category shows a clear 'no products' message.
+
+Requirement: Req_003",High,US_004,Req_003
+"US_005 - As a shopper, I want to search for products by keyword, so that I can quickly find what I need.",Story,"As a shopper, I want to search for products by keyword, so that I can quickly find what I need.
+
+Acceptance criteria:
+1. Searching a valid keyword returns the matching products.
+2. Searching a keyword with no match shows a 'no product matches' message.
+3. The search can be narrowed by category and can include the product description.
+4. Results can be sorted (e.g. by price or name) and the sort is applied correctly.
+
+Requirement: Req_003",High,US_005,Req_003
+"US_006 - As a shopper, I want to open a product page and see its details, so that I can decide whether to buy it.",Story,"As a shopper, I want to open a product page and see its details, so that I can decide whether to buy it.
+
+Acceptance criteria:
+1. The page shows the product name, price, description, image, availability, and available options.
+2. Mandatory product options (e.g. size or colour) must be selected before adding to the cart.
+3. The quantity field only accepts valid positive numbers.
+4. Reviews can be submitted only with the required fields filled in.
+
+Requirement: Req_004",Medium,US_006,Req_004
+"US_007 - As a shopper, I want to add products to my shopping cart, so that I can buy several items in one order.",Story,"As a shopper, I want to add products to my shopping cart, so that I can buy several items in one order.
+
+Acceptance criteria:
+1. Adding a product shows a success message and updates the cart item count and total.
+2. Adding the same product again increases its quantity.
+3. A product that is out of stock cannot be checked out.
+
+Requirement: Req_005",High,US_007,Req_005
+"US_008 - As a shopper, I want to update or remove items in my cart, so that I can correct my order before paying.",Story,"As a shopper, I want to update or remove items in my cart, so that I can correct my order before paying.
+
+Acceptance criteria:
+1. Changing the quantity updates the line total and the cart total.
+2. Removing an item deletes it from the cart and recalculates the total.
+3. An empty cart shows a message and the Checkout button is not available.
+4. Cart contents are kept after the customer logs in.
+
+Requirement: Req_005",High,US_008,Req_005
+"US_009 - As a shopper, I want to apply a coupon code in my cart, so that I can get a discount on my order.",Story,"As a shopper, I want to apply a coupon code in my cart, so that I can get a discount on my order.
+
+Acceptance criteria:
+1. A valid percentage coupon (e.g. SAVE10 = 10%) reduces the Sub-Total by that percentage; a fixed coupon reduces it by the fixed amount.
+2. An invalid code shows 'Coupon is either invalid, expired or reached its usage limit!' and the total does not change.
+3. An expired or not-yet-started coupon is rejected with the same message.
+4. A coupon whose 'uses per coupon' limit is reached is rejected.
+5. Only one coupon at a time: applying a second valid coupon replaces the first.
+6. The discount is shown as a separate line 'Coupon (CODE)' in the totals.
+
+Requirement: Req_006",Medium,US_009,Req_006
+"US_010 - As a shopper, I want to complete checkout as a guest or as a registered user, so that I can buy products in the way that suits me. (Split in tests: guest checkout TC_050/052/053, r",Story,"As a shopper, I want to complete checkout as a guest or as a registered user, so that I can buy products in the way that suits me. (Split in tests: guest checkout TC_050/052/053, registered checkout TC_051.)
+
+Acceptance criteria:
+1. Guest checkout requires first name, last name, e-mail, address 1, city, postcode, country and region (shipping address; payment address step is off by default in 4.0.2.3).
+2. A registered customer can choose a saved address instead of typing it.
+3. Missing or invalid fields show an error under each field and checkout does not continue.
+4. A shipping method (Flat Rate $5.00) and a payment method (Cash On Delivery) must be chosen; Terms & Conditions must be agreed when the store setting 'Checkout Terms' is set.
+5. The order summary shows products, quantities, Sub-Total, shipping, taxes (if any) and Total = sum of the lines.
+
+Requirement: Req_007",High,US_010,Req_007
+"US_011 - As a customer, I want to receive confirmation after placing an order, so that I know the order was recorded.",Story,"As a customer, I want to receive confirmation after placing an order, so that I know the order was recorded.
+
+Acceptance criteria:
+1. After Confirm Order the page 'Your order has been placed!' is shown (registered customers get a link to their order history).
+2. The cart is empty after the order.
+3. An e-mail with the order number, products, quantities and total is sent to the checkout e-mail (precondition: mail is configured in the environment).
+4. For registered customers the order appears once in Order History with status 'Pending' (store default). Guests have no order history.
+
+Requirement: Req_007",High,US_011,Req_007
+"US_012 - As a customer, I want to view my order history and order details, so that I can track what I bought and its status.",Story,"As a customer, I want to view my order history and order details, so that I can track what I bought and its status.
+
+Acceptance criteria:
+1. Order History lists only the logged-in customer's own orders with order ID, customer, number of products, status, total and date.
+2. Order details show products, quantities, prices, totals, shipping address, payment/shipping method and status history.
+3. Changing order_id in the URL to another customer's order shows 'Order could not be found!' and no data of that order.
+4. A visitor who is not logged in is redirected to the login page.
+5. A customer without orders sees 'You have not made any previous orders!'.
+
+Requirement: Req_008",High,US_012,Req_008
+"US_013 - As a customer, I want to manage my account details and address book, so that my information stays up to date.",Story,"As a customer, I want to manage my account details and address book, so that my information stays up to date.
+
+Acceptance criteria:
+1. The customer can edit personal details and the changes are saved and shown after saving.
+2. The customer can add, edit, and delete addresses, and the default address can be changed.
+3. The customer can change the password, and the new password works on the next login.
+4. Invalid input (e.g. wrong email format) is rejected with an error message.
+
+Requirement: Req_009",Medium,US_013,Req_009
+"US_014 - As an admin, I want to log in to the administration panel, so that I can manage the store securely.",Story,"As an admin, I want to log in to the administration panel, so that I can manage the store securely.
+
+Acceptance criteria:
+1. Login succeeds with valid admin credentials and opens the dashboard.
+2. Invalid credentials show an error message and do not open the dashboard.
+3. A customer account cannot log in to the admin panel.
+4. Admin pages cannot be opened by direct URL without being logged in.
+
+Requirement: Req_010",High,US_014,Req_010
+"US_015 - As an admin, I want to add, edit, and delete products, so that the catalogue always shows correct and up-to-date items.",Story,"As an admin, I want to add, edit, and delete products, so that the catalogue always shows correct and up-to-date items.
+
+Acceptance criteria:
+1. A new product with valid name, model, price, and category is saved and appears in the storefront.
+2. Mandatory fields (product name, meta title, model) are validated with error messages.
+3. Editing a product (price, quantity, status) is reflected in the storefront.
+4. A disabled or deleted product is no longer visible to customers.
+
+Requirement: Req_011",High,US_015,Req_011
+"US_016 - As an admin, I want to view and update customer orders, so that I can process them and keep customers informed.",Story,"As an admin, I want to view and update customer orders, so that I can process them and keep customers informed.
+
+Acceptance criteria:
+1. The admin can list, filter (by status, customer, date), and open orders.
+2. Changing the order status saves a history entry and can notify the customer.
+3. The order details match what the customer saw at checkout.
+
+Requirement: Req_012",High,US_016,Req_012
+"US_017 - As an admin, I want to manage customer accounts, so that I can support customers and control access.",Story,"As an admin, I want to manage customer accounts, so that I can support customers and control access.
+
+Acceptance criteria:
+1. The admin can search for and view customer accounts.
+2. The admin can edit customer details and enable or disable an account.
+3. A disabled customer cannot log in to the storefront.
+
+Requirement: Req_013",Medium,US_017,Req_013
+"US_018 - As an admin, I want to create and manage coupons, so that I can run promotions.",Story,"As an admin, I want to create and manage coupons, so that I can run promotions.
+
+Acceptance criteria:
+1. A coupon is created with a code, discount type and amount, validity dates, and usage limits.
+2. Duplicate coupon codes are rejected.
+3. The coupon works on the storefront only within its valid dates and limits.
+4. A disabled or deleted coupon cannot be used.
+
+Requirement: Req_014",Medium,US_018,Req_014
+"US_019 - As a store owner, I want to create admin users with limited permissions, so that each staff member can access only what they need.",Story,"As a store owner, I want to create admin users with limited permissions, so that each staff member can access only what they need.
+
+Acceptance criteria:
+1. The admin can create a user group and choose which pages the group can view and modify.
+2. A user in a limited group sees and can use only the permitted pages.
+3. Opening a non-permitted admin page by direct URL shows a permission error.
+4. The admin can disable or delete a user and that user can no longer log in.
+
+Requirement: Req_015",High,US_019,Req_015

@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Smoke suite: critical flows only (run first, before any regression) -->
+<suite name="OpenCart Smoke" verbose="1">
+  <listeners>
+    <listener class-name="opencart.base.ResultsListener"/>
+  </listeners>
+  <test name="Smoke">
+    <groups><run><include name="smoke"/></run></groups>
+    <packages><package name="opencart.tests"/></packages>
+  </test>
+</suite>

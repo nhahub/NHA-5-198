@@ -1,0 +1,1375 @@
+{
+  "info": {
+    "name": "OpenCart 4.0.2.3 - Storefront API (DEPI QA)",
+    "description": "API tests for the OpenCart storefront API (index.php?route=api/...). Run the folders in order: login saves api_token, later requests reuse it. Pre-conditions: API user 'Default' enabled, its key set, and the caller IP allowed (Admin > System > Users > API > IP Addresses). Test data: environment/test_data.sql.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Authentication (api/account/login)",
+      "item": [
+        {
+          "name": "API_001 Login with wrong API key",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/account/login",
+            "description": "Negative: invalid key must be rejected.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "Default",
+                  "type": "text"
+                },
+                {
+                  "key": "key",
+                  "value": "wrong-key",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Error 'Incorrect API Key' is returned\", () => pm.expect(body.error).to.eql(\"Warning: Incorrect API Key!\"));",
+                  "pm.test(\"No api_token is issued\", () => pm.expect(body.api_token).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_002 Login with empty username and key",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/account/login",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "key",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"An error is returned\", () => pm.expect(body.error).to.be.a(\"string\"));",
+                  "pm.test(\"No api_token is issued\", () => pm.expect(body.api_token).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_003 Login with valid API user and key",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/account/login",
+            "description": "Saves api_token to the environment for all next requests.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "{{api_username}}",
+                  "type": "text"
+                },
+                {
+                  "key": "key",
+                  "value": "{{api_key}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Success message\", () => pm.expect(body.success).to.eql(\"Success: API session successfully started!\"));",
+                  "pm.test(\"api_token is a 26-character string\", () => { pm.expect(body.api_token).to.be.a(\"string\"); pm.expect(body.api_token.length).to.eql(26); });",
+                  "pm.environment.set(\"api_token\", body.api_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_004 Call a protected endpoint without api_token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/cart",
+            "description": "Security: data must not be exposed. Also checks the error format (status code + JSON)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cart data is NOT returned without a token\", () => pm.expect(pm.response.text()).to.not.include('\"products\"'));",
+                  "pm.test(\"Unauthorised call returns 401/403\", () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));",
+                  "pm.test(\"Unauthorised call returns a JSON error\", () => { pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.include(\"application/json\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_005 Call with an invalid api_token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/cart&api_token=invalidtoken123",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cart data is NOT returned with a fake token\", () => pm.expect(pm.response.text()).to.not.include('\"products\"'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 Cart (api/sale/cart)",
+      "item": [
+        {
+          "name": "API_006 Add product to cart",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/cart.add&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "product_id",
+                  "value": "40",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "2",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Success message\", () => pm.expect(body.success).to.eql(\"Success: You have modified your shopping cart!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_007 Get cart contents",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/cart&api_token={{api_token}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Cart has 1 product: iPhone x 2\", () => { pm.expect(body.products.length).to.eql(1); pm.expect(body.products[0].name).to.eql(\"iPhone\"); pm.expect(body.products[0].quantity).to.eql(\"2\"); });",
+                  "pm.test(\"Schema: each product has cart_id, product_id, name, quantity, price, total\", () => {",
+                  "  body.products.forEach(p => [\"cart_id\",\"product_id\",\"name\",\"quantity\",\"price\",\"total\"].forEach(k => pm.expect(p).to.have.property(k)));",
+                  "});",
+                  "const money = t => parseFloat(t.replace(/[^0-9.\\-]/g, \"\"));",
+                  "pm.test(\"Line total = price x quantity\", () => { const p = body.products[0]; pm.expect(money(p.total)).to.be.closeTo(money(p.price) * parseInt(p.quantity), 0.01); });",
+                  "pm.test(\"Total = sum of all total lines (Sub-Total + taxes)\", () => {",
+                  "  const lines = body.totals.filter(t => t.title !== \"Total\").map(t => money(t.text));",
+                  "  pm.expect(money(body.totals.find(t => t.title === \"Total\").text)).to.be.closeTo(lines.reduce((a, b) => a + b, 0), 0.01);",
+                  "});",
+                  "pm.environment.set(\"cart_id\", body.products[0].cart_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_008 Update quantity (cart.edit)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/cart.edit&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "key",
+                  "value": "{{cart_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "3",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Success message\", () => pm.expect(body.success).to.include(\"modified your shopping cart\"));",
+                  "pm.sendRequest(pm.environment.get(\"base_url\") + \"/index.php?route=api/sale/cart&api_token=\" + pm.environment.get(\"api_token\"), (e, r) => {",
+                  "  pm.test(\"Quantity is now 3\", () => pm.expect(r.json().products[0].quantity).to.eql(\"3\"));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_009 Add a product that does not exist",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/cart.add&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "product_id",
+                  "value": "999999",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Error 'Product could not be found'\", () => pm.expect(body.error.warning).to.eql(\"Warning: Product could not be found!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_010 Add a product without its mandatory options",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/cart.add&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "product_id",
+                  "value": "42",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "2",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"An error per mandatory option (9)\", () => pm.expect(Object.keys(body.error).length).to.eql(9));",
+                  "pm.test(\"Radio option error text\", () => pm.expect(body.error.option_218).to.eql(\"Radio required!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_011 Add a product with quantity 0",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/cart.add&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "product_id",
+                  "value": "33",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "0",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Quantity 0 is rejected with an error (not a success message)\", () => { pm.expect(body.success).to.be.undefined; pm.expect(body.error).to.not.be.undefined; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_012 Remove product from cart",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/cart.remove&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "key",
+                  "value": "{{cart_id}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Success message\", () => pm.expect(body.success).to.include(\"modified your shopping cart\"));",
+                  "pm.sendRequest(pm.environment.get(\"base_url\") + \"/index.php?route=api/sale/cart&api_token=\" + pm.environment.get(\"api_token\"), (e, r) => {",
+                  "  pm.test(\"iPhone no longer in cart\", () => pm.expect(r.json().products.map(p => p.product_id)).to.not.include(\"40\"));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 Coupons (api/sale/coupon)",
+      "item": [
+        {
+          "name": "API_013 Prepare: add iPhone x1",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/cart.add&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "product_id",
+                  "value": "40",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Product added\", () => pm.expect(body.success).to.not.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_014 Apply invalid coupon",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/coupon&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "coupon",
+                  "value": "INVALID123",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Invalid coupon is rejected\", () => pm.expect(body.error).to.include(\"Coupon is either invalid, expired or reached\"));",
+                  "pm.test(\"Error text is the same as on the storefront ('its usage limit')\", () => pm.expect(body.error).to.eql(\"Warning: Coupon is either invalid, expired or reached its usage limit!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_015 Apply expired coupon",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/coupon&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "coupon",
+                  "value": "EXPIRED10",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Expired coupon is rejected\", () => pm.expect(body.error).to.include(\"invalid, expired\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_016 Apply future coupon (not started)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/coupon&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "coupon",
+                  "value": "FUTURE10",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Coupon that has not started is rejected\", () => pm.expect(body.error).to.include(\"invalid, expired\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_017 Apply valid coupon",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/coupon&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "coupon",
+                  "value": "SAVE10",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Valid coupon accepted\", () => pm.expect(body.success).to.eql(\"Success: Your coupon discount has been applied!\"));",
+                  "pm.sendRequest(pm.environment.get(\"base_url\") + \"/index.php?route=api/sale/cart&api_token=\" + pm.environment.get(\"api_token\"), (e, r) => {",
+                  "  const line = r.json().totals.find(t => t.title.startsWith(\"Coupon\"));",
+                  "  pm.test(\"Cart totals contain a 'Coupon (SAVE10)' line of -10.10 (10% of 101.00)\", () => { pm.expect(line).to.not.be.undefined; pm.expect(parseFloat(line.text.replace(/[^0-9.\\-]/g, \"\"))).to.eql(-10.10); });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 Customer & addresses",
+      "item": [
+        {
+          "name": "API_018 Set customer with invalid e-mail",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/customer&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "customer_id",
+                  "value": "0",
+                  "type": "text"
+                },
+                {
+                  "key": "customer_group_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "Api",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "bad@",
+                  "type": "text"
+                },
+                {
+                  "key": "telephone",
+                  "value": "0100000000",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"E-mail validation error\", () => pm.expect(body.error.email).to.eql(\"E-Mail Address does not appear to be valid!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_019 Set customer (guest) with valid data",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/customer&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "customer_id",
+                  "value": "0",
+                  "type": "text"
+                },
+                {
+                  "key": "customer_group_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "Api",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "{{customer_email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "telephone",
+                  "value": "0100000000",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"customer_email\", \"api.\" + Date.now() + \"@testmail.com\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Customer set\", () => pm.expect(body.success).to.eql(\"You have successfully modified customers\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_020 Shipping address with all fields empty",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/shipping_address&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "shipping_address_id",
+                  "value": "0",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "address_1",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "country_id",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "zone_id",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Six validation errors\", () => pm.expect(Object.keys(body.error)).to.have.members([\"firstname\",\"lastname\",\"address_1\",\"city\",\"country\",\"zone\"]));",
+                  "pm.test(\"City rule matches the storefront (2-128 characters)\", () => pm.expect(body.error.city).to.eql(\"City must be between 2 and 128 characters!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_021 Shipping address without the optional shipping_address_id",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/shipping_address&api_token={{api_token}}",
+            "description": "The field is optional for a new address; the response must stay clean JSON.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "firstname",
+                  "value": "Api",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "address_1",
+                  "value": "12 Test Street",
+                  "type": "text"
+                },
+                {
+                  "key": "address_2",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Alexandria",
+                  "type": "text"
+                },
+                {
+                  "key": "postcode",
+                  "value": "21500",
+                  "type": "text"
+                },
+                {
+                  "key": "country_id",
+                  "value": "63",
+                  "type": "text"
+                },
+                {
+                  "key": "zone_id",
+                  "value": "1006",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Success message\", () => pm.expect(pm.response.text()).to.include(\"Shipping address has been set\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_022 Shipping address (valid)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/shipping_address&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "shipping_address_id",
+                  "value": "0",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "Api",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "address_1",
+                  "value": "12 Test Street",
+                  "type": "text"
+                },
+                {
+                  "key": "address_2",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Alexandria",
+                  "type": "text"
+                },
+                {
+                  "key": "postcode",
+                  "value": "21500",
+                  "type": "text"
+                },
+                {
+                  "key": "country_id",
+                  "value": "63",
+                  "type": "text"
+                },
+                {
+                  "key": "zone_id",
+                  "value": "1006",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Success message\", () => pm.expect(body.success).to.eql(\"Success: Shipping address has been set!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_023 Payment address (valid)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/payment_address&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "payment_address_id",
+                  "value": "0",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "Api",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "address_1",
+                  "value": "12 Test Street",
+                  "type": "text"
+                },
+                {
+                  "key": "address_2",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Alexandria",
+                  "type": "text"
+                },
+                {
+                  "key": "postcode",
+                  "value": "21500",
+                  "type": "text"
+                },
+                {
+                  "key": "country_id",
+                  "value": "63",
+                  "type": "text"
+                },
+                {
+                  "key": "zone_id",
+                  "value": "1006",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Success message\", () => pm.expect(body.success).to.eql(\"Success: Payment address has been set!\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 Shipping & payment methods",
+      "item": [
+        {
+          "name": "API_024 Save shipping method before listing methods",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/shipping_method.save&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "shipping_method",
+                  "value": "flat.flat",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Rejected: methods must be loaded first\", () => pm.expect(body.error).to.not.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_025 List shipping methods",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/shipping_method&api_token={{api_token}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Flat Rate is available at $5.00\", () => { const q = body.shipping_methods.flat.quote.flat; pm.expect(q.code).to.eql(\"flat.flat\"); pm.expect(q.cost).to.eql(\"5.00\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_026 Save shipping method",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/shipping_method.save&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "shipping_method",
+                  "value": "flat.flat",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Success message\", () => pm.expect(body.success).to.eql(\"Success: Shipping method has been set!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_027 List payment methods",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/payment_method&api_token={{api_token}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Cash On Delivery is available\", () => pm.expect(body.payment_methods.cod.option.cod.code).to.eql(\"cod.cod\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_028 Save an unknown payment method",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/payment_method.save&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "payment_method",
+                  "value": "paypal.paypal",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Unknown method rejected\", () => pm.expect(body.error).to.eql(\"Warning: Payment method required!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_029 Save payment method",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/payment_method.save&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "payment_method",
+                  "value": "cod.cod",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Success message\", () => pm.expect(body.success).to.eql(\"Success: Payment method has been set!\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 Order",
+      "item": [
+        {
+          "name": "API_030 Confirm order",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/order.confirm&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"Order created with a numeric order_id\", () => { pm.expect(body.order_id).to.be.a(\"number\"); pm.expect(body.success).to.eql(\"Success: You have modified orders!\"); });",
+                  "pm.environment.set(\"order_id\", body.order_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API_031 Confirm again in the same API session",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/index.php?route=api/sale/order.confirm&api_token={{api_token}}",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is valid JSON (no PHP notices/HTML mixed in)\", () => { pm.expect(() => JSON.parse(pm.response.text())).to.not.throw(); });",
+                  "pm.test(\"Response time < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "",
+                  "const body = JSON.parse(pm.response.text());",
+                  "",
+                  "pm.test(\"No duplicate order: the same order_id is updated\", () => pm.expect(body.order_id).to.eql(pm.environment.get(\"order_id\")));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1998 @@
+Summary,Issue Type,Description,Priority,Labels,Labels,Labels
+TC_001 - Register with valid details,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Email is not registered. Customer is logged out.
+
+*Steps:*
+1. Open the storefront
+2. Click My Account > Register
+3. Fill in all mandatory fields
+4. Tick the Privacy Policy checkbox
+5. Click Continue
+
+*Test data:*
+First name: John
+Last name: Smith
+Email: john.smith01@testmail.com
+Password: Test@1234
+(Telephone and Confirm Password are not on the 4.0.2.3 register form by default - see SIQ_001)
+
+*Expected result:* Redirect to 'Your Account Has Been Created!' page, the customer is logged in (Logout link shown) and a row is created in oc_customer.
+
+*Actual result (Cycle_1):* Telephone and Confirm Password fields: NOT shown on the form (OpenCart 4.0.2.3 default); Redirected to success page: 'Your Account Has Been Created!'; Logout link visible -> customer is logged in; Customer row created in oc_customer
+*Status:* Passed",High,test-case,Req_001,passed
+TC_002 - Register with an already registered email,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* An account exists with email john.smith01@testmail.com.
+
+*Steps:*
+1. Open the Register page
+2. Fill in valid details using the existing email
+3. Tick the Privacy Policy checkbox
+4. Click Continue
+
+*Test data:*
+Email: john.smith01@testmail.com
+Other fields: valid values
+
+*Expected result:* Warning 'Warning: E-Mail Address is already registered!' is shown. No new account is created (1 row with this e-mail in oc_customer).
+
+*Actual result (Cycle_1):* Alert: 'Warning: E-Mail Address is already registered!'; Accounts with this e-mail in DB: 1
+*Status:* Passed",High,test-case,Req_001,passed
+TC_003 - Register with all mandatory fields empty,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Customer is logged out.
+
+*Steps:*
+1. Open the Register page
+2. Leave all fields empty
+3. Tick the Privacy Policy checkbox
+4. Click Continue
+
+*Test data:*
+All fields empty
+
+*Expected result:* Errors under each field: 'First Name must be between 1 and 32 characters!', 'Last Name must be between 1 and 32 characters!', 'E-Mail Address does not appear to be valid!', 'Password must be between 4 and 20 characters!'. Form is not submitted.
+
+*Actual result (Cycle_1):* Field errors: First Name must be between 1 and 32 characters!; Last Name must be between 1 and 32 characters!; E-Mail Address does not appear to be valid!; Password must be between 4 and 20 characters!
+*Status:* Passed",High,test-case,Req_001,passed
+TC_004 - Register with a password that is too short,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Customer is logged out.
+
+*Steps:*
+1. Open the Register page
+2. Fill valid details but enter a very short password and the same confirmation
+3. Tick the Privacy Policy checkbox
+4. Click Continue
+
+*Test data:*
+Password: 123
+Other fields: valid values
+
+*Expected result:* Error 'Password must be between 4 and 20 characters!' and the account is not created.
+
+*Actual result (Cycle_1):* Error: 'Password must be between 4 and 20 characters!'
+*Status:* Passed",Medium,test-case,Req_001,passed
+TC_005 - Register with a password that is too long,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Customer is logged out.
+
+*Steps:*
+1. Open the Register page
+2. Fill valid details but enter a password longer than the allowed maximum
+3. Tick the Privacy Policy checkbox
+4. Click Continue
+
+*Test data:*
+Password: 25 characters (e.g. Test@1234Test@1234Test@12)
+Other fields: valid values
+
+*Expected result:* Error 'Password must be between 4 and 20 characters!' and the account is not created.
+
+*Actual result (Cycle_1):* Field errors: none; account created in DB: yes; page: account/success
+*Status:* Failed",Low,test-case,Req_001,failed
+TC_006 - Register with an invalid email format,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Customer is logged out.
+
+*Steps:*
+1. Open the Register page
+2. Fill valid details but enter an invalid email
+3. Tick the Privacy Policy checkbox
+4. Click Continue
+
+*Test data:*
+Email: john.smith@
+
+*Expected result:* An invalid email error is shown and the account is not created.
+
+*Actual result (Cycle_1):* Server error: none; browser validation: 'Please enter a part following '@'. 'john.smith@' is incomplete.'
+*Status:* Passed",Medium,test-case,Req_001,passed
+TC_007 - Register without agreeing to the Privacy Policy,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Customer is logged out.
+
+*Steps:*
+1. Open the Register page
+2. Fill in all mandatory fields with valid data
+3. Leave the Privacy Policy checkbox unticked
+4. Click Continue
+
+*Test data:*
+Valid details; Privacy Policy: unchecked
+
+*Expected result:* Warning 'Warning: You must agree to the Privacy Policy!' is shown and no account is created.
+
+*Actual result (Cycle_1):* Alert: 'Warning: You must agree to the Privacy Policy!'
+*Status:* Passed",High,test-case,Req_001,passed
+TC_008 - Login with valid credentials,Task,"*Scenario:* Login (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Customer account exists and is enabled.
+
+*Steps:*
+1. Click My Account > Login
+2. Enter the registered email and password
+3. Click Login
+
+*Test data:*
+Email: john.smith01@testmail.com
+Password: Test@1234
+
+*Expected result:* Login succeeds and the My Account page is displayed.
+
+*Actual result (Cycle_1):* Redirected to My Account, customer_token in URL: true
+*Status:* Passed",High,test-case,Req_002,passed
+TC_009 - Login with a wrong password,Task,"*Scenario:* Login (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Customer account exists.
+
+*Steps:*
+1. Open the Login page
+2. Enter the registered email and a wrong password
+3. Click Login
+
+*Test data:*
+Email: john.smith01@testmail.com
+Password: WrongPass1!
+
+*Expected result:* Warning 'Warning: No match for E-Mail Address and/or Password.' Customer stays on the login page.
+
+*Actual result (Cycle_1):* Alert: 'Warning: No match for E-Mail Address and/or Password.'
+*Status:* Passed",High,test-case,Req_002,passed
+TC_010 - Login with an unregistered email,Task,"*Scenario:* Login (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Email is not registered.
+
+*Steps:*
+1. Open the Login page
+2. Enter an unregistered email and any password
+3. Click Login
+
+*Test data:*
+Email: nobody.here@testmail.com
+Password: Test@1234
+
+*Expected result:* An error message is shown. Customer stays logged out.
+
+*Actual result (Cycle_1):* Alert: 'Warning: No match for E-Mail Address and/or Password.'
+*Status:* Passed",High,test-case,Req_002,passed
+TC_011 - Login blocked after repeated failed attempts,Task,"*Scenario:* Login (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Customer account exists. Login attempt limit is configured (default is 5).
+
+*Steps:*
+1. Open the Login page
+2. Enter the registered email with a wrong password and click Login
+3. Repeat until the attempt limit is exceeded
+4. Enter the correct password and click Login
+
+*Test data:*
+Email: john.smith01@testmail.com
+Wrong password: WrongPass1! (6 consecutive attempts)
+Then correct password: Test@1234
+
+*Expected result:* After 5 failed attempts the message 'Warning: Your account has exceeded allowed number of login attempts. Please try again in 1 hour.' is shown; the correct password is refused during the block and NO logged-in session is created.
+
+*Actual result (Cycle_1):* Limit=5. Wrong password after the limit -> 'Warning: No match for E-Mail Address and/or Password.'; Correct password during block -> 'Warning: Your account has exceeded allowed number of login attempts. Please try again in 1 hour.'; Session after the refused login: customer IS logged in (Logout link shown)
+*Status:* Failed",High,test-case,Req_002,failed
+TC_012 - Logout ends the session,Task,"*Scenario:* Login (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Customer is logged in.
+
+*Steps:*
+1. Click My Account > Logout
+2. Click Continue on the logout page
+3. Press the browser Back button or open the My Account URL directly
+
+*Test data:*
+N/A
+
+*Expected result:* A logout confirmation is shown. The account page is not accessible and the login page is shown instead.
+
+*Actual result (Cycle_1):* Logout page heading: 'Account Logout'; Opening My Account URL again -> account/login
+*Status:* Passed",High,test-case,Req_002,passed
+TC_013 - Login with empty email and password,Task,"*Scenario:* Login (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Customer is logged out.
+
+*Steps:*
+1. Open the Login page
+2. Leave email and password empty
+3. Click Login
+
+*Test data:*
+Email: (empty)
+Password: (empty)
+
+*Expected result:* An error message is shown and the customer is not logged in.
+
+*Actual result (Cycle_1):* Alert: 'Warning: No match for E-Mail Address and/or Password.'
+*Status:* Passed",Medium,test-case,Req_002,passed
+TC_014 - Request reset link with a registered email,Task,"*Scenario:* Forgot Password (US_003)
+*Requirement:* Req_002
+
+*Preconditions:* Customer account exists. Email inbox is accessible.
+
+*Steps:*
+1. Open the Login page and click Forgotten Password
+2. Enter the registered email
+3. Click Continue
+4. Open the inbox
+
+*Test data:*
+Email: john.smith01@testmail.com
+
+*Expected result:* A message says a reset link was sent to the e-mail address, and the e-mail 'Password reset request' with a reset link arrives in the inbox (mail catcher).
+
+*Actual result (Cycle_1):* Message: 'Success: Your password has been successfully updated.'; E-mail received: 'Your Store - Password reset request', contains reset link: yes
+*Status:* Failed",High,test-case,Req_002,failed
+TC_015 - Request reset link with an unregistered email,Task,"*Scenario:* Forgot Password (US_003)
+*Requirement:* Req_002
+
+*Preconditions:* Email is not registered.
+
+*Steps:*
+1. Open the Forgotten Password page
+2. Enter an unregistered email
+3. Click Continue
+4. Check the inbox
+
+*Test data:*
+Email: nobody.here@testmail.com
+
+*Expected result:* An error message is shown and no reset email is sent.
+
+*Actual result (Cycle_1):* Alert: 'Warning: The E-Mail Address was not found in our records!'; e-mails sent to that address: 0
+*Status:* Passed",High,test-case,Req_002,passed
+TC_016 - Reset link opens the new password page,Task,"*Scenario:* Forgot Password (US_003)
+*Requirement:* Req_002
+
+*Preconditions:* Reset email has been received.
+
+*Steps:*
+1. Open the reset link from the email
+
+*Test data:*
+Valid reset link
+
+*Expected result:* A page with new password and confirm password fields is displayed.
+
+*Actual result (Cycle_1):* reset page 'Forgot Your Password?' with password + confirm fields: true
+*Status:* Passed",High,test-case,Req_002,passed
+TC_017 - Login with the new password after reset,Task,"*Scenario:* Forgot Password (US_003)
+*Requirement:* Req_002
+
+*Preconditions:* Reset page is open from a valid link.
+
+*Steps:*
+1. Enter and confirm the new password and submit
+2. Log in with the new password
+3. Log out and log in with the old password
+
+*Test data:*
+New password: NewPass@5678
+Old password: Test@1234
+
+*Expected result:* Login with the new password succeeds. Login with the old password fails with an error.
+
+*Actual result (Cycle_1):* password updated, redirected to login; new password login OK; old password -> 'Warning: No match for E-Mail Address and/or Password.'
+*Status:* Passed",High,test-case,Req_002,passed
+TC_018 - Open an invalid reset link,Task,"*Scenario:* Forgot Password (US_003)
+*Requirement:* Req_002
+
+*Preconditions:* None.
+
+*Steps:*
+1. Take a valid reset link and change part of its code
+2. Open the modified link
+
+*Test data:*
+Reset link with a tampered code
+
+*Expected result:* An error message is shown and the password cannot be changed.
+
+*Actual result (Cycle_1):* Tampered code -> page account/login, message 'Password reset code is invalid or was used previously!'
+*Status:* Passed",Medium,test-case,Req_002,passed
+TC_019 - Reuse an already used reset link,Task,"*Scenario:* Forgot Password (US_003)
+*Requirement:* Req_002
+
+*Preconditions:* Password was already reset using the link.
+
+*Steps:*
+1. Open the same reset link again
+
+*Test data:*
+Previously used reset link
+
+*Expected result:* An error message is shown and the password cannot be changed.
+
+*Actual result (Cycle_1):* reused link -> 'Password reset code is invalid or was used previously!'
+*Status:* Passed",Medium,test-case,Req_002,passed
+TC_020 - List products of a category,Task,"*Scenario:* Browse Products (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Store has demo data (categories with products).
+
+*Steps:*
+1. Open the storefront
+2. Select a category from the menu
+
+*Test data:*
+Category: Laptops & Notebooks
+
+*Expected result:* Only products belonging to the selected category are listed.
+
+*Actual result (Cycle_1):* Listed 5 products: HP LP3065, MacBook, MacBook Air, MacBook Pro, Sony VAIO
+*Status:* Passed",High,test-case,Req_003,passed
+TC_021 - List products of a sub-category,Task,"*Scenario:* Browse Products (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Category has sub-categories.
+
+*Steps:*
+1. Hover over a category and select a sub-category
+
+*Test data:*
+Category: Desktops > Mac
+
+*Expected result:* Only products of the sub-category are listed.
+
+*Actual result (Cycle_1):* Desktops > Mac lists: iMac
+*Status:* Passed",Medium,test-case,Req_003,passed
+"TC_022 - Product list shows image, name and price",Task,"*Scenario:* Browse Products (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* A category with products is open.
+
+*Steps:*
+1. Open a category
+2. Check each product in the list
+
+*Test data:*
+Category: Desktops
+
+*Expected result:* Every product shows an image, a name and a price.
+
+*Actual result (Cycle_1):* 10 products checked on page 1 of Desktops, products missing image/name/price: 0
+*Status:* Passed",Medium,test-case,Req_003,passed
+TC_023 - Items per page and pagination keep the category,Task,"*Scenario:* Browse Products (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* A category with more products than one page holds.
+
+*Steps:*
+1. Open the category
+2. Change the Show option to a smaller value
+3. Go to page 2 using pagination
+
+*Test data:*
+Show: 10 per page (or lowest option)
+
+*Expected result:* The list changes according to the page size, page 2 shows more products and all are from the same category.
+
+*Actual result (Cycle_1):* Show 10: page 1 = 10 products, page 2 = 2 products
+*Status:* Passed",Medium,test-case,Req_003,passed
+TC_024 - Empty category,Task,"*Scenario:* Browse Products (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* A category with no products (or all products disabled) exists.
+
+*Steps:*
+1. Open the empty category
+
+*Test data:*
+Category without products
+
+*Expected result:* A clear message stating there are no products in the category is displayed.
+
+*Actual result (Cycle_1):* Software category shows: 'There are no products to list in this category.'
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_025 - Search with a valid keyword,Task,"*Scenario:* Search Products (US_005)
+*Requirement:* Req_003
+
+*Preconditions:* Store has demo data.
+
+*Steps:*
+1. Type a keyword in the search box
+2. Click the search button
+
+*Test data:*
+Keyword: iPhone
+
+*Expected result:* Products matching the keyword are listed.
+
+*Actual result (Cycle_1):* Results: [iPhone]
+*Status:* Passed",High,test-case,Req_003,passed
+TC_026 - Search with a keyword that has no match,Task,"*Scenario:* Search Products (US_005)
+*Requirement:* Req_003
+
+*Preconditions:* None.
+
+*Steps:*
+1. Type a nonsense keyword in the search box
+2. Click the search button
+
+*Test data:*
+Keyword: zzqxw123
+
+*Expected result:* A message stating no product matches the search criteria is shown.
+
+*Actual result (Cycle_1):* Message shown: 'There is no product that matches the search criteria.'
+*Status:* Passed",High,test-case,Req_003,passed
+TC_027 - Narrow search by category,Task,"*Scenario:* Search Products (US_005)
+*Requirement:* Req_003
+
+*Preconditions:* Keyword matches products in more than one category.
+
+*Steps:*
+1. Open the search page
+2. Enter the keyword and choose a category from the list
+3. Click Search
+
+*Test data:*
+Keyword: mac
+Category: Desktops
+
+*Expected result:* Only matching products from the selected category are shown.
+
+*Actual result (Cycle_1):* 'mac' all categories: [iMac, MacBook, MacBook Air, MacBook Pro]; Desktops only: [MacBook, MacBook Air]
+*Status:* Passed",Medium,test-case,Req_003,passed
+TC_028 - Search in product descriptions,Task,"*Scenario:* Search Products (US_005)
+*Requirement:* Req_003
+
+*Preconditions:* A word exists only in some product's description, not in its name.
+
+*Steps:*
+1. Open the search page
+2. Search the keyword without the description option
+3. Search again with the description option ticked
+
+*Test data:*
+Keyword: a word found only in a product description
+
+*Expected result:* Without the option there is no match for that product; with the option it appears in the results.
+
+*Actual result (Cycle_1):* 'Bluetooth' without description option: 0 results; with option: [HTC Touch HD, Palm Treo Pro, Samsung Galaxy Tab 10.1]
+*Status:* Passed",Medium,test-case,Req_003,passed
+TC_029 - Sort search results by price,Task,"*Scenario:* Search Products (US_005)
+*Requirement:* Req_003
+
+*Preconditions:* Search returns several products.
+
+*Steps:*
+1. Search a keyword with several results
+2. Select Sort By: Price (Low > High)
+3. Select Sort By: Price (High > Low)
+
+*Test data:*
+Keyword: mac
+
+*Expected result:* Results are ordered by ascending price and then descending price respectively.
+
+*Actual result (Cycle_1):* Low>High: [122.0, 602.0, 1202.0, 2000.0]; High>Low: [2000.0, 1202.0, 602.0, 122.0]
+*Status:* Passed",Medium,test-case,Req_003,passed
+TC_030 - Sort search results by name,Task,"*Scenario:* Search Products (US_005)
+*Requirement:* Req_003
+
+*Preconditions:* Search returns several products.
+
+*Steps:*
+1. Search a keyword with several results
+2. Select Sort By: Name (A - Z)
+3. Select Sort By: Name (Z - A)
+
+*Test data:*
+Keyword: mac
+
+*Expected result:* Results are ordered alphabetically and then in reverse alphabetical order.
+
+*Actual result (Cycle_1):* A-Z: [iMac, MacBook, MacBook Air, MacBook Pro]; Z-A: [MacBook Pro, MacBook Air, MacBook, iMac]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_031 - View product details,Task,"*Scenario:* Product Details (US_006)
+*Requirement:* Req_004
+
+*Preconditions:* A product with options exists.
+
+*Steps:*
+1. Open a product from the list
+
+*Test data:*
+Product: Apple Cinema 30""
+
+*Expected result:* The page shows name, price, description, image, availability and available options.
+
+*Actual result (Cycle_1):* name: true; price: true; description: true; image: true; availability: true; options: true
+*Status:* Passed",High,test-case,Req_004,passed
+TC_032 - Add to cart without a mandatory option,Task,"*Scenario:* Product Details (US_006)
+*Requirement:* Req_004
+
+*Preconditions:* Product has mandatory options.
+
+*Steps:*
+1. Open the product page
+2. Leave the mandatory options empty
+3. Click Add to Cart
+
+*Test data:*
+Product: Apple Cinema 30""; options not selected
+
+*Expected result:* An error is shown for each mandatory option and the product is not added to the cart.
+
+*Actual result (Cycle_1):* Errors for the empty mandatory options: [Radio required!, Checkbox required!, Select required!, Textarea required!, File required!] (Text, Date, Time, Date&Time have default values); header cart: '0 item(s) - $0.00'
+*Status:* Passed",High,test-case,Req_004,passed
+TC_033 - Quantity of zero or negative,Task,"*Scenario:* Product Details (US_006)
+*Requirement:* Req_004
+
+*Preconditions:* A product page is open.
+
+*Steps:*
+1. Enter an invalid quantity
+2. Click Add to Cart
+3. Open the cart
+
+*Test data:*
+Quantity: 0, then -2
+
+*Expected result:* Invalid quantity is not accepted and the cart is not updated with it.
+
+*Actual result (Cycle_1):* qty '0': alert 'Success: You have added iPhone to your shopping cart!', quantity in cart = 0; qty '-2': alert 'Success: You have added iPhone to your shopping cart!', quantity in cart = 0;
+*Status:* Failed",Medium,test-case,Req_004,failed
+TC_034 - Quantity with non-numeric text,Task,"*Scenario:* Product Details (US_006)
+*Requirement:* Req_004
+
+*Preconditions:* A product page is open.
+
+*Steps:*
+1. Enter text in the quantity field
+2. Click Add to Cart
+3. Open the cart
+
+*Test data:*
+Quantity: abc, then @#
+
+*Expected result:* Invalid quantity is not accepted and the cart is not updated with it.
+
+*Actual result (Cycle_1):* qty 'abc': alert 'Success: You have added iPhone to your shopping cart!', quantity in cart = 0; qty '@#': alert 'Success: You have added iPhone to your shopping cart!', quantity in cart = 0;
+*Status:* Failed",Medium,test-case,Req_004,failed
+TC_035 - Submit a review with all required fields,Task,"*Scenario:* Product Details (US_006)
+*Requirement:* Req_004
+
+*Preconditions:* A product page is open.
+
+*Steps:*
+1. Open the Reviews tab
+2. Enter name, review text and select a rating
+3. Click Continue
+
+*Test data:*
+Name: John
+Review: Very good product and fast delivery.
+Rating: 4 stars
+
+*Expected result:* A success message is shown that the review was submitted.
+
+*Actual result (Cycle_1):* Message on page: 'none'; review saved in DB: no (server answers 'Error: Could not load model ...Product\Product!' - see browser DevTools > Network)
+*Status:* Failed",Medium,test-case,Req_004,failed
+TC_036 - Submit a review with missing fields,Task,"*Scenario:* Product Details (US_006)
+*Requirement:* Req_004
+
+*Preconditions:* A product page is open.
+
+*Steps:*
+1. Open the Reviews tab
+2. Leave the name, text and rating empty
+3. Click Continue
+
+*Test data:*
+All review fields empty
+
+*Expected result:* Errors are shown for the missing fields and no review is submitted.
+
+*Actual result (Cycle_1):* Field errors shown: none
+*Status:* Failed",Medium,test-case,Req_004,failed
+TC_037 - Add a product to the cart,Task,"*Scenario:* Add to Cart (US_007)
+*Requirement:* Req_005
+
+*Preconditions:* Cart is empty.
+
+*Steps:*
+1. Open a product page
+2. Click Add to Cart
+3. Check the message and the cart summary
+
+*Test data:*
+Product: iPhone, Qty: 1
+
+*Expected result:* A success message is shown and the cart item count and total are updated.
+
+*Actual result (Cycle_1):* Alert: 'Success: You have added iPhone to your shopping cart!'; header cart: '1 item(s) - $123.20'
+*Status:* Passed",High,test-case,Req_005,passed
+TC_038 - Add the same product twice,Task,"*Scenario:* Add to Cart (US_007)
+*Requirement:* Req_005
+
+*Preconditions:* The product is already in the cart with quantity 1.
+
+*Steps:*
+1. Open the same product page
+2. Click Add to Cart again
+3. Open the cart
+
+*Test data:*
+Product: iPhone, Qty: 1 (twice)
+
+*Expected result:* The cart has one line for the product with quantity 2 and the total is doubled.
+
+*Actual result (Cycle_1):* Cart lines: 1; quantity: 2; unit price 123.2 x 2 = 246.4 but line total shows 244.4
+*Status:* Failed",High,test-case,Req_005,failed
+TC_039 - Checkout with an out-of-stock product,Task,"*Scenario:* Add to Cart (US_007)
+*Requirement:* Req_005
+
+*Preconditions:* A product with zero stock exists and stock checkout is not allowed.
+
+*Steps:*
+1. Add the out-of-stock product to the cart
+2. Open the cart
+3. Click Checkout
+
+*Test data:*
+Product with quantity 0 in stock
+
+*Expected result:* The cart marks the product as unavailable and checkout is not allowed.
+
+*Actual result (Cycle_1):* Cart marks product with ***: true; warning shown: false; clicking Checkout -> checkout/cart
+*Status:* Passed",High,test-case,Req_005,passed
+TC_040 - Change quantity in the cart,Task,"*Scenario:* Update Cart (US_008)
+*Requirement:* Req_005
+
+*Preconditions:* Cart has one product with quantity 1.
+
+*Steps:*
+1. Open the cart
+2. Change the quantity
+3. Click Update
+
+*Test data:*
+Quantity: 1 > 3
+
+*Expected result:* The line total and the cart total are recalculated for quantity 3.
+
+*Actual result (Cycle_1):* Qty 3; Sub-Total (ex tax) 303.0 = 3 x 101.00; line total 365.6 but unit 123.2 x 3 = 369.6; cart Total 369.6
+*Status:* Failed",High,test-case,Req_005,failed
+TC_041 - Remove an item from the cart,Task,"*Scenario:* Update Cart (US_008)
+*Requirement:* Req_005
+
+*Preconditions:* Cart has at least two different products.
+
+*Steps:*
+1. Open the cart
+2. Click Remove on one product
+
+*Test data:*
+Cart with 2 products
+
+*Expected result:* The product disappears from the cart and the total is recalculated.
+
+*Actual result (Cycle_1):* Before: [iPhone, MacBook]; after removing 'iPhone': [MacBook]; Sub-Total 500.0 (= MacBook 500.00 ex tax)
+*Status:* Passed",High,test-case,Req_005,passed
+TC_042 - Empty cart,Task,"*Scenario:* Update Cart (US_008)
+*Requirement:* Req_005
+
+*Preconditions:* Cart has one product.
+
+*Steps:*
+1. Open the cart
+2. Remove all products
+
+*Test data:*
+N/A
+
+*Expected result:* A message that the cart is empty is shown and the Checkout button is not available.
+
+*Actual result (Cycle_1):* Message 'Your shopping cart is empty!' shown: true; Checkout button shown: false
+*Status:* Passed",Medium,test-case,Req_005,passed
+TC_043 - Cart contents kept after login,Task,"*Scenario:* Update Cart (US_008)
+*Requirement:* Req_005
+
+*Preconditions:* Customer account exists and customer is logged out.
+
+*Steps:*
+1. Add a product to the cart as a guest
+2. Log in
+3. Open the cart
+
+*Test data:*
+Product: iPhone, Qty: 1
+
+*Expected result:* The product is still in the cart after login.
+
+*Actual result (Cycle_1):* Cart after login: [iPhone]
+*Status:* Passed",Medium,test-case,Req_005,passed
+TC_044 - Apply a valid coupon,Task,"*Scenario:* Coupon (US_009)
+*Requirement:* Req_006
+
+*Preconditions:* Active coupon SAVE10 (10% discount) exists. Cart has products.
+
+*Steps:*
+1. Open the cart
+2. Open Use Coupon Code
+3. Enter the code and click Apply
+
+*Test data:*
+Coupon: SAVE10
+Cart sub-total: 100.00
+
+*Expected result:* A success message is shown and the total is reduced by 10.00.
+
+*Actual result (Cycle_1):* Alert: 'Success: Your coupon discount has been applied!'. Sub-Total 101.0, coupon line -10.1, Total 123.2 -> 111.08
+*Status:* Passed",High,test-case,Req_006,passed
+TC_045 - Apply an invalid coupon,Task,"*Scenario:* Coupon (US_009)
+*Requirement:* Req_006
+
+*Preconditions:* Cart has products.
+
+*Steps:*
+1. Open the cart
+2. Enter an invalid code and click Apply
+
+*Test data:*
+Coupon: INVALID123
+
+*Expected result:* An error is shown and the total does not change.
+
+*Actual result (Cycle_1):* INVALID123: 'Warning: Coupon is either invalid, expired or reached its usage limit!'; Total 123.2 -> 123.2
+*Status:* Passed",High,test-case,Req_006,passed
+TC_046 - Apply an expired coupon,Task,"*Scenario:* Coupon (US_009)
+*Requirement:* Req_006
+
+*Preconditions:* A coupon with an end date in the past exists.
+
+*Steps:*
+1. Open the cart
+2. Enter the expired coupon and click Apply
+
+*Test data:*
+Coupon: EXPIRED10
+
+*Expected result:* An error is shown and the total does not change.
+
+*Actual result (Cycle_1):* EXPIRED10 (ended 2025-12-31): 'Warning: Coupon is either invalid, expired or reached its usage limit!'; Total 123.2 -> 123.2
+*Status:* Passed",High,test-case,Req_006,passed
+TC_047 - Apply a coupon that is already used,Task,"*Scenario:* Coupon (US_009)
+*Requirement:* Req_006
+
+*Preconditions:* A coupon with 'uses per coupon' = 1 was already used in an order.
+
+*Steps:*
+1. Open the cart
+2. Enter the used coupon and click Apply
+
+*Test data:*
+Coupon: ONCE10 (already used)
+
+*Expected result:* An error is shown and the total does not change.
+
+*Actual result (Cycle_1):* ONCE10 already used 1 time(s) (limit 1): 'Warning: Coupon is either invalid, expired or reached its usage limit!'; Total 123.2 -> 123.2
+*Status:* Passed",Medium,test-case,Req_006,passed
+TC_048 - Apply a second coupon,Task,"*Scenario:* Coupon (US_009)
+*Requirement:* Req_006
+
+*Preconditions:* A first valid coupon is already applied. A second valid coupon exists.
+
+*Steps:*
+1. Open the cart
+2. Apply the second coupon code
+
+*Test data:*
+Coupons: SAVE10 (10%) then SAVE20 (20%)
+
+*Expected result:* Store rule (OpenCart): the second coupon REPLACES the first. Totals show one line 'Coupon (SAVE20)' only; never two coupon lines.
+
+*Actual result (Cycle_1):* After SAVE10: {Coupon (SAVE10)=-10.1}; after SAVE20: 'Success: Your coupon discount has been applied!', coupon lines now {Coupon (SAVE20)=-20.2}
+*Status:* Passed",Medium,test-case,Req_006,passed
+TC_049 - Discount shown as separate total line,Task,"*Scenario:* Coupon (US_009)
+*Requirement:* Req_006
+
+*Preconditions:* A valid coupon is applied.
+
+*Steps:*
+1. Open the cart
+2. Check the totals section
+
+*Test data:*
+Coupon: SAVE10
+
+*Expected result:* The totals show sub-total, a separate coupon discount line, and the final total.
+
+*Actual result (Cycle_1):* Totals section: {Sub-Total=101.0, Coupon (SAVE10)=-10.1, Eco Tax (-2.00)=2.0, VAT (20%)=18.18, Total=111.08}
+*Status:* Passed",Medium,test-case,Req_006,passed
+TC_050 - Guest checkout with valid details,Task,"*Scenario:* Checkout (US_010)
+*Requirement:* Req_007
+
+*Preconditions:* Customer is logged out. Cart has products.
+
+*Steps:*
+1. Open the cart and click Checkout
+2. Select Guest Checkout and click Continue
+3. Enter billing details and email
+4. Select a delivery method
+5. Select a payment method and tick Terms & Conditions
+6. Click Continue to reach the order summary
+
+*Test data:*
+Name: Sara Ali
+Email: sara.ali@testmail.com
+Address 1: 12 Test Street
+City: Alexandria
+Postcode: 21500
+Country: Egypt
+Region: Al Iskandariyah
+(4.0.2.3 default: payment address step is off, so only the shipping address is asked)
+
+*Expected result:* All steps are accepted and the order summary is displayed.
+
+*Actual result (Cycle_1):* Step 1: 'Success: Your guest account information has been saved!'; shipping: 'Success: You have changed shipping method!'; payment chosen; summary shows [1 x iPhone = 101.0]
+*Status:* Passed",High,test-case,Req_007,passed
+TC_051 - Registered checkout with a saved address,Task,"*Scenario:* Checkout (US_010)
+*Requirement:* Req_007
+
+*Preconditions:* Customer is logged in and has a saved address. Cart has products.
+
+*Steps:*
+1. Click Checkout
+2. Choose 'I want to use an existing address' for billing
+3. Complete delivery and payment steps
+
+*Test data:*
+Saved address in address book
+
+*Expected result:* The saved address is pre-selected and checkout proceeds without retyping it.
+
+*Actual result (Cycle_1):* 'I want to use an existing address' ticked: true; saved address in the list: [John Smith, 25 Corniche Road, Alexandria, Al Iskandariyah, Egypt]; pre-selected value: '--- Please Select ---' (customer must pick it); after picking it, summary reached without retyping: true
+*Status:* Failed",High,test-case,Req_007,failed
+TC_052 - Mandatory billing fields empty,Task,"*Scenario:* Checkout (US_010)
+*Requirement:* Req_007
+
+*Preconditions:* Cart has products. Guest checkout selected.
+
+*Steps:*
+1. Leave name, address, city, country and region empty
+2. Click Continue
+
+*Test data:*
+All billing fields empty
+
+*Expected result:* Clear error messages are shown for each mandatory field and checkout does not continue.
+
+*Actual result (Cycle_1):* Errors: First Name must be between 1 and 32 characters!; Last Name must be between 1 and 32 characters!; E-Mail address does not appear to be valid!; Address 1 must be between 3 and 128 characters!; City must be between 2 and 128 characters!; Postcode must be between 2 and 10 characters!; Please select a region / state!
+*Status:* Passed",High,test-case,Req_007,passed
+TC_053 - Guest checkout with an invalid email,Task,"*Scenario:* Checkout (US_010)
+*Requirement:* Req_007
+
+*Preconditions:* Cart has products. Guest checkout selected.
+
+*Steps:*
+1. Fill in billing details with an invalid email
+2. Click Continue
+
+*Test data:*
+Email: sara.ali@
+
+*Expected result:* An invalid email error is shown and checkout does not continue.
+
+*Actual result (Cycle_1):* Server error: [E-Mail address does not appear to be valid!]; browser validation: ''
+*Status:* Passed",Medium,test-case,Req_007,passed
+TC_054 - Continue without a delivery method,Task,"*Scenario:* Checkout (US_010)
+*Requirement:* Req_007
+
+*Preconditions:* Checkout has reached the delivery method step.
+
+*Steps:*
+1. Do not select a delivery method
+2. Click Continue
+
+*Test data:*
+No delivery method selected
+
+*Expected result:* An error is shown asking to select a delivery method.
+
+*Actual result (Cycle_1):* Message(s): [Shipping method required!]; shipping method field: ''
+*Status:* Passed",Medium,test-case,Req_007,passed
+TC_055 - Continue without a payment method,Task,"*Scenario:* Checkout (US_010)
+*Requirement:* Req_007
+
+*Preconditions:* Checkout has reached the payment method step.
+
+*Steps:*
+1. Do not select a payment method
+2. Click Continue
+
+*Test data:*
+No payment method selected
+
+*Expected result:* An error is shown asking to select a payment method.
+
+*Actual result (Cycle_1):* Message(s): [Payment method required!]
+*Status:* Passed",Medium,test-case,Req_007,passed
+TC_056 - Continue without agreeing to Terms & Conditions,Task,"*Scenario:* Checkout (US_010)
+*Requirement:* Req_007
+
+*Preconditions:* Checkout has reached the payment method step.
+
+*Steps:*
+1. Select a payment method
+2. Leave Terms & Conditions unticked
+3. Click Continue
+
+*Test data:*
+Terms & Conditions: unchecked
+
+*Expected result:* A warning that the Terms & Conditions must be agreed is shown and the order cannot be confirmed (precondition: Settings > Option > Checkout Terms = 'Terms & Conditions').
+
+*Actual result (Cycle_1):* Terms unticked. Active Confirm Order button: false; Confirm Order shown but DISABLED: true; warning about Terms & Conditions: 'Success: You have changed payment method!'; order placed: no
+*Status:* Failed",High,test-case,Req_007,failed
+TC_057 - Order summary is correct,Task,"*Scenario:* Checkout (US_010)
+*Requirement:* Req_007
+
+*Preconditions:* Flat shipping rate is enabled. Cart has two products.
+
+*Steps:*
+1. Complete all checkout steps up to the order summary
+2. Compare the summary with the cart
+
+*Test data:*
+Cart: 2 x Product A, 1 x Product B
+Shipping: flat rate
+
+*Expected result:* The summary shows the correct products, quantities, shipping cost and a total equal to the sum of items plus shipping (and tax if any).
+
+*Actual result (Cycle_1):* Rows [2 x iPhone = 202.0, 1 x MacBook = 500.0]; totals {Sub-Total=702.0, Flat Shipping Rate=5.0, Total=707.0}
+*Status:* Passed",High,test-case,Req_007,passed
+TC_058 - Success page after confirming an order,Task,"*Scenario:* Order Confirmation (US_011)
+*Requirement:* Req_007
+
+*Preconditions:* Checkout has reached the order summary.
+
+*Steps:*
+1. Click Confirm Order
+
+*Test data:*
+Payment: Cash On Delivery
+
+*Expected result:* A success page with the order confirmation is displayed.
+
+*Actual result (Cycle_1):* success page 'Your order has been placed!'
+*Status:* Passed",High,test-case,Req_007,passed
+TC_059 - Cart is emptied after the order,Task,"*Scenario:* Order Confirmation (US_011)
+*Requirement:* Req_007
+
+*Preconditions:* An order was just confirmed.
+
+*Steps:*
+1. Open the cart
+
+*Test data:*
+N/A
+
+*Expected result:* The cart is empty.
+
+*Actual result (Cycle_1):* cart empty after order: true
+*Status:* Passed",High,test-case,Req_007,passed
+TC_060 - Confirmation email is sent,Task,"*Scenario:* Order Confirmation (US_011)
+*Requirement:* Req_007
+
+*Preconditions:* Order placed in TC_058 with a reachable mailbox. Mail engine = SMTP pointing to the mail catcher built into the Java suite (MailCatcher.java, environment/enable_mail.sql). If the environment cannot send mail, the TC is Blocked, not Failed.
+
+*Steps:*
+1. Place the order (TC_058) with e-mail X
+2. Wait up to 10 seconds
+3. Open the mail catcher inbox (and spam)
+4. Open the e-mail sent to X
+5. Check its content
+
+*Test data:*
+Email: the same e-mail used in TC_058
+
+*Expected result:* One e-mail '<Store> - Order <order_id>' is received by the right recipient; it shows the order number, the products and quantities, the total and the store name.
+
+*Actual result (Cycle_1):* e-mail 'Your Store - Order 19', contains order ID 19: true, contains product: true
+*Status:* Passed",Medium,test-case,Req_007,passed
+TC_061 - New order appears in order history,Task,"*Scenario:* Order Confirmation (US_011)
+*Requirement:* Req_007
+
+*Preconditions:* Customer was LOGGED IN during checkout and just confirmed an order (a guest order never appears in history).
+
+*Steps:*
+1. Go to My Account > Order History
+
+*Test data:*
+N/A
+
+*Expected result:* The new order is listed exactly once with its order ID, date, total and status 'Pending' (default order status of the store).
+
+*Actual result (Cycle_1):* Order #23 listed 1 time(s); row: #23 John Smith 1 Pending $106.00 07/12/2026
+*Status:* Passed",High,test-case,Req_007,passed
+TC_062 - Order history lists only own orders,Task,"*Scenario:* Order History (US_012)
+*Requirement:* Req_008
+
+*Preconditions:* Customer A has 2 orders and customer B has 1 order.
+
+*Steps:*
+1. Log in as customer A
+2. Open My Account > Order History
+3. Log out, log in as customer B
+4. Open Order History
+
+*Test data:*
+Customer A: a.<timestamp>@testmail.com (2 orders)
+Customer B: b.<timestamp>@testmail.com (1 order)
+Order IDs are recorded in Actual Result
+
+*Expected result:* A's history lists only A's 2 order IDs and does NOT contain B's order ID; B's history lists only B's 1 order.
+
+*Actual result (Cycle_1):* A's orders [20, 21], B's order [22]; A's history shows [20, 21]
+*Status:* Passed",High,test-case,Req_008,passed
+TC_063 - View order details,Task,"*Scenario:* Order History (US_012)
+*Requirement:* Req_008
+
+*Preconditions:* Customer has at least one order.
+
+*Steps:*
+1. Open Order History
+2. Click View on an order
+
+*Test data:*
+Order with 2 different products (iPhone x1, MacBook x1)
+
+*Expected result:* Details match the checkout summary: product names, quantities, unit prices, sub-total, shipping, total, shipping address, status and date.
+
+*Actual result (Cycle_1):* details of #20 show products, shipping, status and address: true
+*Status:* Passed",High,test-case,Req_008,passed
+TC_064 - Access another customer's order by URL,Task,"*Scenario:* Order History (US_012)
+*Requirement:* Req_008
+
+*Preconditions:* Customer A logged in. Customer B's order ID is known.
+
+*Steps:*
+1. Open one of customer A's orders
+2. Change the order ID in the URL to customer B's order ID
+3. Press Enter
+
+*Test data:*
+URL: index.php?route=account/order.info&order_id=<B's order id>&customer_token=<A's token>
+
+*Expected result:* B's order is NOT displayed: the page shows 'Order could not be found!' (no data of B). A's own order still opens. (Not-logged-in access: TC_114; non-existing ID: TC_115)
+
+*Actual result (Cycle_1):* opening B's order #22 as A -> 'The page you requested cannot be found!', B's data shown: false
+*Status:* Passed",High,test-case,Req_008,passed
+TC_065 - Edit personal details,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer is logged in with a dedicated test account (created by the test, not john.smith01) so other TCs are not affected.
+
+*Steps:*
+1. Open My Account > Edit your account information
+2. Change the first name and telephone
+3. Click Continue
+4. Re-open the page
+
+*Test data:*
+First name: Johnny
+
+*Expected result:* 'Success: Your account has been successfully updated.' is shown; re-opened page shows first name Johnny; last name and e-mail unchanged.
+
+*Actual result (Cycle_1):* Alert: 'Success: Your account has been successfully updated.'. Re-opened page: first name 'Johnny', last name 'Smith' (unchanged). Telephone field on the form: no (hidden by default in 4.0.2.3)
+*Status:* Passed",High,test-case,Req_009,passed
+TC_066 - Edit details with an invalid email,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer is logged in.
+
+*Steps:*
+1. Open Edit account information
+2. Enter an invalid email
+3. Click Continue
+
+*Test data:*
+Email: johnny@ (also try: johnny, johnny@mail, 'john ny@mail.com')
+
+*Expected result:* 'E-Mail Address does not appear to be valid!' (or the browser's e-mail validation) and the old e-mail is still saved after re-opening the page.
+
+*Actual result (Cycle_1):* Server error: none; browser validation: 'Please enter a part following '@'. 'johnny@' is incomplete.'; e-mail in DB unchanged: true
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_067 - Add a new address,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer is logged in.
+
+*Steps:*
+1. Open Address Book
+2. Click New Address
+3. Fill the mandatory fields
+4. Click Continue
+
+*Test data:*
+First name: John | Last name: Smith | Address 1: 25 Corniche Road | City: Alexandria | Postcode: 21500 | Country: Egypt | Region: Al Iskandariyah
+
+*Expected result:* 'Success: Your address has been successfully added' and the address appears in the address book with the entered values.
+
+*Actual result (Cycle_1):* Alert: 'Your address has been successfully added'. Address book: John Smith / 25 Corniche Road / Alexandria, Al Iskandariyah 21500 / Egypt
+*Status:* Passed",High,test-case,Req_009,passed
+TC_068 - Edit an address,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer has at least one address.
+
+*Steps:*
+1. Open Address Book
+2. Click Edit on an address
+3. Change the city
+4. Click Continue
+
+*Test data:*
+Edited address: 25 Corniche Road. City: Cairo + Region: Al Qahirah (changed together)
+
+*Expected result:* 'Success: Your address has been successfully updated' and the address book shows Cairo / Al Qahirah; other fields unchanged.
+
+*Actual result (Cycle_1):* City + Region changed to Cairo / Al Qahirah. Alert: 'Your address has been successfully updated'. Address book: John Smith / 25 Corniche Road / Cairo, Al Qahirah 11511 / Egypt
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_069 - Delete an address,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer has at least two addresses.
+
+*Steps:*
+1. Open Address Book
+2. Click Delete on a non-default address
+3. Confirm if asked
+
+*Test data:*
+Non-default address
+
+*Expected result:* 'Success: Your address has been successfully deleted'; the other (default) address is still in the book.
+
+*Actual result (Cycle_1):* Alert: 'Your address has been successfully deleted'. Default address kept: true; '2 Second Street' removed: true
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_070 - Change the default address,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer has two addresses; one is the default.
+
+*Steps:*
+1. Open Address Book
+2. Edit the non-default address
+3. Set Default Address = Yes and save
+4. Edit it again and check the Default radio
+5. Check the previous default
+
+*Test data:*
+Default address: Yes
+
+*Expected result:* The selected address becomes the default (Default = Yes when editing it, oc_address.default = 1) and the previous one is no longer default (only one default).
+
+*Actual result (Cycle_1):* Default address (oc_address.default=1) is now address_id 19 (second address 19); 'Default Address: Yes' ticked when editing it: true
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_071 - Change password,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Dedicated test account logged in (password Test@1234) - not john.smith01, so TC_074 and TC_001-002 keep their data.
+
+*Steps:*
+1. Open My Account > Password
+2. Enter and confirm a new password
+3. Click Continue
+4. Log out and log in with the new password
+
+*Test data:*
+New password: Test@5678
+
+*Expected result:* 'Success: Your password has been successfully updated.'; login with Test@5678... (new) works and the OLD password is rejected ('No match for E-Mail Address and/or Password.').
+
+*Actual result (Cycle_1):* Alert: 'Success: Your password has been successfully updated.'. Old password -> 'Warning: No match for E-Mail Address and/or Password.'. New password -> logged in to My Account
+*Status:* Passed",High,test-case,Req_009,passed
+TC_072 - Admin login with valid credentials,Task,"*Scenario:* Admin Login (US_014)
+*Requirement:* Req_010
+
+*Preconditions:* Admin URL: <store>/admin/. Agreed admin test account (see environment/README).
+
+*Steps:*
+1. Open the administration login page
+2. Enter valid admin username and password
+3. Click Login
+
+*Test data:*
+Username: admin
+Password: agreed test password (environment/README.md)
+
+*Expected result:* Dashboard opens (title 'Dashboard', menu visible) and user_token is present in the URL.
+
+*Actual result (Cycle_1):* Dashboard opened ('Dashboard'), user_token in URL: true, menu items: 9
+*Status:* Passed",High,test-case,Req_010,passed
+TC_073 - Admin login with invalid credentials,Task,"*Scenario:* Admin Login (US_014)
+*Requirement:* Req_010
+
+*Preconditions:* Admin login page is open.
+
+*Steps:*
+1. Wrong password with valid username
+2. Wrong username
+3. Both empty
+(click Login each time)
+
+*Test data:*
+Username: admin
+Password: WrongPass1!
+
+*Expected result:* Each time: 'No match for Username and/or Password.' and the dashboard is not opened.
+
+*Actual result (Cycle_1):* Alert: 'No match for Username and/or Password.'; still on login page: true
+*Status:* Passed",High,test-case,Req_010,passed
+TC_074 - Customer account cannot log in to admin,Task,"*Scenario:* Admin Login (US_014)
+*Requirement:* Req_010
+
+*Preconditions:* A customer account exists.
+
+*Steps:*
+1. Open the admin login page
+2. Enter the customer's e-mail in the Username field and the customer password
+3. Click Login
+
+*Test data:*
+A customer account created for this test (its e-mail / Test@1234)
+
+*Expected result:* 'No match for Username and/or Password.' - customer accounts cannot log in to the admin.
+
+*Actual result (Cycle_1):* Customer e-mail entered in the Username field -> 'No match for Username and/or Password.'
+*Status:* Passed",High,test-case,Req_010,passed
+TC_075 - Open an admin page by direct URL without login,Task,"*Scenario:* Admin Login (US_014)
+*Requirement:* Req_010
+
+*Preconditions:* Admin is logged out.
+
+*Steps:*
+1. Open an admin page URL directly in the browser
+
+*Test data:*
+URL: <store>/admin/index.php?route=catalog/product (no token, then a fake user_token)
+
+*Expected result:* The admin login form is shown in both cases; the product list is not displayed.
+
+*Actual result (Cycle_1):* catalog/product without login -> login form shown: true; with a fake user_token -> login form shown: true
+*Status:* Passed",High,test-case,Req_010,passed
+TC_076 - Add a product with valid data,Task,"*Scenario:* Admin Products (US_015)
+*Requirement:* Req_011
+
+*Preconditions:* Admin is logged in. Execution order: TC_076 -> TC_078 -> TC_079 -> TC_080 (same product).
+
+*Steps:*
+1. Catalog > Products > Add New
+2. General tab: Product Name, Meta Tag Title
+3. Data tab: Model, Price, Quantity, Status = Enabled
+4. Links tab: Category = Phones & PDAs, Store = Default
+5. SEO tab: keyword (mandatory in 4.0.2.3)
+6. Save
+7. Storefront: search 'Test Phone X1' and open Phones & PDAs
+
+*Test data:*
+Name/Meta title: Test Phone X1 | Model: TP-X1 | Price: 199.99 | Quantity: 10 | Category: Phones & PDAs | SEO keyword: test-phone-x1
+
+*Expected result:* 'Success: You have modified products!'; the product is found by search and listed in Phones & PDAs with name and price 199.99 (ex tax).
+
+*Actual result (Cycle_1):* 'Success: You have modified products!'; product_id 51; found by search: true; listed in Phones & PDAs: true
+*Status:* Passed",High,test-case,Req_011,passed
+TC_077 - Add a product with mandatory fields empty,Task,"*Scenario:* Admin Products (US_015)
+*Requirement:* Req_011
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Go to Catalog > Products > Add New
+2. Leave name, meta title and model empty
+3. Click Save
+
+*Test data:*
+Mandatory fields empty
+
+*Expected result:* 'Warning: Please check the form carefully for errors!' and field errors: 'Product Name must be greater than 1 and less than 255 characters!', 'Meta Title must be greater than 1 and less than 255 characters!', 'Product Model must be greater than 1 and less than 64 characters!', 'SEO URL must be between 1 and 64 characters!'. No product is created.
+
+*Actual result (Cycle_1):* Alert: 'Warning: Please check the form carefully for errors!'; field errors: [Product Name must be greater than 1 and less than 255 characters!, Meta Title must be greater than 1 and less than 255 characters!, Product Model must be greater than 1 and less than 64 characters!, SEO URL must be between 1 and 64 characters!]; products in DB 20 -> 20
+*Status:* Passed",High,test-case,Req_011,passed
+TC_078 - Edit price and quantity,Task,"*Scenario:* Admin Products (US_015)
+*Requirement:* Req_011
+
+*Preconditions:* Product Test Phone X1 exists (created by TC_076).
+
+*Steps:*
+1. Edit the product
+2. Change price and quantity on the Data tab
+3. Save
+4. Open the product in the storefront
+
+*Test data:*
+Price: 249.99
+Quantity: 20
+
+*Expected result:* 'Success: You have modified products!'; storefront shows Ex Tax: $249.99 (old 199.99 gone) and availability In Stock (quantity 20). Status change is covered by TC_079.
+
+*Actual result (Cycle_1):* 'Success: You have modified products!'; storefront shows Ex Tax: $249.99: true; old 199.99 gone: true
+*Status:* Passed",High,test-case,Req_011,passed
+TC_079 - Disable a product,Task,"*Scenario:* Admin Products (US_015)
+*Requirement:* Req_011
+
+*Preconditions:* Product Test Phone X1 exists and is enabled (TC_076/TC_078).
+
+*Steps:*
+1. Edit the product and set Status to Disabled
+2. Save
+3. Search for the product in the storefront
+
+*Test data:*
+Status: Disabled
+
+*Expected result:* Not shown in search results or the category page; the direct product URL shows the 'not found' page; in the admin list the product still exists with Status = Disabled.
+
+*Actual result (Cycle_1):* 'Success: You have modified products!'; hidden from search: true; direct product URL -> 'The page you requested cannot be found!'; admin status=0
+*Status:* Passed",High,test-case,Req_011,passed
+TC_080 - Delete a product,Task,"*Scenario:* Admin Products (US_015)
+*Requirement:* Req_011
+
+*Preconditions:* Product Test Phone X1 exists.
+
+*Steps:*
+1. Select the product in the product list
+2. Click Delete and confirm
+3. Search for the product in the storefront
+
+*Test data:*
+Product: Test Phone X1
+
+*Expected result:* The product is removed from the list and is not visible in the storefront.
+
+*Actual result (Cycle_1):* 'Success: You have modified products!'; removed from DB/list: true; product absent from storefront search: true
+*Status:* Passed",High,test-case,Req_011,passed
+TC_081 - List and open orders,Task,"*Scenario:* Admin Orders (US_016)
+*Requirement:* Req_012
+
+*Preconditions:* Admin is logged in. Orders exist.
+
+*Steps:*
+1. Go to Sales > Orders
+2. Click View on an order
+
+*Test data:*
+Any existing order
+
+*Expected result:* The orders list is displayed and the order details open.
+
+*Actual result (Cycle_1):* order #30 in list: true, details page opened. TC_086 vs checkout summary [2 x iPhone = 202.0, 1 x MacBook = 500.0] {Sub-Total=702.0, Flat Shipping Rate=5.0, Total=707.0}: iPhone: match, MacBook: match, e-mail: match, address: match, total 707.00: match, shipping 5.00: match
+*Status:* Passed",High,test-case,Req_012,passed
+TC_082 - Filter orders by status,Task,"*Scenario:* Admin Orders (US_016)
+*Requirement:* Req_012
+
+*Preconditions:* Orders exist with different statuses.
+
+*Steps:*
+1. Go to Sales > Orders
+2. Select an order status in the filter
+3. Click Filter
+
+*Test data:*
+Status: Pending
+
+*Expected result:* Only orders with the selected status are listed.
+
+*Actual result (Cycle_1):* Filter Pending -> 10 orders on page 1, their status IDs in DB: [1]
+*Status:* Passed",Medium,test-case,Req_012,passed
+TC_083 - Filter orders by customer,Task,"*Scenario:* Admin Orders (US_016)
+*Requirement:* Req_012
+
+*Preconditions:* Orders exist for different customers.
+
+*Steps:*
+1. Go to Sales > Orders
+2. Enter a customer name in the filter
+3. Click Filter
+
+*Test data:*
+Customer: John Smith
+
+*Expected result:* Only that customer's orders are listed.
+
+*Actual result (Cycle_1):* Filter customer 'Sara Ali' -> 10 orders, customer names: [Sara Ali]
+*Status:* Passed",Medium,test-case,Req_012,passed
+TC_084 - Filter orders by date,Task,"*Scenario:* Admin Orders (US_016)
+*Requirement:* Req_012
+
+*Preconditions:* Orders exist on different dates.
+
+*Steps:*
+1. Go to Sales > Orders
+2. Enter a date added in the filter
+3. Click Filter
+
+*Test data:*
+Date added: date of an existing order
+
+*Expected result:* Only orders from the selected date are listed.
+
+*Actual result (Cycle_1):* Filter date 2026-12-07 -> 10 orders, dates in DB: [2026-12-07]
+*Status:* Passed",Low,test-case,Req_012,passed
+TC_085 - Change order status and notify the customer,Task,"*Scenario:* Admin Orders (US_016)
+*Requirement:* Req_012
+
+*Preconditions:* An order with status Pending exists.
+
+*Steps:*
+1. Open the order
+2. In the History section choose a new status
+3. Tick Notify customer, add a comment and click Add History
+
+*Test data:*
+New status: Processing
+Comment: Order is being prepared
+
+*Expected result:* A history entry is added with the new status and the customer receives a notification.
+
+*Actual result (Cycle_1):* Alert: 'Success: You have modified orders!'; latest history: {name=Processing, notify=1, comment=Order is being prepared}; notification e-mail: 'Your Store - Order Update 26'
+*Status:* Passed",High,test-case,Req_012,passed
+TC_086 - Admin order details match checkout,Task,"*Scenario:* Admin Orders (US_016)
+*Requirement:* Req_012
+
+*Preconditions:* A customer placed an order and noted its summary.
+
+*Steps:*
+1. Open the same order in the admin panel
+2. Compare products, quantities, addresses and totals
+
+*Test data:*
+Order placed in US_010 test
+
+*Expected result:* All details match the checkout summary.
+
+*Actual result (Cycle_1):* TC_081: order #30 in list: true, details page opened. TC_086 vs checkout summary [2 x iPhone = 202.0, 1 x MacBook = 500.0] {Sub-Total=702.0, Flat Shipping Rate=5.0, Total=707.0}: iPhone: match, MacBook: match, e-mail: match, address: match, total 707.00: match, shipping 5.00: match
+*Status:* Passed",High,test-case,Req_012,passed
+TC_087 - Search and view a customer,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in. Customer exists.
+
+*Steps:*
+1. Go to Customers > Customers
+2. Filter by email
+3. Open the customer
+
+*Test data:*
+Email: john.smith01@testmail.com
+
+*Expected result:* The customer is found and the details are displayed.
+
+*Actual result (Cycle_1):* Filter by e-mail -> 1 row(s); opened customer form shows e-mail 'find.179663868327752@testmail.com'
+*Status:* Passed",High,test-case,Req_013,passed
+TC_088 - Edit customer details,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Customer exists.
+
+*Steps:*
+1. Open the customer
+2. Change the telephone number
+3. Save
+
+*Test data:*
+Telephone: 01077778888
+
+*Expected result:* A success message is shown and the new telephone is saved.
+
+*Actual result (Cycle_1):* Alert: 'Success: You have modified customers!'; telephone in DB: 01077778888
+*Status:* Passed",Medium,test-case,Req_013,passed
+TC_089 - Disable a customer account,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* An enabled customer exists.
+
+*Steps:*
+1. Open the customer
+2. Set Status to Disabled
+3. Save
+
+*Test data:*
+Status: Disabled
+
+*Expected result:* The account is saved as disabled.
+
+*Actual result (Cycle_1):* 'Success: You have modified customers!', status in DB = 0
+*Status:* Passed",High,test-case,Req_013,passed
+TC_090 - Disabled customer cannot log in,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* The customer account is disabled.
+
+*Steps:*
+1. Open the storefront login page
+2. Enter the customer's valid credentials
+3. Click Login
+
+*Test data:*
+Email: john.smith01@testmail.com
+Password: Test@1234
+
+*Expected result:* Login is rejected with an error message.
+
+*Actual result (Cycle_1):* disabled customer login -> 'Warning: Your account requires approval before you can login.'
+*Status:* Passed",High,test-case,Req_013,passed
+TC_091 - Enable a disabled account,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* The customer account is disabled.
+
+*Steps:*
+1. Open the customer in the admin panel
+2. Set Status to Enabled and save
+3. Log in on the storefront with the customer's credentials
+
+*Test data:*
+Status: Enabled
+
+*Expected result:* The customer can log in successfully.
+
+*Actual result (Cycle_1):* enabled again -> login succeeds
+*Status:* Passed",Medium,test-case,Req_013,passed
+TC_092 - Create a coupon,Task,"*Scenario:* Admin Coupons (US_018)
+*Requirement:* Req_014
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Go to Marketing > Coupons > Add New
+2. Enter name, code, discount type and amount, dates and usage limits
+3. Set Status to Enabled and Save
+
+*Test data:*
+Name: Test 10%
+Code: SAVE10
+Type: Percentage
+Discount: 10
+Dates: today to +30 days
+Uses per coupon: 100
+Uses per customer: 1
+
+*Expected result:* The coupon is saved and appears in the coupon list.
+
+*Actual result (Cycle_1):* Code NEW3XXHW (SAVE10 already exists in the test data): 'Success: You have modified coupons!'; shown in coupon list: true
+*Status:* Passed",High,test-case,Req_014,passed
+TC_093 - Create a coupon with a duplicate code,Task,"*Scenario:* Admin Coupons (US_018)
+*Requirement:* Req_014
+
+*Preconditions:* Coupon SAVE10 exists.
+
+*Steps:*
+1. Go to Marketing > Coupons > Add New
+2. Enter another coupon with the same code
+3. Click Save
+
+*Test data:*
+Code: SAVE10
+
+*Expected result:* An error says the coupon code is already in use and the coupon is not saved.
+
+*Actual result (Cycle_1):* Alert: 'Warning: Coupon code is already in use!'; field error: []; coupons with code SAVE10: 1 -> 1
+*Status:* Passed",High,test-case,Req_014,passed
+TC_094 - Use a coupon within its valid dates,Task,"*Scenario:* Admin Coupons (US_018)
+*Requirement:* Req_014
+
+*Preconditions:* Coupon SAVE10 is enabled and today is within its dates.
+
+*Steps:*
+1. Add a product to the cart
+2. Apply the coupon
+
+*Test data:*
+Coupon: SAVE10
+
+*Expected result:* The coupon is accepted and the discount is applied.
+
+*Actual result (Cycle_1):* Alert: 'Success: Your coupon discount has been applied!'. Sub-Total 101.0, coupon line -10.1, Total 123.2 -> 111.08
+*Status:* Passed",High,test-case,Req_014,passed
+TC_095 - Use a coupon outside its valid dates,Task,"*Scenario:* Admin Coupons (US_018)
+*Requirement:* Req_014
+
+*Preconditions:* A coupon whose end date is in the past exists.
+
+*Steps:*
+1. Add a product to the cart
+2. Apply the expired coupon
+
+*Test data:*
+Coupon: EXPIRED10
+
+*Expected result:* The coupon is rejected with an error and no discount is applied.
+
+*Actual result (Cycle_1):* EXPIRED10 (ended 2025-12-31): 'Warning: Coupon is either invalid, expired or reached its usage limit!'; Total 123.2 -> 123.2
+*Status:* Passed",High,test-case,Req_014,passed
+TC_096 - Use a coupon beyond its usage limit,Task,"*Scenario:* Admin Coupons (US_018)
+*Requirement:* Req_014
+
+*Preconditions:* Coupon with Uses per coupon = 1 was already used once.
+
+*Steps:*
+1. Add a product to the cart
+2. Apply the coupon
+
+*Test data:*
+Coupon: ONCE10
+
+*Expected result:* The coupon is rejected with an error.
+
+*Actual result (Cycle_1):* ONCE10 already used 1 time(s) (limit 1): 'Warning: Coupon is either invalid, expired or reached its usage limit!'; Total 123.2 -> 123.2
+*Status:* Passed",Medium,test-case,Req_014,passed
+TC_097 - Use a disabled coupon,Task,"*Scenario:* Admin Coupons (US_018)
+*Requirement:* Req_014
+
+*Preconditions:* Coupon SAVE10 is set to Disabled.
+
+*Steps:*
+1. Add a product to the cart
+2. Apply the coupon
+
+*Test data:*
+Coupon: SAVE10 (disabled)
+
+*Expected result:* The coupon is rejected with an error.
+
+*Actual result (Cycle_1):* disabled coupon DIS6VRV8 -> 'Warning: Coupon is either invalid, expired or reached its usage limit!'
+*Status:* Passed",High,test-case,Req_014,passed
+TC_098 - Use a deleted coupon,Task,"*Scenario:* Admin Coupons (US_018)
+*Requirement:* Req_014
+
+*Preconditions:* Coupon SAVE10 has been deleted.
+
+*Steps:*
+1. Add a product to the cart
+2. Apply the deleted coupon code
+
+*Test data:*
+Coupon: SAVE10 (deleted)
+
+*Expected result:* The coupon is rejected with an error.
+
+*Actual result (Cycle_1):* deleted ('Success: You have modified coupons!') -> applying again: 'Warning: Coupon is either invalid, expired or reached its usage limit!'
+*Status:* Passed",Medium,test-case,Req_014,passed
+TC_099 - Create a user group with limited permissions,Task,"*Scenario:* Admin Users (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Go to System > Users > User Groups > Add New
+2. Enter the group name
+3. Tick only the pages to view and modify
+4. Click Save
+
+*Test data:*
+Group: Support
+Access: sale/order
+Modify: sale/order
+
+*Expected result:* The group is saved with the selected permissions.
+
+*Actual result (Cycle_1):* Alert: 'Success: You have modified user groups!'; saved permission JSON: {""access"":[""sale\/order""],""modify"":[""sale\/order""]}
+*Status:* Passed",High,test-case,Req_015,passed
+TC_100 - Limited user sees only permitted pages,Task,"*Scenario:* Admin Users (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* A user in group Support exists.
+
+*Steps:*
+1. Log in to the admin panel as the limited user
+2. Check the menu
+3. Open a permitted page
+
+*Test data:*
+User: support1
+
+*Expected result:* Only the permitted menu items are visible and the permitted page works.
+
+*Actual result (Cycle_1):* menu for 'supportlhgv': [Dashboard, Sales]; Sales > Orders opens: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_101 - Open a non-permitted page by direct URL,Task,"*Scenario:* Admin Users (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Limited user is logged in.
+
+*Steps:*
+1. Open the URL of a page that is not permitted (e.g. Catalog > Products)
+
+*Test data:*
+URL: admin catalog/product page
+
+*Expected result:* A permission error message is shown and the page is not available.
+
+*Actual result (Cycle_1):* catalog/product by URL -> 'Permission Denied!': true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_102 - Disable an admin user,Task,"*Scenario:* Admin Users (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* A user in group Support exists and is enabled.
+
+*Steps:*
+1. Edit the user and set Status to Disabled
+2. Save
+3. Try to log in as that user
+
+*Test data:*
+User: support1
+
+*Expected result:* Login is rejected with an error.
+
+*Actual result (Cycle_1):* Disable: 'Success: You have modified users!', status=0; login as supportg6e9 -> 'No match for Username and/or Password.'
+*Status:* Passed",Medium,test-case,Req_015,passed
+TC_103 - Delete an admin user,Task,"*Scenario:* Admin Users (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* A user in group Support exists.
+
+*Steps:*
+1. Select the user in the user list
+2. Click Delete and confirm
+3. Try to log in as that user
+
+*Test data:*
+User: support1
+
+*Expected result:* The user is removed from the list and cannot log in.
+
+*Actual result (Cycle_1):* Delete: 'no message (server answers a SQL error: table oc_user_history doesn't exist)', removed from DB: true; login -> 'No match for Username and/or Password.'
+*Status:* Passed",Medium,test-case,Req_015,passed
+TC_104 - Register with first name at the length boundary,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Unique emails are used for each run.
+
+*Steps:*
+1. Click My Account > Register.
+2. Run 1: enter a 32-character first name, fill the other fields with valid data and submit.
+3. Run 2: enter a 33-character first name with another unique email and submit.
+
+*Test data:*
+Run 1: First Name = 32 x 'A' | Run 2: First Name = 33 x 'A' | other fields valid
+
+*Expected result:* Run 1: the account is created. Run 2: error 'First Name must be between 1 and 32 characters!' and no account is created.
+
+*Actual result (Cycle_1):* 33 chars -> 'First Name must be between 1 and 32 characters!'; 32 chars -> account created
+*Status:* Passed",Low,test-case,Req_001,passed
+TC_105 - Add to cart with all mandatory options selected,Task,"*Scenario:* Product Details (US_006)
+*Requirement:* Req_004
+
+*Preconditions:* Product 'Apple Cinema 30-inch' has mandatory options.
+
+*Steps:*
+1. Open the Apple Cinema 30-inch product page.
+2. Select or fill every mandatory option.
+3. Click Add to Cart.
+4. Open the shopping cart.
+
+*Test data:*
+Radio, Checkbox, Text, Select, Textarea and File options filled (File: qa_upload.txt)
+
+*Expected result:* The product is added and the selected options are shown under the product in the cart.
+
+*Actual result (Cycle_1):* Alert: 'Success: You have added Apple Cinema 30"" to your shopping cart!'. Cart line shows: Apple Cinema 30"" / - Radio: Medium / - Checkbox: Checkbox 1 / - Text: QA text / - Select: Red / - Textarea: QA textarea / - File: qaupload138391472794.. / - Date: 2011-02-20 / - Time: 22:25 / - Date & Time: 2011-02-20 22:25 / - Reward Points: 200
+*Status:* Passed",High,test-case,Req_004,passed
+TC_106 - Set the quantity to zero in the cart,Task,"*Scenario:* Update Cart (US_008)
+*Requirement:* Req_005
+
+*Preconditions:* Cart has iPhone with quantity 1.
+
+*Steps:*
+1. Open the shopping cart.
+2. Change the quantity to 0.
+3. Click Update.
+
+*Test data:*
+Quantity: 1 > 0
+
+*Expected result:* The item is removed from the cart. No line with quantity 0 remains and the totals are recalculated.
+
+*Actual result (Cycle_1):* After quantity 0: lines in cart = 0; empty message: true
+*Status:* Passed",Low,test-case,Req_005,passed
+TC_107 - Customer with no orders,Task,"*Scenario:* Order History (US_012)
+*Requirement:* Req_008
+
+*Preconditions:* A newly registered customer with no orders is logged in.
+
+*Steps:*
+1. Click My Account > Order History.
+
+*Test data:*
+New customer with no orders
+
+*Expected result:* Message 'You have not made any previous orders!' is shown.
+
+*Actual result (Cycle_1):* Message: 'You have not made any previous orders!'
+*Status:* Passed",Low,test-case,Req_008,passed
+TC_108 - Coupon code length boundary,Task,"*Scenario:* Admin Coupons (US_018)
+*Requirement:* Req_014
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Open Marketing > Coupons and click Add New.
+2. Enter the code and valid data in the other fields.
+3. Click Save.
+4. Repeat for each value.
+
+*Test data:*
+Code: 'ab' (2 chars) | Code: 21 characters | Code: 'abc' (3 chars) | Code: 20 characters
+
+*Expected result:* The 2-character and 21-character codes show 'Code must be between 3 and 20 characters!' and are not saved. The 3-character and 20-character codes are saved.
+
+*Actual result (Cycle_1):* 2 chars -> rejected ('Code must be between 3 and 20 characters!'); 21 chars -> rejected ('Code must be between 3 and 20 characters!'); 3 chars -> saved ('Success: You have modified coupons!'); 20 chars -> saved ('Success: You have modified coupons!')
+*Status:* Passed",Low,test-case,Req_014,passed
+TC_109 - User with access but no modify permission cannot save,Task,"*Scenario:* Admin Users (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Group has Access (not Modify) on catalog/product. User staff02 belongs to that group.
+
+*Steps:*
+1. Log in to the admin panel as staff02.
+2. Open Catalog > Products and edit a product.
+3. Change the price.
+4. Click Save.
+
+*Test data:*
+User: staff02 | Price: 99.00 > 50.00
+
+*Expected result:* A warning 'You do not have permission to modify products!' is shown and the change is not saved.
+
+*Actual result (Cycle_1):* User staffgcyv (Access only): 'Warning: You do not have permission to modify products!'; price in DB 101.0000 -> 101.0000
+*Status:* Passed",High,test-case,Req_015,passed
+TC_110 - Edit details with an empty first name,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer is logged in.
+
+*Steps:*
+1. Open My Account > Edit your account information.
+2. Clear the First Name field.
+3. Click Continue.
+
+*Test data:*
+First Name: (empty)
+
+*Expected result:* Error 'First Name must be between 1 and 32 characters!' is shown and the changes are not saved.
+
+*Actual result (Cycle_1):* Error: 'First Name must be between 1 and 32 characters!'; first name in DB still 'John'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_111 - Edit details with an email used by another account,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer is logged in. Another account uses other@example.com.
+
+*Steps:*
+1. Open My Account > Edit your account information.
+2. Enter the email of the other account.
+3. Click Continue.
+
+*Test data:*
+E-Mail: other@example.com
+
+*Expected result:* An 'E-Mail address is already registered' error is shown and the changes are not saved.
+
+*Actual result (Cycle_1):* Alert: 'Warning: E-Mail address is already registered!'; own e-mail unchanged in DB: true
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_112 - Old password is rejected after changing the password,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer is logged in with password Test@1234.
+
+*Steps:*
+1. Open My Account > Password.
+2. Enter and confirm a new password and click Continue.
+3. Log out.
+4. Log in with the old password.
+5. Log in with the new password.
+
+*Test data:*
+Old: Test@1234 | New: NewPass@5678
+
+*Expected result:* Login with the old password fails ('No match for E-Mail Address and/or Password.'). Login with the new password succeeds.
+
+*Actual result (Cycle_1):* Alert: 'Success: Your password has been successfully updated.'. Old password -> 'Warning: No match for E-Mail Address and/or Password.'. New password -> logged in to My Account
+*Status:* Passed",High,test-case,Req_009,passed
+TC_113 - Cannot delete the only (default) address,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer is logged in and has exactly one address (default).
+
+*Steps:*
+1. Open Address Book
+2. Click Delete on the only address
+
+*Test data:*
+1 address: 1 Only Street (default)
+
+*Expected result:* A warning is shown ('Default address required' / 'You must have at least one address') and the address is still in the book.
+
+*Actual result (Cycle_1):* Delete the only (default) address -> 'Warning: You must have at least one address!'; address still in the book: true
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_114 - Order history requires login,Task,"*Scenario:* Order History (US_012)
+*Requirement:* Req_008
+
+*Preconditions:* Customer is logged out.
+
+*Steps:*
+1. Open index.php?route=account/order
+2. Open index.php?route=account/order.info&order_id=1
+
+*Test data:*
+order_id = 1
+
+*Expected result:* Both URLs redirect to the login page; no order data is shown.
+
+*Actual result (Cycle_1):* Logged out: account/order -> account/login; account/order.info&order_id=1 -> account/login
+*Status:* Passed",High,test-case,Req_008,passed
+TC_115 - Open a non-existing order ID,Task,"*Scenario:* Order History (US_012)
+*Requirement:* Req_008
+
+*Preconditions:* Customer is logged in.
+
+*Steps:*
+1. Open account/order.info with order_id=999999 (keep customer_token)
+
+*Test data:*
+order_id = 999999
+
+*Expected result:* 'Order could not be found!' (or the not-found page); no data shown.
+
+*Actual result (Cycle_1):* order_id=999999 -> 'The page you requested cannot be found!'
+*Status:* Passed",Low,test-case,Req_008,passed
+TC_116 - Change password with a mismatched confirmation,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer is logged in.
+
+*Steps:*
+1. Open My Account > Password
+2. Enter NewPass@5678 and confirmation Other@5678
+3. Click Continue
+
+*Test data:*
+Password: NewPass@5678 | Confirm: Other@5678
+
+*Expected result:* Error 'Password confirmation does not match password!' and the password is not changed.
+
+*Actual result (Cycle_1):* Error: 'Password confirmation does not match password!'
+*Status:* Passed",Medium,test-case,Req_009,passed

@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Database checks only (db_checks.sql + order placed through the API) -->
+<suite name="OpenCart Database" verbose="1">
+  <test name="Database">
+    <classes>
+      <class name="opencart.db.DatabaseTests"/>
+    </classes>
+  </test>
+</suite>

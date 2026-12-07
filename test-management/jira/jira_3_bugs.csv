@@ -1,4 +1,4 @@
-Summary,Issue Type,Description,Priority,Labels,Labels,Environment
+Summary,Issue Type,Description,Priority,Labels,Labels
 BUG_001 - Login lock-out can be bypassed: correct password during the block logs the customer in although an error is shown,Bug,"After the login attempt limit (5) is reached, entering the CORRECT password shows the lock-out warning, but the server has already logged the customer in: the session is authenticated (Logout link and account menu appear on the next page). The lock-out therefore does not protect the account against password guessing.
 
 *Steps to reproduce:*
@@ -11,10 +11,11 @@ BUG_001 - Login lock-out can be bypassed: correct password during the block logs
 
 *Actual:* Step 3 shows 'Your account has exceeded allowed number of login attempts...' but on step 4 the customer IS logged in (Logout link shown). Also, wrong passwords after the limit still show 'No match...' instead of the lock-out message.
 
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
 *Severity:* Critical
 *Test case:* TC_011
 *Requirement:* Req_002 / US_002
-*Evidence:* automation/reports/screenshots/loginBlockedAfterFailedAttempts.png; catalog/controller/account/login.php lines 131-146 (warning is set but customer->login() is still called)",High,severity-critical,cycle-1,"OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD"
+*Evidence:* automation/reports/screenshots/loginBlockedAfterFailedAttempts.png; catalog/controller/account/login.php lines 131-146 (warning is set but customer->login() is still called)",High,severity-critical,cycle-1
 BUG_002 - Product reviews cannot be submitted - server error 'Could not load model Product\Product',Bug,"Clicking Continue on the Write a review form does nothing visible. The AJAX call returns a PHP error instead of JSON, so neither the success message nor the validation errors are shown and no review is saved.
 
 *Steps to reproduce:*
@@ -26,10 +27,11 @@ BUG_002 - Product reviews cannot be submitted - server error 'Could not load mod
 
 *Actual:* No message on the page. Response of product/review.write: 'Error: Could not load model Opencart\Catalog\Model\Product\Product!'. No review saved.
 
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
 *Severity:* Major
 *Test case:* TC_035, TC_036
 *Requirement:* Req_004 / US_006
-*Evidence:* automation/reports/results.json (TC_035, TC_036); catalog/controller/product/review.php line 88 loads 'product/product' (model does not exist; should be 'catalog/product')",High,severity-major,cycle-1,"OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD"
+*Evidence:* automation/reports/results.json (TC_035, TC_036); catalog/controller/product/review.php line 88 loads 'product/product' (model does not exist; should be 'catalog/product')",High,severity-major,cycle-1
 BUG_003 - Deleting an admin user returns a raw SQL error (table oc_user_history missing) and no confirmation,Bug,"When a user is deleted in System > Users > Users, the user row is removed, but the next query fails because oc_user_history does not exist. The page shows no success message and is not refreshed, and the AJAX response exposes the SQL statement, the database name and the server path (information disclosure).
 
 *Steps to reproduce:*
@@ -43,10 +45,11 @@ BUG_003 - Deleting an admin user returns a raw SQL error (table oc_user_history 
 
 *Actual:* No message, list not refreshed. Response: 'Error: Table opencart.oc_user_history doesn't exist ... DELETE FROM oc_user_history WHERE user_id = 4' with the file path. (The user itself is deleted and can no longer log in.)
 
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
 *Severity:* Major
 *Test case:* TC_103, DB_001
 *Requirement:* Req_015 / US_019
-*Evidence:* automation/reports/results.json (TC_103); automation/reports/db_report.md (DB_001 - table missing from schema)",High,severity-major,cycle-1,"OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD"
+*Evidence:* automation/reports/results.json (TC_103); automation/reports/db_report.md (DB_001 - table missing from schema)",High,severity-major,cycle-1
 BUG_004 - Cart line total is wrong for quantity > 1 when a fixed tax (Eco Tax) applies,Bug,"For taxable products the cart shows Unit Price incl. tax 123.20 (101.00 + VAT 20.20 + Eco Tax 2.00). For quantity 3 the line Total shows 365.60 instead of 369.60: the fixed Eco Tax is added once per line instead of once per unit. The order Total (369.60) is correct, so the line total and the grand total do not agree.
 
 *Steps to reproduce:*
@@ -58,10 +61,11 @@ BUG_004 - Cart line total is wrong for quantity > 1 when a fixed tax (Eco Tax) a
 
 *Actual:* Line Total 365.60 (quantity 2: 244.40 instead of 246.40). Cart Total 369.60. The API (api/sale/cart) returns the correct line total 369.60.
 
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
 *Severity:* Major
 *Test case:* TC_038, TC_040
 *Requirement:* Req_005 / US_007, US_008
-*Evidence:* automation/reports/results.json (TC_038, TC_040); api-testing/reports/newman_report.html (API_007 correct value)",Medium,severity-major,cycle-1,"OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD"
+*Evidence:* automation/reports/results.json (TC_038, TC_040); api-testing/reports/newman_report.html (API_007 correct value)",Medium,severity-major,cycle-1
 BUG_005 - Password longer than 20 characters is accepted although the rule/message says 4-20 characters,Bug,"The error text says 'Password must be between 4 and 20 characters!', but a 25-character password creates the account. The server checks a maximum of 40.
 
 *Steps to reproduce:*
@@ -73,10 +77,11 @@ BUG_005 - Password longer than 20 characters is accepted although the rule/messa
 
 *Actual:* Account created (row in oc_customer), no error.
 
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
 *Severity:* Minor
 *Test case:* TC_005
 *Requirement:* Req_001 / US_001
-*Evidence:* automation/reports/results.json (TC_005); catalog/controller/account/register.php line 196 (> 40)",Medium,severity-minor,cycle-1,"OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD"
+*Evidence:* automation/reports/results.json (TC_005); catalog/controller/account/register.php line 196 (> 40)",Medium,severity-minor,cycle-1
 BUG_006 - Wrong message after requesting a reset link: 'Your password has been successfully updated.',Bug,"After submitting the Forgotten Password form the customer is told the password was updated, but only a reset e-mail was sent. Misleading.
 
 *Steps to reproduce:*
@@ -88,10 +93,11 @@ BUG_006 - Wrong message after requesting a reset link: 'Your password has been s
 
 *Actual:* 'Success: Your password has been successfully updated.' (the e-mail with the link IS sent correctly).
 
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
 *Severity:* Minor
 *Test case:* TC_014
 *Requirement:* Req_002 / US_003
-*Evidence:* automation/reports/results.json (TC_014); catalog/controller/account/forgotten.php line 85 uses text_success",Medium,severity-minor,cycle-1,"OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD"
+*Evidence:* automation/reports/results.json (TC_014); catalog/controller/account/forgotten.php line 85 uses text_success",Medium,severity-minor,cycle-1
 BUG_007 - Registered checkout: the customer's default address is not pre-selected,Bug,"With 'I want to use an existing address' ticked, the address drop-down shows '--- Please Select ---' although the customer has a default address. The customer must pick it every time.
 
 *Steps to reproduce:*
@@ -103,10 +109,11 @@ BUG_007 - Registered checkout: the customer's default address is not pre-selecte
 
 *Actual:* '--- Please Select ---' is selected; after choosing the address manually, checkout continues normally.
 
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
 *Severity:* Minor
 *Test case:* TC_051
 *Requirement:* Req_007 / US_010
-*Evidence:* automation/reports/results.json (TC_051)",Low,severity-minor,cycle-1,"OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD"
+*Evidence:* automation/reports/results.json (TC_051)",Low,severity-minor,cycle-1
 BUG_008 - No warning when Terms & Conditions are not agreed - Confirm Order is only disabled,Bug,"When the Terms & Conditions switch is off, the Confirm Order button is shown greyed out with no explanation, so the customer does not know why the order cannot be placed.
 
 *Steps to reproduce:*
@@ -118,10 +125,11 @@ BUG_008 - No warning when Terms & Conditions are not agreed - Confirm Order is o
 
 *Actual:* Confirm Order is disabled, no message. (The order is correctly not placed.)
 
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
 *Severity:* Minor
 *Test case:* TC_056
 *Requirement:* Req_007 / US_010
-*Evidence:* automation/reports/results.json (TC_056)",Low,severity-minor,cycle-1,"OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD"
+*Evidence:* automation/reports/results.json (TC_056)",Low,severity-minor,cycle-1
 "BUG_009 - A customer's first and only address can be saved as non-default, leaving the customer with no default address",Bug,"If the first address is saved with Default Address = No, OpenCart stores it with oc_address.default = 0. The customer then has no default address (found by database check DB_009).
 
 *Steps to reproduce:*
@@ -133,10 +141,11 @@ BUG_008 - No warning when Terms & Conditions are not agreed - Confirm Order is o
 
 *Actual:* oc_address.default = 0 for the customer's only address.
 
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
 *Severity:* Minor
 *Test case:* TC_067, DB_009
 *Requirement:* Req_009 / US_013
-*Evidence:* automation/reports/db_report.md (DB_009)",Medium,severity-minor,cycle-1,"OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD"
+*Evidence:* automation/reports/db_report.md (DB_009)",Medium,severity-minor,cycle-1
 BUG_010 - API returns invalid JSON (PHP warning in the body) when shipping_address_id / payment_address_id is omitted,Bug,"api/sale/shipping_address and api/sale/payment_address read an optional field without checking it. The PHP warning 'Undefined array key ""shipping_address_id""' is printed before the JSON, so API clients cannot parse the response.
 
 *Steps to reproduce:*
@@ -147,10 +156,11 @@ BUG_010 - API returns invalid JSON (PHP warning in the body) when shipping_addre
 
 *Actual:* Body starts with '<b>Warning</b>: Undefined array key ""shipping_address_id"" ...' then the JSON. JSON parse fails.
 
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
 *Severity:* Major
 *Test case:* API_021
 *Requirement:* Req_007
-*Evidence:* api-testing/reports/newman_report.html (API_021)",Medium,severity-major,cycle-1,"OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD"
+*Evidence:* api-testing/reports/newman_report.html (API_021)",Medium,severity-major,cycle-1
 BUG_011 - Unauthenticated API call returns an HTML 404 page instead of a JSON 401/403 error,Bug,"Calling a protected API route without api_token returns the storefront 'page not found' HTML with status 404. No data leaks, but clients cannot tell an auth error from a wrong URL.
 
 *Steps to reproduce:*
@@ -160,10 +170,11 @@ GET index.php?route=api/sale/cart without api_token
 
 *Actual:* 404, Content-Type text/html, storefront not-found page.
 
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
 *Severity:* Minor
 *Test case:* API_004
 *Requirement:* NFR Security
-*Evidence:* api-testing/reports/newman_report.html (API_004)",Low,severity-minor,cycle-1,"OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD"
+*Evidence:* api-testing/reports/newman_report.html (API_004)",Low,severity-minor,cycle-1
 "BUG_012 - Invalid quantity (0, -2, abc, @#) shows 'Success: You have added ... to your shopping cart!' although nothing is added",Bug,"On the product page and in api/sale/cart.add, an invalid quantity gives a success message, but the cart is not changed. The customer is told the product was added when it was not.
 
 *Steps to reproduce:*
@@ -176,10 +187,11 @@ GET index.php?route=api/sale/cart without api_token
 
 *Actual:* 'Success: You have added iPhone to your shopping cart!' and the cart is empty. Same in the API (quantity=0 -> success).
 
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
 *Severity:* Minor
 *Test case:* TC_033, TC_034, API_011
 *Requirement:* Req_004 / US_006
-*Evidence:* automation/reports/results.json (TC_033, TC_034); api-testing/reports/newman_report.html (API_011)",Medium,severity-minor,cycle-1,"OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD"
+*Evidence:* automation/reports/results.json (TC_033, TC_034); api-testing/reports/newman_report.html (API_011)",Medium,severity-minor,cycle-1
 "BUG_013 - City length rule differs: API requires 3-128 characters, storefront 2-128",Bug,"The same address field has different validation in the API and the storefront.
 
 *Steps to reproduce:*
@@ -189,10 +201,11 @@ POST api/sale/shipping_address with empty fields
 
 *Actual:* 'City must be between 3 and 128 characters!'
 
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
 *Severity:* Minor
 *Test case:* API_020
 *Requirement:* Req_007
-*Evidence:* api-testing/reports/newman_report.html (API_020)",Low,severity-minor,cycle-1,"OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD"
+*Evidence:* api-testing/reports/newman_report.html (API_020)",Low,severity-minor,cycle-1
 "BUG_014 - Typo in API coupon error: ""reached it's usage limit""",Bug,"Storefront text is 'reached its usage limit!', API text has the wrong ""it's"".
 
 *Steps to reproduce:*
@@ -202,10 +215,11 @@ POST api/sale/coupon coupon=INVALID123
 
 *Actual:* '...reached it's usage limit!'
 
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
 *Severity:* Trivial
 *Test case:* API_014
 *Requirement:* Req_006
-*Evidence:* api-testing/reports/newman_report.html (API_014)",Low,severity-trivial,cycle-1,"OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD"
+*Evidence:* api-testing/reports/newman_report.html (API_014)",Low,severity-trivial,cycle-1
 BUG_015 - Demo user group 'Demonstration' has an empty permission value (not valid JSON),Bug,"oc_user_group.permission is '' for group 2. Users in this group get no permissions at all; the value should be a JSON object with access/modify lists.
 
 *Steps to reproduce:*
@@ -215,7 +229,8 @@ SELECT permission FROM oc_user_group WHERE user_group_id = 2
 
 *Actual:* '' (empty)
 
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
 *Severity:* Trivial
 *Test case:* DB_030
 *Requirement:* Req_015
-*Evidence:* automation/reports/db_report.md (DB_030)",Low,severity-trivial,cycle-1,"OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD"
+*Evidence:* automation/reports/db_report.md (DB_030)",Low,severity-trivial,cycle-1

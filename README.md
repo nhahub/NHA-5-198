@@ -46,8 +46,3 @@ run_all.sh           Runs the UI + DB suite (mvn test) and the API collection (n
 
 Import in this order with Jira's CSV importer (System > External system import > CSV): `jira_1_user_stories.csv` (Story),
 `jira_2_test_cases.csv` (Task, label `test-case`), `jira_3_bugs.csv` (Bug). Map *Summary, Issue Type, Description, Priority, Labels, Environment*.
-
-## Branching
-
-`main` holds the reviewed work; each member works on a branch (`automation`, `api-testing`, `database-testing`, `docs`)
-and merges through a pull request reviewed by another member.

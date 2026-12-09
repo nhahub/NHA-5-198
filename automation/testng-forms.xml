@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Field validation only. Add VM option -Dtc=TC_258,TC_259 to re-run single rows. -->
+<suite name="OpenCart Field Validation" verbose="1">
+  <listeners>
+    <listener class-name="opencart.base.ResultsListener"/>
+  </listeners>
+  <test name="Field validation">
+    <classes>
+      <class name="opencart.tests.FormValidationTests"/>
+    </classes>
+  </test>
+</suite>

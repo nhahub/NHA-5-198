@@ -1,0 +1,5140 @@
+Summary,Issue Type,Description,Priority,Labels,Labels,Labels
+TC_117 - Registration: First Name empty (below minimum) is rejected,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter First Name = empty
+4. Click Continue
+
+*Test data:*
+First Name: empty
+
+*Expected result:* The form is not submitted and 'First Name must be between 1 and 32 characters!' is shown under First Name.
+
+*Actual result (Cycle_1):* First Name empty (below minimum) is rejected -> firstname: 'First Name must be between 1 and 32 characters!'
+*Status:* Passed",High,test-case,Req_001,passed
+TC_118 - Registration: First Name 1 character (minimum) is accepted,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter First Name = 1 characters ('A' x 1)
+4. Click Continue
+
+*Test data:*
+First Name: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under First Name and the form is submitted.
+
+*Actual result (Cycle_1):* First Name 1 character (minimum) is accepted -> page changed to account/success
+*Status:* Passed",Medium,test-case,Req_001,passed
+TC_119 - Registration: First Name 32 characters (maximum) is accepted,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter First Name = 32 characters ('A' x 32)
+4. Click Continue
+
+*Test data:*
+First Name: 32 characters ('A' x 32)
+
+*Expected result:* The value is accepted: no message under First Name and the form is submitted.
+
+*Actual result (Cycle_1):* First Name 32 characters (maximum) is accepted -> page changed to account/success
+*Status:* Passed",Medium,test-case,Req_001,passed
+TC_120 - Registration: First Name 33 characters (above maximum) is rejected,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter First Name = 33 characters ('A' x 33)
+4. Click Continue
+
+*Test data:*
+First Name: 33 characters ('A' x 33)
+
+*Expected result:* The form is not submitted and 'First Name must be between 1 and 32 characters!' is shown under First Name.
+
+*Actual result (Cycle_1):* First Name 33 characters (above maximum) is rejected -> firstname: 'First Name must be between 1 and 32 characters!'
+*Status:* Passed",High,test-case,Req_001,passed
+TC_121 - Registration: Last Name empty (below minimum) is rejected,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter Last Name = empty
+4. Click Continue
+
+*Test data:*
+Last Name: empty
+
+*Expected result:* The form is not submitted and 'Last Name must be between 1 and 32 characters!' is shown under Last Name.
+
+*Actual result (Cycle_1):* Last Name empty (below minimum) is rejected -> lastname: 'Last Name must be between 1 and 32 characters!'
+*Status:* Passed",High,test-case,Req_001,passed
+TC_122 - Registration: Last Name 1 character (minimum) is accepted,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter Last Name = 1 characters ('A' x 1)
+4. Click Continue
+
+*Test data:*
+Last Name: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under Last Name and the form is submitted.
+
+*Actual result (Cycle_1):* Last Name 1 character (minimum) is accepted -> page changed to account/success
+*Status:* Passed",Medium,test-case,Req_001,passed
+TC_123 - Registration: Last Name 32 characters (maximum) is accepted,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter Last Name = 32 characters ('A' x 32)
+4. Click Continue
+
+*Test data:*
+Last Name: 32 characters ('A' x 32)
+
+*Expected result:* The value is accepted: no message under Last Name and the form is submitted.
+
+*Actual result (Cycle_1):* Last Name 32 characters (maximum) is accepted -> page changed to account/success
+*Status:* Passed",Medium,test-case,Req_001,passed
+TC_124 - Registration: Last Name 33 characters (above maximum) is rejected,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter Last Name = 33 characters ('A' x 33)
+4. Click Continue
+
+*Test data:*
+Last Name: 33 characters ('A' x 33)
+
+*Expected result:* The form is not submitted and 'Last Name must be between 1 and 32 characters!' is shown under Last Name.
+
+*Actual result (Cycle_1):* Last Name 33 characters (above maximum) is rejected -> lastname: 'Last Name must be between 1 and 32 characters!'
+*Status:* Passed",High,test-case,Req_001,passed
+"TC_125 - Registration: E-Mail invalid - plain text, no @ ('john.smith') is rejected",Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john.smith'
+4. Click Continue
+
+*Test data:*
+E-Mail: 'john.smith'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - plain text, no @ ('john.smith') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",High,test-case,Req_001,passed
+TC_126 - Registration: E-Mail invalid - nothing after @ ('john@') is rejected,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john@'
+4. Click Continue
+
+*Test data:*
+E-Mail: 'john@'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - nothing after @ ('john@') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",High,test-case,Req_001,passed
+TC_127 - Registration: E-Mail invalid - nothing before @ ('@testmail.com') is rejected,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter E-Mail = '@testmail.com'
+4. Click Continue
+
+*Test data:*
+E-Mail: '@testmail.com'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - nothing before @ ('@testmail.com') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",High,test-case,Req_001,passed
+TC_128 - Registration: E-Mail invalid - space inside ('john smith@testmail.com') is rejected,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john smith@testmail.com'
+4. Click Continue
+
+*Test data:*
+E-Mail: 'john smith@testmail.com'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - space inside ('john smith@testmail.com') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",High,test-case,Req_001,passed
+TC_129 - Registration: E-Mail invalid - two @ signs ('john@@testmail.com') is rejected,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john@@testmail.com'
+4. Click Continue
+
+*Test data:*
+E-Mail: 'john@@testmail.com'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - two @ signs ('john@@testmail.com') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",High,test-case,Req_001,passed
+TC_130 - Registration: E-Mail 96 characters (maximum) is accepted,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter E-Mail = a valid e-mail address of exactly 96 characters
+4. Click Continue
+
+*Test data:*
+E-Mail: a valid e-mail address of exactly 96 characters
+
+*Expected result:* The value is accepted: no message under E-Mail and the form is submitted.
+
+*Actual result (Cycle_1):* E-Mail 96 characters (maximum) is accepted -> page changed to account/success
+*Status:* Passed",Medium,test-case,Req_001,passed
+TC_131 - Registration: E-Mail 97 characters (above maximum 96) is rejected,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter E-Mail = a valid e-mail address of exactly 97 characters
+4. Click Continue
+
+*Test data:*
+E-Mail: a valid e-mail address of exactly 97 characters
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail 97 characters (above maximum 96) is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",High,test-case,Req_001,passed
+TC_132 - Registration: First Name in Arabic letters (محمد) is accepted,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter First Name = 'محمد'
+4. Click Continue
+
+*Test data:*
+First Name: 'محمد'
+
+*Expected result:* The value is accepted: no message under First Name and the form is submitted.
+
+*Actual result (Cycle_1):* First Name in Arabic letters (محمد) is accepted -> page changed to account/success
+*Status:* Passed",Medium,test-case,Req_001,passed
+TC_133 - Registration: Password 3 characters (below minimum) is rejected,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter Password = 3 characters ('A' x 3)
+4. Click Continue
+
+*Test data:*
+Password: 3 characters ('A' x 3)
+
+*Expected result:* The form is not submitted and 'Password must be between 4 and 20 characters!' is shown under Password.
+
+*Actual result (Cycle_1):* Password 3 characters (below minimum) is rejected -> password: 'Password must be between 4 and 20 characters!'
+*Status:* Passed",High,test-case,Req_001,passed
+TC_134 - Registration: Password 4 characters (minimum) is accepted,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter Password = 4 characters ('A' x 4)
+4. Click Continue
+
+*Test data:*
+Password: 4 characters ('A' x 4)
+
+*Expected result:* The value is accepted: no message under Password and the form is submitted.
+
+*Actual result (Cycle_1):* Password 4 characters (minimum) is accepted -> page changed to account/success
+*Status:* Passed",Medium,test-case,Req_001,passed
+TC_135 - Registration: Password 20 characters (maximum) is accepted,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter Password = 20 characters ('A' x 20)
+4. Click Continue
+
+*Test data:*
+Password: 20 characters ('A' x 20)
+
+*Expected result:* The value is accepted: no message under Password and the form is submitted.
+
+*Actual result (Cycle_1):* Password 20 characters (maximum) is accepted -> page changed to account/success
+*Status:* Passed",Medium,test-case,Req_001,passed
+TC_136 - Registration: Password 21 characters (above maximum) is rejected,Task,"*Scenario:* Registration (US_001)
+*Requirement:* Req_001
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open My Account > Register
+2. Fill every other field with valid data
+3. Enter Password = 21 characters ('A' x 21)
+4. Click Continue
+
+*Test data:*
+Password: 21 characters ('A' x 21)
+
+*Expected result:* The form is not submitted and 'Password must be between 4 and 20 characters!' is shown under Password.
+
+*Actual result (Cycle_1):* Password 21 characters (above maximum) is rejected -> page changed to account/success
+*Status:* Failed",High,test-case,Req_001,failed
+TC_137 - My Account: First Name empty (below minimum) is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter First Name = empty
+4. Click Continue
+
+*Test data:*
+First Name: empty
+
+*Expected result:* The form is not submitted and 'First Name must be between 1 and 32 characters!' is shown under First Name.
+
+*Actual result (Cycle_1):* First Name empty (below minimum) is rejected -> firstname: 'First Name must be between 1 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_138 - My Account: First Name 1 character (minimum) is accepted,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter First Name = 1 characters ('A' x 1)
+4. Click Continue
+
+*Test data:*
+First Name: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under First Name and the form is submitted.
+
+*Actual result (Cycle_1):* First Name 1 character (minimum) is accepted -> page changed to account/address
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_139 - My Account: First Name 32 characters (maximum) is accepted,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter First Name = 32 characters ('A' x 32)
+4. Click Continue
+
+*Test data:*
+First Name: 32 characters ('A' x 32)
+
+*Expected result:* The value is accepted: no message under First Name and the form is submitted.
+
+*Actual result (Cycle_1):* First Name 32 characters (maximum) is accepted -> page changed to account/address
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_140 - My Account: First Name 33 characters (above maximum) is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter First Name = 33 characters ('A' x 33)
+4. Click Continue
+
+*Test data:*
+First Name: 33 characters ('A' x 33)
+
+*Expected result:* The form is not submitted and 'First Name must be between 1 and 32 characters!' is shown under First Name.
+
+*Actual result (Cycle_1):* First Name 33 characters (above maximum) is rejected -> firstname: 'First Name must be between 1 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_141 - My Account: Last Name empty (below minimum) is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter Last Name = empty
+4. Click Continue
+
+*Test data:*
+Last Name: empty
+
+*Expected result:* The form is not submitted and 'Last Name must be between 1 and 32 characters!' is shown under Last Name.
+
+*Actual result (Cycle_1):* Last Name empty (below minimum) is rejected -> lastname: 'Last Name must be between 1 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_142 - My Account: Last Name 1 character (minimum) is accepted,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter Last Name = 1 characters ('A' x 1)
+4. Click Continue
+
+*Test data:*
+Last Name: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under Last Name and the form is submitted.
+
+*Actual result (Cycle_1):* Last Name 1 character (minimum) is accepted -> page changed to account/address
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_143 - My Account: Last Name 32 characters (maximum) is accepted,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter Last Name = 32 characters ('A' x 32)
+4. Click Continue
+
+*Test data:*
+Last Name: 32 characters ('A' x 32)
+
+*Expected result:* The value is accepted: no message under Last Name and the form is submitted.
+
+*Actual result (Cycle_1):* Last Name 32 characters (maximum) is accepted -> page changed to account/address
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_144 - My Account: Last Name 33 characters (above maximum) is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter Last Name = 33 characters ('A' x 33)
+4. Click Continue
+
+*Test data:*
+Last Name: 33 characters ('A' x 33)
+
+*Expected result:* The form is not submitted and 'Last Name must be between 1 and 32 characters!' is shown under Last Name.
+
+*Actual result (Cycle_1):* Last Name 33 characters (above maximum) is rejected -> lastname: 'Last Name must be between 1 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_145 - My Account: Address 1 2 characters (below minimum) is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter Address 1 = 2 characters ('A' x 2)
+4. Click Continue
+
+*Test data:*
+Address 1: 2 characters ('A' x 2)
+
+*Expected result:* The form is not submitted and 'Address must be between 3 and 128 characters!' is shown under Address 1.
+
+*Actual result (Cycle_1):* Address 1 2 characters (below minimum) is rejected -> address-1: 'Address must be between 3 and 128 characters!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_146 - My Account: Address 1 3 characters (minimum) is accepted,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter Address 1 = 3 characters ('A' x 3)
+4. Click Continue
+
+*Test data:*
+Address 1: 3 characters ('A' x 3)
+
+*Expected result:* The value is accepted: no message under Address 1 and the form is submitted.
+
+*Actual result (Cycle_1):* Address 1 3 characters (minimum) is accepted -> page changed to account/address
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_147 - My Account: Address 1 128 characters (maximum) is accepted,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter Address 1 = 128 characters ('A' x 128)
+4. Click Continue
+
+*Test data:*
+Address 1: 128 characters ('A' x 128)
+
+*Expected result:* The value is accepted: no message under Address 1 and the form is submitted.
+
+*Actual result (Cycle_1):* Address 1 128 characters (maximum) is accepted -> page changed to account/address
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_148 - My Account: Address 1 129 characters (above maximum) is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter Address 1 = 129 characters ('A' x 129)
+4. Click Continue
+
+*Test data:*
+Address 1: 129 characters ('A' x 129)
+
+*Expected result:* The form is not submitted and 'Address must be between 3 and 128 characters!' is shown under Address 1.
+
+*Actual result (Cycle_1):* Address 1 129 characters (above maximum) is rejected -> address-1: 'Address must be between 3 and 128 characters!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_149 - My Account: City 1 characters (below minimum) is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter City = 1 characters ('A' x 1)
+4. Click Continue
+
+*Test data:*
+City: 1 characters ('A' x 1)
+
+*Expected result:* The form is not submitted and 'City must be between 2 and 128 characters!' is shown under City.
+
+*Actual result (Cycle_1):* City 1 characters (below minimum) is rejected -> city: 'City must be between 2 and 128 characters!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_150 - My Account: City 2 characters (minimum) is accepted,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter City = 2 characters ('A' x 2)
+4. Click Continue
+
+*Test data:*
+City: 2 characters ('A' x 2)
+
+*Expected result:* The value is accepted: no message under City and the form is submitted.
+
+*Actual result (Cycle_1):* City 2 characters (minimum) is accepted -> page changed to account/address
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_151 - My Account: City 128 characters (maximum) is accepted,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter City = 128 characters ('A' x 128)
+4. Click Continue
+
+*Test data:*
+City: 128 characters ('A' x 128)
+
+*Expected result:* The value is accepted: no message under City and the form is submitted.
+
+*Actual result (Cycle_1):* City 128 characters (maximum) is accepted -> page changed to account/address
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_152 - My Account: City 129 characters (above maximum) is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter City = 129 characters ('A' x 129)
+4. Click Continue
+
+*Test data:*
+City: 129 characters ('A' x 129)
+
+*Expected result:* The form is not submitted and 'City must be between 2 and 128 characters!' is shown under City.
+
+*Actual result (Cycle_1):* City 129 characters (above maximum) is rejected -> city: 'City must be between 2 and 128 characters!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+"TC_153 - My Account: Postcode (United Kingdom, postcode required) 1 characters (below minimum) is rejected",Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter Postcode = 1 characters ('A' x 1)
+4. Click Continue
+
+*Test data:*
+Postcode: 1 characters ('A' x 1)
+
+*Expected result:* The form is not submitted and 'Postcode must be between 2 and 10 characters!' is shown under Postcode.
+
+*Actual result (Cycle_1):* Postcode (United Kingdom, postcode required) 1 characters (below minimum) is rejected -> postcode: 'Postcode must be between 2 and 10 characters!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+"TC_154 - My Account: Postcode (United Kingdom, postcode required) 2 characters (minimum) is accepted",Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter Postcode = 2 characters ('A' x 2)
+4. Click Continue
+
+*Test data:*
+Postcode: 2 characters ('A' x 2)
+
+*Expected result:* The value is accepted: no message under Postcode and the form is submitted.
+
+*Actual result (Cycle_1):* Postcode (United Kingdom, postcode required) 2 characters (minimum) is accepted -> page changed to account/address
+*Status:* Passed",Medium,test-case,Req_009,passed
+"TC_155 - My Account: Postcode (United Kingdom, postcode required) 10 characters (maximum) is accepted",Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter Postcode = 10 characters ('A' x 10)
+4. Click Continue
+
+*Test data:*
+Postcode: 10 characters ('A' x 10)
+
+*Expected result:* The value is accepted: no message under Postcode and the form is submitted.
+
+*Actual result (Cycle_1):* Postcode (United Kingdom, postcode required) 10 characters (maximum) is accepted -> page changed to account/address
+*Status:* Passed",Medium,test-case,Req_009,passed
+"TC_156 - My Account: Postcode (United Kingdom, postcode required) 11 characters (above maximum) is rejected",Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Enter Postcode = 11 characters ('A' x 11)
+4. Click Continue
+
+*Test data:*
+Postcode: 11 characters ('A' x 11)
+
+*Expected result:* The form is not submitted and 'Postcode must be between 2 and 10 characters!' is shown under Postcode.
+
+*Actual result (Cycle_1):* Postcode (United Kingdom, postcode required) 11 characters (above maximum) is rejected -> postcode: 'Postcode must be between 2 and 10 characters!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_157 - My Account: Postcode empty is accepted when the country does not require one (Egypt),Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Select Country = Egypt, Region = Al Iskandariyah and leave Postcode empty
+4. Click Continue
+
+*Test data:*
+Postcode (Egypt): empty
+
+*Expected result:* The value is accepted: no message under Postcode (Egypt) and the form is submitted.
+
+*Actual result (Cycle_1):* Postcode empty is accepted when the country does not require one (Egypt) -> page changed to account/address
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_158 - My Account: No country selected is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Leave Country at '--- Please Select ---'
+4. Click Continue
+
+*Test data:*
+Country: empty
+
+*Expected result:* The form is not submitted and 'Please select a country!' is shown under Country.
+
+*Actual result (Cycle_1):* No country selected is rejected -> page changed to account/address
+*Status:* Failed",Medium,test-case,Req_009,failed
+TC_159 - My Account: No region / state selected is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open Address Book > New Address
+2. Fill every other field with valid data
+3. Leave Region / State at '--- Please Select ---'
+4. Click Continue
+
+*Test data:*
+Region / State: empty
+
+*Expected result:* The form is not submitted and 'Please select a region / state!' is shown under Region / State.
+
+*Actual result (Cycle_1):* No region / state selected is rejected -> zone: 'Please select a region / state!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_160 - My Account: First Name empty (below minimum) is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Edit Account
+2. Fill every other field with valid data
+3. Enter First Name = empty
+4. Click Continue
+
+*Test data:*
+First Name: empty
+
+*Expected result:* The form is not submitted and 'First Name must be between 1 and 32 characters!' is shown under First Name.
+
+*Actual result (Cycle_1):* First Name empty (below minimum) is rejected -> firstname: 'First Name must be between 1 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_161 - My Account: First Name 1 character (minimum) is accepted,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Edit Account
+2. Fill every other field with valid data
+3. Enter First Name = 1 characters ('A' x 1)
+4. Click Continue
+
+*Test data:*
+First Name: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under First Name and the form is submitted.
+
+*Actual result (Cycle_1):* First Name 1 character (minimum) is accepted -> page changed to account/account
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_162 - My Account: First Name 32 characters (maximum) is accepted,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Edit Account
+2. Fill every other field with valid data
+3. Enter First Name = 32 characters ('A' x 32)
+4. Click Continue
+
+*Test data:*
+First Name: 32 characters ('A' x 32)
+
+*Expected result:* The value is accepted: no message under First Name and the form is submitted.
+
+*Actual result (Cycle_1):* First Name 32 characters (maximum) is accepted -> page changed to account/account
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_163 - My Account: First Name 33 characters (above maximum) is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Edit Account
+2. Fill every other field with valid data
+3. Enter First Name = 33 characters ('A' x 33)
+4. Click Continue
+
+*Test data:*
+First Name: 33 characters ('A' x 33)
+
+*Expected result:* The form is not submitted and 'First Name must be between 1 and 32 characters!' is shown under First Name.
+
+*Actual result (Cycle_1):* First Name 33 characters (above maximum) is rejected -> firstname: 'First Name must be between 1 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_164 - My Account: Last Name empty (below minimum) is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Edit Account
+2. Fill every other field with valid data
+3. Enter Last Name = empty
+4. Click Continue
+
+*Test data:*
+Last Name: empty
+
+*Expected result:* The form is not submitted and 'Last Name must be between 1 and 32 characters!' is shown under Last Name.
+
+*Actual result (Cycle_1):* Last Name empty (below minimum) is rejected -> lastname: 'Last Name must be between 1 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_165 - My Account: Last Name 1 character (minimum) is accepted,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Edit Account
+2. Fill every other field with valid data
+3. Enter Last Name = 1 characters ('A' x 1)
+4. Click Continue
+
+*Test data:*
+Last Name: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under Last Name and the form is submitted.
+
+*Actual result (Cycle_1):* Last Name 1 character (minimum) is accepted -> page changed to account/account
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_166 - My Account: Last Name 32 characters (maximum) is accepted,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Edit Account
+2. Fill every other field with valid data
+3. Enter Last Name = 32 characters ('A' x 32)
+4. Click Continue
+
+*Test data:*
+Last Name: 32 characters ('A' x 32)
+
+*Expected result:* The value is accepted: no message under Last Name and the form is submitted.
+
+*Actual result (Cycle_1):* Last Name 32 characters (maximum) is accepted -> page changed to account/account
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_167 - My Account: Last Name 33 characters (above maximum) is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Edit Account
+2. Fill every other field with valid data
+3. Enter Last Name = 33 characters ('A' x 33)
+4. Click Continue
+
+*Test data:*
+Last Name: 33 characters ('A' x 33)
+
+*Expected result:* The form is not submitted and 'Last Name must be between 1 and 32 characters!' is shown under Last Name.
+
+*Actual result (Cycle_1):* Last Name 33 characters (above maximum) is rejected -> lastname: 'Last Name must be between 1 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+"TC_168 - My Account: E-Mail invalid - plain text, no @ ('john.smith') is rejected",Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Edit Account
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john.smith'
+4. Click Continue
+
+*Test data:*
+E-Mail: 'john.smith'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - plain text, no @ ('john.smith') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_169 - My Account: E-Mail invalid - nothing after @ ('john@') is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Edit Account
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john@'
+4. Click Continue
+
+*Test data:*
+E-Mail: 'john@'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - nothing after @ ('john@') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_170 - My Account: E-Mail invalid - nothing before @ ('@testmail.com') is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Edit Account
+2. Fill every other field with valid data
+3. Enter E-Mail = '@testmail.com'
+4. Click Continue
+
+*Test data:*
+E-Mail: '@testmail.com'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - nothing before @ ('@testmail.com') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_171 - My Account: E-Mail invalid - space inside ('john smith@testmail.com') is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Edit Account
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john smith@testmail.com'
+4. Click Continue
+
+*Test data:*
+E-Mail: 'john smith@testmail.com'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - space inside ('john smith@testmail.com') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_172 - My Account: E-Mail invalid - two @ signs ('john@@testmail.com') is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Edit Account
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john@@testmail.com'
+4. Click Continue
+
+*Test data:*
+E-Mail: 'john@@testmail.com'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - two @ signs ('john@@testmail.com') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_173 - My Account: E-Mail 96 characters (maximum) is accepted,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Edit Account
+2. Fill every other field with valid data
+3. Enter E-Mail = a valid e-mail address of exactly 96 characters
+4. Click Continue
+
+*Test data:*
+E-Mail: a valid e-mail address of exactly 96 characters
+
+*Expected result:* The value is accepted: no message under E-Mail and the form is submitted.
+
+*Actual result (Cycle_1):* E-Mail 96 characters (maximum) is accepted -> page changed to account/account
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_174 - My Account: E-Mail 97 characters (above maximum 96) is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Edit Account
+2. Fill every other field with valid data
+3. Enter E-Mail = a valid e-mail address of exactly 97 characters
+4. Click Continue
+
+*Test data:*
+E-Mail: a valid e-mail address of exactly 97 characters
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail 97 characters (above maximum 96) is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_175 - My Account: New password 3 characters (below minimum) is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Password
+2. Fill every other field with valid data
+3. Enter Password = 3 characters ('A' x 3)
+4. Click Continue
+
+*Test data:*
+Password: 3 characters ('A' x 3)
+
+*Expected result:* The form is not submitted and 'Password must be between 4 and 20 characters!' is shown under Password.
+
+*Actual result (Cycle_1):* New password 3 characters (below minimum) is rejected -> password: 'Password must be between 4 and 20 characters!'
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_176 - My Account: New password 4 characters (minimum) is accepted,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Password
+2. Fill every other field with valid data
+3. Enter Password = 4 characters ('A' x 4)
+4. Click Continue
+
+*Test data:*
+Password: 4 characters ('A' x 4)
+
+*Expected result:* The value is accepted: no message under Password and the form is submitted.
+
+*Actual result (Cycle_1):* New password 4 characters (minimum) is accepted -> page changed to account/account
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_177 - My Account: New password 20 characters (maximum) is accepted,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Password
+2. Fill every other field with valid data
+3. Enter Password = 20 characters ('A' x 20)
+4. Click Continue
+
+*Test data:*
+Password: 20 characters ('A' x 20)
+
+*Expected result:* The value is accepted: no message under Password and the form is submitted.
+
+*Actual result (Cycle_1):* New password 20 characters (maximum) is accepted -> page changed to account/account
+*Status:* Passed",Medium,test-case,Req_009,passed
+TC_178 - My Account: New password 21 characters (above maximum) is rejected,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer account created and logged in (unique e-mail).
+
+*Steps:*
+1. Log in, open My Account > Password
+2. Fill every other field with valid data
+3. Enter Password = 21 characters ('A' x 21)
+4. Click Continue
+
+*Test data:*
+Password: 21 characters ('A' x 21)
+
+*Expected result:* The form is not submitted and 'Password must be between 4 and 20 characters!' is shown under Password.
+
+*Actual result (Cycle_1):* New password 21 characters (above maximum) is rejected -> page changed to account/account
+*Status:* Failed",Medium,test-case,Req_009,failed
+TC_179 - Contact Us: Your Name 2 characters (below minimum) is rejected,Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Contact Us (footer)
+2. Fill every other field with valid data
+3. Enter Name = 2 characters ('A' x 2)
+4. Click Submit
+
+*Test data:*
+Name: 2 characters ('A' x 2)
+
+*Expected result:* The form is not submitted and 'Name must be between 3 and 32 characters!' is shown under Name.
+
+*Actual result (Cycle_1):* Your Name 2 characters (below minimum) is rejected -> name: 'Name must be between 3 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_019,passed
+TC_180 - Contact Us: Your Name 3 characters (minimum) is accepted,Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Contact Us (footer)
+2. Fill every other field with valid data
+3. Enter Name = 3 characters ('A' x 3)
+4. Click Submit
+
+*Test data:*
+Name: 3 characters ('A' x 3)
+
+*Expected result:* The value is accepted: no message under Name and the form is submitted.
+
+*Actual result (Cycle_1):* Your Name 3 characters (minimum) is accepted -> page changed to information/contact.success
+*Status:* Passed",Medium,test-case,Req_019,passed
+TC_181 - Contact Us: Your Name 32 characters (maximum) is accepted,Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Contact Us (footer)
+2. Fill every other field with valid data
+3. Enter Name = 32 characters ('A' x 32)
+4. Click Submit
+
+*Test data:*
+Name: 32 characters ('A' x 32)
+
+*Expected result:* The value is accepted: no message under Name and the form is submitted.
+
+*Actual result (Cycle_1):* Your Name 32 characters (maximum) is accepted -> page changed to information/contact.success
+*Status:* Passed",Medium,test-case,Req_019,passed
+TC_182 - Contact Us: Your Name 33 characters (above maximum) is rejected,Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Contact Us (footer)
+2. Fill every other field with valid data
+3. Enter Name = 33 characters ('A' x 33)
+4. Click Submit
+
+*Test data:*
+Name: 33 characters ('A' x 33)
+
+*Expected result:* The form is not submitted and 'Name must be between 3 and 32 characters!' is shown under Name.
+
+*Actual result (Cycle_1):* Your Name 33 characters (above maximum) is rejected -> name: 'Name must be between 3 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_019,passed
+"TC_183 - Contact Us: E-Mail invalid - plain text, no @ ('john.smith') is rejected",Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Contact Us (footer)
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john.smith'
+4. Click Submit
+
+*Test data:*
+E-Mail: 'john.smith'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - plain text, no @ ('john.smith') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_019,passed
+TC_184 - Contact Us: E-Mail invalid - nothing after @ ('john@') is rejected,Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Contact Us (footer)
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john@'
+4. Click Submit
+
+*Test data:*
+E-Mail: 'john@'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - nothing after @ ('john@') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_019,passed
+TC_185 - Contact Us: E-Mail invalid - nothing before @ ('@testmail.com') is rejected,Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Contact Us (footer)
+2. Fill every other field with valid data
+3. Enter E-Mail = '@testmail.com'
+4. Click Submit
+
+*Test data:*
+E-Mail: '@testmail.com'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - nothing before @ ('@testmail.com') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_019,passed
+TC_186 - Contact Us: E-Mail invalid - space inside ('john smith@testmail.com') is rejected,Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Contact Us (footer)
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john smith@testmail.com'
+4. Click Submit
+
+*Test data:*
+E-Mail: 'john smith@testmail.com'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - space inside ('john smith@testmail.com') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_019,passed
+TC_187 - Contact Us: E-Mail invalid - two @ signs ('john@@testmail.com') is rejected,Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Contact Us (footer)
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john@@testmail.com'
+4. Click Submit
+
+*Test data:*
+E-Mail: 'john@@testmail.com'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - two @ signs ('john@@testmail.com') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_019,passed
+TC_188 - Contact Us: Enquiry written in Arabic (more than 10 characters) is accepted,Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Contact Us (footer)
+2. Fill every other field with valid data
+3. Enter Enquiry = 'هل تشحنون إلى الإسكندرية؟'
+4. Click Submit
+
+*Test data:*
+Enquiry: 'هل تشحنون إلى الإسكندرية؟'
+
+*Expected result:* The value is accepted: no message under Enquiry and the form is submitted.
+
+*Actual result (Cycle_1):* Enquiry written in Arabic (more than 10 characters) is accepted -> page changed to information/contact.success
+*Status:* Passed",Medium,test-case,Req_019,passed
+TC_189 - Contact Us: Enquiry 9 characters (below minimum) is rejected,Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Contact Us (footer)
+2. Fill every other field with valid data
+3. Enter Enquiry = 9 characters ('A' x 9)
+4. Click Submit
+
+*Test data:*
+Enquiry: 9 characters ('A' x 9)
+
+*Expected result:* The form is not submitted and 'Enquiry must be between 10 and 3000 characters!' is shown under Enquiry.
+
+*Actual result (Cycle_1):* Enquiry 9 characters (below minimum) is rejected -> enquiry: 'Enquiry must be between 10 and 3000 characters!'
+*Status:* Passed",Medium,test-case,Req_019,passed
+TC_190 - Contact Us: Enquiry 10 characters (minimum) is accepted,Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Contact Us (footer)
+2. Fill every other field with valid data
+3. Enter Enquiry = 10 characters ('A' x 10)
+4. Click Submit
+
+*Test data:*
+Enquiry: 10 characters ('A' x 10)
+
+*Expected result:* The value is accepted: no message under Enquiry and the form is submitted.
+
+*Actual result (Cycle_1):* Enquiry 10 characters (minimum) is accepted -> page changed to information/contact.success
+*Status:* Passed",Medium,test-case,Req_019,passed
+TC_191 - Contact Us: Enquiry 3000 characters (maximum) is accepted,Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Contact Us (footer)
+2. Fill every other field with valid data
+3. Enter Enquiry = 3000 characters ('A' x 3000)
+4. Click Submit
+
+*Test data:*
+Enquiry: 3000 characters ('A' x 3000)
+
+*Expected result:* The value is accepted: no message under Enquiry and the form is submitted.
+
+*Actual result (Cycle_1):* Enquiry 3000 characters (maximum) is accepted -> page changed to information/contact.success
+*Status:* Passed",Medium,test-case,Req_019,passed
+TC_192 - Contact Us: Enquiry 3001 characters (above maximum) is rejected,Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Contact Us (footer)
+2. Fill every other field with valid data
+3. Enter Enquiry = 3001 characters ('A' x 3001)
+4. Click Submit
+
+*Test data:*
+Enquiry: 3001 characters ('A' x 3001)
+
+*Expected result:* The form is not submitted and 'Enquiry must be between 10 and 3000 characters!' is shown under Enquiry.
+
+*Actual result (Cycle_1):* Enquiry 3001 characters (above maximum) is rejected -> enquiry: 'Enquiry must be between 10 and 3000 characters!'
+*Status:* Passed",Medium,test-case,Req_019,passed
+TC_193 - Product returns: First Name empty (below minimum) is rejected,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter First Name = empty
+4. Click Submit
+
+*Test data:*
+First Name: empty
+
+*Expected result:* The form is not submitted and 'First Name must be between 1 and 32 characters!' is shown under First Name.
+
+*Actual result (Cycle_1):* First Name empty (below minimum) is rejected -> firstname: 'First Name must be between 1 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_194 - Product returns: First Name 1 character (minimum) is accepted,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter First Name = 1 characters ('A' x 1)
+4. Click Submit
+
+*Test data:*
+First Name: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under First Name and the form is submitted.
+
+*Actual result (Cycle_1):* First Name 1 character (minimum) is accepted -> page changed to account/returns.success
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_195 - Product returns: First Name 32 characters (maximum) is accepted,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter First Name = 32 characters ('A' x 32)
+4. Click Submit
+
+*Test data:*
+First Name: 32 characters ('A' x 32)
+
+*Expected result:* The value is accepted: no message under First Name and the form is submitted.
+
+*Actual result (Cycle_1):* First Name 32 characters (maximum) is accepted -> page changed to account/returns.success
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_196 - Product returns: First Name 33 characters (above maximum) is rejected,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter First Name = 33 characters ('A' x 33)
+4. Click Submit
+
+*Test data:*
+First Name: 33 characters ('A' x 33)
+
+*Expected result:* The form is not submitted and 'First Name must be between 1 and 32 characters!' is shown under First Name.
+
+*Actual result (Cycle_1):* First Name 33 characters (above maximum) is rejected -> firstname: 'First Name must be between 1 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_197 - Product returns: Last Name empty (below minimum) is rejected,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Last Name = empty
+4. Click Submit
+
+*Test data:*
+Last Name: empty
+
+*Expected result:* The form is not submitted and 'Last Name must be between 1 and 32 characters!' is shown under Last Name.
+
+*Actual result (Cycle_1):* Last Name empty (below minimum) is rejected -> lastname: 'Last Name must be between 1 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_198 - Product returns: Last Name 1 character (minimum) is accepted,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Last Name = 1 characters ('A' x 1)
+4. Click Submit
+
+*Test data:*
+Last Name: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under Last Name and the form is submitted.
+
+*Actual result (Cycle_1):* Last Name 1 character (minimum) is accepted -> page changed to account/returns.success
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_199 - Product returns: Last Name 32 characters (maximum) is accepted,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Last Name = 32 characters ('A' x 32)
+4. Click Submit
+
+*Test data:*
+Last Name: 32 characters ('A' x 32)
+
+*Expected result:* The value is accepted: no message under Last Name and the form is submitted.
+
+*Actual result (Cycle_1):* Last Name 32 characters (maximum) is accepted -> page changed to account/returns.success
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_200 - Product returns: Last Name 33 characters (above maximum) is rejected,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Last Name = 33 characters ('A' x 33)
+4. Click Submit
+
+*Test data:*
+Last Name: 33 characters ('A' x 33)
+
+*Expected result:* The form is not submitted and 'Last Name must be between 1 and 32 characters!' is shown under Last Name.
+
+*Actual result (Cycle_1):* Last Name 33 characters (above maximum) is rejected -> lastname: 'Last Name must be between 1 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_020,passed
+"TC_201 - Product returns: E-Mail invalid - plain text, no @ ('john.smith') is rejected",Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john.smith'
+4. Click Submit
+
+*Test data:*
+E-Mail: 'john.smith'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - plain text, no @ ('john.smith') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_202 - Product returns: E-Mail invalid - nothing after @ ('john@') is rejected,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john@'
+4. Click Submit
+
+*Test data:*
+E-Mail: 'john@'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - nothing after @ ('john@') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_203 - Product returns: E-Mail invalid - nothing before @ ('@testmail.com') is rejected,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter E-Mail = '@testmail.com'
+4. Click Submit
+
+*Test data:*
+E-Mail: '@testmail.com'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - nothing before @ ('@testmail.com') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_204 - Product returns: Telephone 2 characters (below minimum) is rejected,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Telephone = 2 characters ('A' x 2)
+4. Click Submit
+
+*Test data:*
+Telephone: 2 characters ('A' x 2)
+
+*Expected result:* The form is not submitted and 'Telephone must be between 3 and 32 characters!' is shown under Telephone.
+
+*Actual result (Cycle_1):* Telephone 2 characters (below minimum) is rejected -> telephone: 'Telephone must be between 3 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_205 - Product returns: Telephone 3 characters (minimum) is accepted,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Telephone = 3 characters ('A' x 3)
+4. Click Submit
+
+*Test data:*
+Telephone: 3 characters ('A' x 3)
+
+*Expected result:* The value is accepted: no message under Telephone and the form is submitted.
+
+*Actual result (Cycle_1):* Telephone 3 characters (minimum) is accepted -> page changed to account/returns.success
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_206 - Product returns: Telephone 32 characters (maximum) is accepted,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Telephone = 32 characters ('A' x 32)
+4. Click Submit
+
+*Test data:*
+Telephone: 32 characters ('A' x 32)
+
+*Expected result:* The value is accepted: no message under Telephone and the form is submitted.
+
+*Actual result (Cycle_1):* Telephone 32 characters (maximum) is accepted -> page changed to account/returns.success
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_207 - Product returns: Telephone 33 characters (above maximum) is rejected,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Telephone = 33 characters ('A' x 33)
+4. Click Submit
+
+*Test data:*
+Telephone: 33 characters ('A' x 33)
+
+*Expected result:* The form is not submitted and 'Telephone must be between 3 and 32 characters!' is shown under Telephone.
+
+*Actual result (Cycle_1):* Telephone 33 characters (above maximum) is rejected -> telephone: 'Telephone must be between 3 and 32 characters!'
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_208 - Product returns: Order ID empty is rejected,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Order ID = empty
+4. Click Submit
+
+*Test data:*
+Order ID: empty
+
+*Expected result:* The form is not submitted and 'Order ID required!' is shown under Order ID.
+
+*Actual result (Cycle_1):* Order ID empty is rejected -> order-id: 'Order ID required!'
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_209 - Product returns: Product Name 3 characters (below minimum) is rejected,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Product Name = 3 characters ('A' x 3)
+4. Click Submit
+
+*Test data:*
+Product Name: 3 characters ('A' x 3)
+
+*Expected result:* The form is not submitted and 'Product Name must be greater than 3 and less than 255 characters!' is shown under Product Name.
+
+*Actual result (Cycle_1):* Product Name 3 characters (below minimum) is rejected -> page changed to account/returns.success
+*Status:* Failed",Medium,test-case,Req_020,failed
+TC_210 - Product returns: Product Name 4 characters (minimum) is accepted,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Product Name = 4 characters ('A' x 4)
+4. Click Submit
+
+*Test data:*
+Product Name: 4 characters ('A' x 4)
+
+*Expected result:* The value is accepted: no message under Product Name and the form is submitted.
+
+*Actual result (Cycle_1):* Product Name 4 characters (minimum) is accepted -> page changed to account/returns.success
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_211 - Product returns: Product Name 255 characters (maximum) is accepted,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Product Name = 255 characters ('A' x 255)
+4. Click Submit
+
+*Test data:*
+Product Name: 255 characters ('A' x 255)
+
+*Expected result:* The value is accepted: no message under Product Name and the form is submitted.
+
+*Actual result (Cycle_1):* Product Name 255 characters (maximum) is accepted -> page changed to account/returns.success
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_212 - Product returns: Product Name 256 characters (above maximum) is rejected,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Product Name = 256 characters ('A' x 256)
+4. Click Submit
+
+*Test data:*
+Product Name: 256 characters ('A' x 256)
+
+*Expected result:* The form is not submitted and 'Product Name must be greater than 3 and less than 255 characters!' is shown under Product Name.
+
+*Actual result (Cycle_1):* Product Name 256 characters (above maximum) is rejected -> product: 'Product Name must be greater than 3 and less than 255 characters!'
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_213 - Product returns: Product Model 3 characters (below minimum) is rejected,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Product Model = 3 characters ('A' x 3)
+4. Click Submit
+
+*Test data:*
+Product Model: 3 characters ('A' x 3)
+
+*Expected result:* The form is not submitted and 'Product Model must be greater than 3 and less than 64 characters!' is shown under Product Model.
+
+*Actual result (Cycle_1):* Product Model 3 characters (below minimum) is rejected -> page changed to account/returns.success
+*Status:* Failed",Medium,test-case,Req_020,failed
+TC_214 - Product returns: Product Model 4 characters (minimum) is accepted,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Product Model = 4 characters ('A' x 4)
+4. Click Submit
+
+*Test data:*
+Product Model: 4 characters ('A' x 4)
+
+*Expected result:* The value is accepted: no message under Product Model and the form is submitted.
+
+*Actual result (Cycle_1):* Product Model 4 characters (minimum) is accepted -> page changed to account/returns.success
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_215 - Product returns: Product Model 64 characters (maximum) is accepted,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Product Model = 64 characters ('A' x 64)
+4. Click Submit
+
+*Test data:*
+Product Model: 64 characters ('A' x 64)
+
+*Expected result:* The value is accepted: no message under Product Model and the form is submitted.
+
+*Actual result (Cycle_1):* Product Model 64 characters (maximum) is accepted -> page changed to account/returns.success
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_216 - Product returns: Product Model 65 characters (above maximum) is rejected,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Enter Product Model = 65 characters ('A' x 65)
+4. Click Submit
+
+*Test data:*
+Product Model: 65 characters ('A' x 65)
+
+*Expected result:* The form is not submitted and 'Product Model must be greater than 3 and less than 64 characters!' is shown under Product Model.
+
+*Actual result (Cycle_1):* Product Model 65 characters (above maximum) is rejected -> model: 'Product Model must be greater than 3 and less than 64 characters!'
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_217 - Product returns: No return reason selected is rejected,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns (footer)
+2. Fill every other field with valid data
+3. Do not select any Reason for Return
+4. Click Submit
+
+*Test data:*
+Reason for Return: empty
+
+*Expected result:* The form is not submitted and 'You must select a return product reason!' is shown under Reason for Return.
+
+*Actual result (Cycle_1):* No return reason selected is rejected -> reason: 'You must select a return product reason!'
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_218 - Gift certificates: Recipient's Name empty (below minimum) is rejected,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Recipient's Name = empty
+4. Click Continue
+
+*Test data:*
+Recipient's Name: empty
+
+*Expected result:* The form is not submitted and 'Recipient's Name must be between 1 and 64 characters!' is shown under Recipient's Name.
+
+*Actual result (Cycle_1):* Recipient's Name empty (below minimum) is rejected -> to-name: 'Recipient's Name must be between 1 and 64 characters!'
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_219 - Gift certificates: Recipient's Name 1 character (minimum) is accepted,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Recipient's Name = 1 characters ('A' x 1)
+4. Click Continue
+
+*Test data:*
+Recipient's Name: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under Recipient's Name and the form is submitted.
+
+*Actual result (Cycle_1):* Recipient's Name 1 character (minimum) is accepted -> page changed to checkout/voucher.success
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_220 - Gift certificates: Recipient's Name 64 characters (maximum) is accepted,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Recipient's Name = 64 characters ('A' x 64)
+4. Click Continue
+
+*Test data:*
+Recipient's Name: 64 characters ('A' x 64)
+
+*Expected result:* The value is accepted: no message under Recipient's Name and the form is submitted.
+
+*Actual result (Cycle_1):* Recipient's Name 64 characters (maximum) is accepted -> page changed to checkout/voucher.success
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_221 - Gift certificates: Recipient's Name 65 characters (above maximum) is rejected,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Recipient's Name = 65 characters ('A' x 65)
+4. Click Continue
+
+*Test data:*
+Recipient's Name: 65 characters ('A' x 65)
+
+*Expected result:* The form is not submitted and 'Recipient's Name must be between 1 and 64 characters!' is shown under Recipient's Name.
+
+*Actual result (Cycle_1):* Recipient's Name 65 characters (above maximum) is rejected -> to-name: 'Recipient's Name must be between 1 and 64 characters!'
+*Status:* Passed",Medium,test-case,Req_022,passed
+"TC_222 - Gift certificates: Recipient's E-mail invalid - plain text, no @ ('john.smith') is rejected",Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Recipient's E-mail = 'john.smith'
+4. Click Continue
+
+*Test data:*
+Recipient's E-mail: 'john.smith'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under Recipient's E-mail.
+
+*Actual result (Cycle_1):* Recipient's E-mail invalid - plain text, no @ ('john.smith') is rejected -> to-email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_223 - Gift certificates: Recipient's E-mail invalid - nothing after @ ('john@') is rejected,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Recipient's E-mail = 'john@'
+4. Click Continue
+
+*Test data:*
+Recipient's E-mail: 'john@'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under Recipient's E-mail.
+
+*Actual result (Cycle_1):* Recipient's E-mail invalid - nothing after @ ('john@') is rejected -> to-email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_224 - Gift certificates: Recipient's E-mail invalid - nothing before @ ('@testmail.com') is rejected,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Recipient's E-mail = '@testmail.com'
+4. Click Continue
+
+*Test data:*
+Recipient's E-mail: '@testmail.com'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under Recipient's E-mail.
+
+*Actual result (Cycle_1):* Recipient's E-mail invalid - nothing before @ ('@testmail.com') is rejected -> to-email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_225 - Gift certificates: Your Name empty (below minimum) is rejected,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Your Name = empty
+4. Click Continue
+
+*Test data:*
+Your Name: empty
+
+*Expected result:* The form is not submitted and 'Your Name must be between 1 and 64 characters!' is shown under Your Name.
+
+*Actual result (Cycle_1):* Your Name empty (below minimum) is rejected -> from-name: 'Your Name must be between 1 and 64 characters!'
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_226 - Gift certificates: Your Name 1 character (minimum) is accepted,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Your Name = 1 characters ('A' x 1)
+4. Click Continue
+
+*Test data:*
+Your Name: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under Your Name and the form is submitted.
+
+*Actual result (Cycle_1):* Your Name 1 character (minimum) is accepted -> page changed to checkout/voucher.success
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_227 - Gift certificates: Your Name 64 characters (maximum) is accepted,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Your Name = 64 characters ('A' x 64)
+4. Click Continue
+
+*Test data:*
+Your Name: 64 characters ('A' x 64)
+
+*Expected result:* The value is accepted: no message under Your Name and the form is submitted.
+
+*Actual result (Cycle_1):* Your Name 64 characters (maximum) is accepted -> page changed to checkout/voucher.success
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_228 - Gift certificates: Your Name 65 characters (above maximum) is rejected,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Your Name = 65 characters ('A' x 65)
+4. Click Continue
+
+*Test data:*
+Your Name: 65 characters ('A' x 65)
+
+*Expected result:* The form is not submitted and 'Your Name must be between 1 and 64 characters!' is shown under Your Name.
+
+*Actual result (Cycle_1):* Your Name 65 characters (above maximum) is rejected -> from-name: 'Your Name must be between 1 and 64 characters!'
+*Status:* Passed",Medium,test-case,Req_022,passed
+"TC_229 - Gift certificates: Your E-mail invalid - plain text, no @ ('john.smith') is rejected",Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Your E-mail = 'john.smith'
+4. Click Continue
+
+*Test data:*
+Your E-mail: 'john.smith'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under Your E-mail.
+
+*Actual result (Cycle_1):* Your E-mail invalid - plain text, no @ ('john.smith') is rejected -> from-email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_230 - Gift certificates: Your E-mail invalid - nothing after @ ('john@') is rejected,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Your E-mail = 'john@'
+4. Click Continue
+
+*Test data:*
+Your E-mail: 'john@'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under Your E-mail.
+
+*Actual result (Cycle_1):* Your E-mail invalid - nothing after @ ('john@') is rejected -> from-email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_231 - Gift certificates: Your E-mail invalid - nothing before @ ('@testmail.com') is rejected,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Your E-mail = '@testmail.com'
+4. Click Continue
+
+*Test data:*
+Your E-mail: '@testmail.com'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under Your E-mail.
+
+*Actual result (Cycle_1):* Your E-mail invalid - nothing before @ ('@testmail.com') is rejected -> from-email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_232 - Gift certificates: No gift certificate theme selected is rejected,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Do not select a Gift Certificate Theme
+4. Click Continue
+
+*Test data:*
+Gift Certificate Theme: empty
+
+*Expected result:* The form is not submitted and 'You must select a theme!' is shown under Gift Certificate Theme.
+
+*Actual result (Cycle_1):* No gift certificate theme selected is rejected -> theme: 'You must select a theme!'
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_233 - Gift certificates: Amount 0 (below minimum $1.00) is rejected,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Amount = '0'
+4. Click Continue
+
+*Test data:*
+Amount: '0'
+
+*Expected result:* The form is not submitted and 'Amount must be between $1.00 and $1,000.00!' is shown under Amount.
+
+*Actual result (Cycle_1):* Amount 0 (below minimum $1.00) is rejected -> amount: 'Amount must be between $1.00 and $1,000.00!'
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_234 - Gift certificates: Amount 1 (minimum) is accepted,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Amount = '1'
+4. Click Continue
+
+*Test data:*
+Amount: '1'
+
+*Expected result:* The value is accepted: no message under Amount and the form is submitted.
+
+*Actual result (Cycle_1):* Amount 1 (minimum) is accepted -> page changed to checkout/voucher.success
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_235 - Gift certificates: Amount 1000 (maximum) is accepted,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Amount = '1000'
+4. Click Continue
+
+*Test data:*
+Amount: '1000'
+
+*Expected result:* The value is accepted: no message under Amount and the form is submitted.
+
+*Actual result (Cycle_1):* Amount 1000 (maximum) is accepted -> page changed to checkout/voucher.success
+*Status:* Passed",Medium,test-case,Req_022,passed
+"TC_236 - Gift certificates: Amount 1001 (above maximum $1,000.00) is rejected",Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Enter Amount = '1001'
+4. Click Continue
+
+*Test data:*
+Amount: '1001'
+
+*Expected result:* The form is not submitted and 'Amount must be between $1.00 and $1,000.00!' is shown under Amount.
+
+*Actual result (Cycle_1):* Amount 1001 (above maximum $1,000.00) is rejected -> amount: 'Amount must be between $1.00 and $1,000.00!'
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_237 - Gift certificates: Non-refundable agreement not ticked is rejected,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates (footer)
+2. Fill every other field with valid data
+3. Do not tick 'I understand that gift certificates are non-refundable'
+4. Click Continue
+
+*Test data:*
+non-refundable agreement: empty
+
+*Expected result:* The form is not submitted and 'Warning: You must agree that the gift certificates are non-refundable!' is shown.
+
+*Actual result (Cycle_1):* Non-refundable agreement not ticked is rejected -> page changed to checkout/voucher.success
+*Status:* Failed",Medium,test-case,Req_022,failed
+TC_238 - Admin Coupons: Coupon Name 2 characters (below minimum) is rejected,Task,"*Scenario:* Admin Coupons (US_018)
+*Requirement:* Req_014
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Marketing > Coupons > Add New
+2. Fill every other field with valid data
+3. Enter Name = 2 characters ('A' x 2)
+4. Click Save
+
+*Test data:*
+Name: 2 characters ('A' x 2)
+
+*Expected result:* The form is not submitted and 'Coupon Name must be between 3 and 128 characters!' is shown under Name.
+
+*Actual result (Cycle_1):* Coupon Name 2 characters (below minimum) is rejected -> name: 'Coupon Name must be between 3 and 128 characters!'
+*Status:* Passed",Medium,test-case,Req_014,passed
+TC_239 - Admin Coupons: Coupon Name 3 characters (minimum) is accepted,Task,"*Scenario:* Admin Coupons (US_018)
+*Requirement:* Req_014
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Marketing > Coupons > Add New
+2. Fill every other field with valid data
+3. Enter Name = 3 characters ('A' x 3)
+4. Click Save
+
+*Test data:*
+Name: 3 characters ('A' x 3)
+
+*Expected result:* The value is accepted: no message under Name and the form is submitted.
+
+*Actual result (Cycle_1):* Coupon Name 3 characters (minimum) is accepted -> alert 'Success: You have modified coupons!'
+*Status:* Passed",Medium,test-case,Req_014,passed
+TC_240 - Admin Coupons: Coupon Name 128 characters (maximum) is accepted,Task,"*Scenario:* Admin Coupons (US_018)
+*Requirement:* Req_014
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Marketing > Coupons > Add New
+2. Fill every other field with valid data
+3. Enter Name = 128 characters ('A' x 128)
+4. Click Save
+
+*Test data:*
+Name: 128 characters ('A' x 128)
+
+*Expected result:* The value is accepted: no message under Name and the form is submitted.
+
+*Actual result (Cycle_1):* Coupon Name 128 characters (maximum) is accepted -> alert 'Success: You have modified coupons!'
+*Status:* Passed",Medium,test-case,Req_014,passed
+TC_241 - Admin Coupons: Coupon Name 129 characters (above maximum) is rejected,Task,"*Scenario:* Admin Coupons (US_018)
+*Requirement:* Req_014
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Marketing > Coupons > Add New
+2. Fill every other field with valid data
+3. Enter Name = 129 characters ('A' x 129)
+4. Click Save
+
+*Test data:*
+Name: 129 characters ('A' x 129)
+
+*Expected result:* The form is not submitted and 'Coupon Name must be between 3 and 128 characters!' is shown under Name.
+
+*Actual result (Cycle_1):* Coupon Name 129 characters (above maximum) is rejected -> name: 'Coupon Name must be between 3 and 128 characters!'
+*Status:* Passed",Medium,test-case,Req_014,passed
+TC_242 - Admin Customers: First Name empty (below minimum) is rejected,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Customers > Customers > Add New
+2. Fill every other field with valid data
+3. Enter First Name = empty
+4. Click Save
+
+*Test data:*
+First Name: empty
+
+*Expected result:* The form is not submitted and 'First Name must be between 1 and 32 characters!' is shown under First Name.
+
+*Actual result (Cycle_1):* First Name empty (below minimum) is rejected -> alert 'Warning: Please check the form carefully for errors!'; firstname: 'First Name must be between 1 and 32 characters!'
+*Status:* Passed",High,test-case,Req_013,passed
+TC_243 - Admin Customers: First Name 1 character (minimum) is accepted,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Customers > Customers > Add New
+2. Fill every other field with valid data
+3. Enter First Name = 1 characters ('A' x 1)
+4. Click Save
+
+*Test data:*
+First Name: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under First Name and the form is submitted.
+
+*Actual result (Cycle_1):* First Name 1 character (minimum) is accepted -> alert 'Success: You have modified customers!'
+*Status:* Passed",Medium,test-case,Req_013,passed
+TC_244 - Admin Customers: First Name 32 characters (maximum) is accepted,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Customers > Customers > Add New
+2. Fill every other field with valid data
+3. Enter First Name = 32 characters ('A' x 32)
+4. Click Save
+
+*Test data:*
+First Name: 32 characters ('A' x 32)
+
+*Expected result:* The value is accepted: no message under First Name and the form is submitted.
+
+*Actual result (Cycle_1):* First Name 32 characters (maximum) is accepted -> alert 'Success: You have modified customers!'
+*Status:* Passed",Medium,test-case,Req_013,passed
+TC_245 - Admin Customers: First Name 33 characters (above maximum) is rejected,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Customers > Customers > Add New
+2. Fill every other field with valid data
+3. Enter First Name = 33 characters ('A' x 33)
+4. Click Save
+
+*Test data:*
+First Name: 33 characters ('A' x 33)
+
+*Expected result:* The form is not submitted and 'First Name must be between 1 and 32 characters!' is shown under First Name.
+
+*Actual result (Cycle_1):* First Name 33 characters (above maximum) is rejected -> alert 'Warning: Please check the form carefully for errors!'; firstname: 'First Name must be between 1 and 32 characters!'
+*Status:* Passed",High,test-case,Req_013,passed
+TC_246 - Admin Customers: Last Name empty (below minimum) is rejected,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Customers > Customers > Add New
+2. Fill every other field with valid data
+3. Enter Last Name = empty
+4. Click Save
+
+*Test data:*
+Last Name: empty
+
+*Expected result:* The form is not submitted and 'Last Name must be between 1 and 32 characters!' is shown under Last Name.
+
+*Actual result (Cycle_1):* Last Name empty (below minimum) is rejected -> alert 'Warning: Please check the form carefully for errors!'; lastname: 'Last Name must be between 1 and 32 characters!'
+*Status:* Passed",High,test-case,Req_013,passed
+TC_247 - Admin Customers: Last Name 1 character (minimum) is accepted,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Customers > Customers > Add New
+2. Fill every other field with valid data
+3. Enter Last Name = 1 characters ('A' x 1)
+4. Click Save
+
+*Test data:*
+Last Name: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under Last Name and the form is submitted.
+
+*Actual result (Cycle_1):* Last Name 1 character (minimum) is accepted -> alert 'Success: You have modified customers!'
+*Status:* Passed",Medium,test-case,Req_013,passed
+TC_248 - Admin Customers: Last Name 32 characters (maximum) is accepted,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Customers > Customers > Add New
+2. Fill every other field with valid data
+3. Enter Last Name = 32 characters ('A' x 32)
+4. Click Save
+
+*Test data:*
+Last Name: 32 characters ('A' x 32)
+
+*Expected result:* The value is accepted: no message under Last Name and the form is submitted.
+
+*Actual result (Cycle_1):* Last Name 32 characters (maximum) is accepted -> alert 'Success: You have modified customers!'
+*Status:* Passed",Medium,test-case,Req_013,passed
+TC_249 - Admin Customers: Last Name 33 characters (above maximum) is rejected,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Customers > Customers > Add New
+2. Fill every other field with valid data
+3. Enter Last Name = 33 characters ('A' x 33)
+4. Click Save
+
+*Test data:*
+Last Name: 33 characters ('A' x 33)
+
+*Expected result:* The form is not submitted and 'Last Name must be between 1 and 32 characters!' is shown under Last Name.
+
+*Actual result (Cycle_1):* Last Name 33 characters (above maximum) is rejected -> alert 'Warning: Please check the form carefully for errors!'; lastname: 'Last Name must be between 1 and 32 characters!'
+*Status:* Passed",High,test-case,Req_013,passed
+"TC_250 - Admin Customers: E-Mail invalid - plain text, no @ ('john.smith') is rejected",Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Customers > Customers > Add New
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john.smith'
+4. Click Save
+
+*Test data:*
+E-Mail: 'john.smith'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - plain text, no @ ('john.smith') is rejected -> alert 'Warning: Please check the form carefully for errors!'; email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",High,test-case,Req_013,passed
+TC_251 - Admin Customers: E-Mail invalid - nothing after @ ('john@') is rejected,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Customers > Customers > Add New
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john@'
+4. Click Save
+
+*Test data:*
+E-Mail: 'john@'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - nothing after @ ('john@') is rejected -> alert 'Warning: Please check the form carefully for errors!'; email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",High,test-case,Req_013,passed
+TC_252 - Admin Customers: E-Mail invalid - nothing before @ ('@testmail.com') is rejected,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Customers > Customers > Add New
+2. Fill every other field with valid data
+3. Enter E-Mail = '@testmail.com'
+4. Click Save
+
+*Test data:*
+E-Mail: '@testmail.com'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - nothing before @ ('@testmail.com') is rejected -> alert 'Warning: Please check the form carefully for errors!'; email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",High,test-case,Req_013,passed
+TC_253 - Admin Customers: Password 3 characters (below minimum) is rejected,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Customers > Customers > Add New
+2. Fill every other field with valid data
+3. Enter Password = 3 characters ('A' x 3)
+4. Click Save
+
+*Test data:*
+Password: 3 characters ('A' x 3)
+
+*Expected result:* The form is not submitted and 'Password must be between 4 and 20 characters!' is shown under Password.
+
+*Actual result (Cycle_1):* Password 3 characters (below minimum) is rejected -> alert 'Warning: Please check the form carefully for errors!'; password: 'Password must be between 4 and 20 characters!'
+*Status:* Passed",High,test-case,Req_013,passed
+TC_254 - Admin Customers: Password 4 characters (minimum) is accepted,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Customers > Customers > Add New
+2. Fill every other field with valid data
+3. Enter Password = 4 characters ('A' x 4)
+4. Click Save
+
+*Test data:*
+Password: 4 characters ('A' x 4)
+
+*Expected result:* The value is accepted: no message under Password and the form is submitted.
+
+*Actual result (Cycle_1):* Password 4 characters (minimum) is accepted -> alert 'Success: You have modified customers!'
+*Status:* Passed",Medium,test-case,Req_013,passed
+TC_255 - Admin Customers: Password 20 characters (maximum) is accepted,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Customers > Customers > Add New
+2. Fill every other field with valid data
+3. Enter Password = 20 characters ('A' x 20)
+4. Click Save
+
+*Test data:*
+Password: 20 characters ('A' x 20)
+
+*Expected result:* The value is accepted: no message under Password and the form is submitted.
+
+*Actual result (Cycle_1):* Password 20 characters (maximum) is accepted -> alert 'Success: You have modified customers!'
+*Status:* Passed",Medium,test-case,Req_013,passed
+TC_256 - Admin Customers: Password 21 characters (above maximum) is rejected,Task,"*Scenario:* Admin Customers (US_017)
+*Requirement:* Req_013
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Customers > Customers > Add New
+2. Fill every other field with valid data
+3. Enter Password = 21 characters ('A' x 21)
+4. Click Save
+
+*Test data:*
+Password: 21 characters ('A' x 21)
+
+*Expected result:* The form is not submitted and 'Password must be between 4 and 20 characters!' is shown under Password.
+
+*Actual result (Cycle_1):* Password 21 characters (above maximum) is rejected -> alert 'Success: You have modified customers!'
+*Status:* Failed",High,test-case,Req_013,failed
+TC_257 - Admin Users & Permissions: Username 2 characters (below minimum) is rejected,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter Username = 2 characters ('A' x 2)
+4. Click Save
+
+*Test data:*
+Username: 2 characters ('A' x 2)
+
+*Expected result:* The form is not submitted and 'Username must be between 3 and 20 characters!' is shown under Username.
+
+*Actual result (Cycle_1):* Username 2 characters (below minimum) is rejected -> username: 'Username must be between 3 and 20 characters!'
+*Status:* Passed",High,test-case,Req_015,passed
+TC_258 - Admin Users & Permissions: Username 3 characters (minimum) is accepted,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter Username = 3 random lowercase letters (a new, unused username)
+4. Click Save
+
+*Test data:*
+Username: 3 random lowercase letters (a new, unused username)
+
+*Expected result:* The value is accepted: no message under Username and the form is submitted.
+
+*Actual result (Cycle_1):* Username 3 characters (minimum) is accepted -> alert 'Success: You have modified users!'
+*Status:* Passed",Medium,test-case,Req_015,passed
+TC_259 - Admin Users & Permissions: Username 20 characters (maximum) is accepted,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter Username = 20 random lowercase letters (a new, unused username)
+4. Click Save
+
+*Test data:*
+Username: 20 random lowercase letters (a new, unused username)
+
+*Expected result:* The value is accepted: no message under Username and the form is submitted.
+
+*Actual result (Cycle_1):* Username 20 characters (maximum) is accepted -> alert 'Success: You have modified users!'
+*Status:* Passed",Medium,test-case,Req_015,passed
+TC_260 - Admin Users & Permissions: Username 21 characters (above maximum) is rejected,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter Username = 21 characters ('A' x 21)
+4. Click Save
+
+*Test data:*
+Username: 21 characters ('A' x 21)
+
+*Expected result:* The form is not submitted and 'Username must be between 3 and 20 characters!' is shown under Username.
+
+*Actual result (Cycle_1):* Username 21 characters (above maximum) is rejected -> username: 'Username must be between 3 and 20 characters!'
+*Status:* Passed",High,test-case,Req_015,passed
+TC_261 - Admin Users & Permissions: First Name empty (below minimum) is rejected,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter First Name = empty
+4. Click Save
+
+*Test data:*
+First Name: empty
+
+*Expected result:* The form is not submitted and 'First Name must be between 1 and 32 characters!' is shown under First Name.
+
+*Actual result (Cycle_1):* First Name empty (below minimum) is rejected -> firstname: 'First Name must be between 1 and 32 characters!'
+*Status:* Passed",High,test-case,Req_015,passed
+TC_262 - Admin Users & Permissions: First Name 1 character (minimum) is accepted,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter First Name = 1 characters ('A' x 1)
+4. Click Save
+
+*Test data:*
+First Name: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under First Name and the form is submitted.
+
+*Actual result (Cycle_1):* First Name 1 character (minimum) is accepted -> alert 'Success: You have modified users!'
+*Status:* Passed",Medium,test-case,Req_015,passed
+TC_263 - Admin Users & Permissions: First Name 32 characters (maximum) is accepted,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter First Name = 32 characters ('A' x 32)
+4. Click Save
+
+*Test data:*
+First Name: 32 characters ('A' x 32)
+
+*Expected result:* The value is accepted: no message under First Name and the form is submitted.
+
+*Actual result (Cycle_1):* First Name 32 characters (maximum) is accepted -> alert 'Success: You have modified users!'
+*Status:* Passed",Medium,test-case,Req_015,passed
+TC_264 - Admin Users & Permissions: First Name 33 characters (above maximum) is rejected,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter First Name = 33 characters ('A' x 33)
+4. Click Save
+
+*Test data:*
+First Name: 33 characters ('A' x 33)
+
+*Expected result:* The form is not submitted and 'First Name must be between 1 and 32 characters!' is shown under First Name.
+
+*Actual result (Cycle_1):* First Name 33 characters (above maximum) is rejected -> firstname: 'First Name must be between 1 and 32 characters!'
+*Status:* Passed",High,test-case,Req_015,passed
+TC_265 - Admin Users & Permissions: Last Name empty (below minimum) is rejected,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter Last Name = empty
+4. Click Save
+
+*Test data:*
+Last Name: empty
+
+*Expected result:* The form is not submitted and 'Last Name must be between 1 and 32 characters!' is shown under Last Name.
+
+*Actual result (Cycle_1):* Last Name empty (below minimum) is rejected -> lastname: 'Last Name must be between 1 and 32 characters!'
+*Status:* Passed",High,test-case,Req_015,passed
+TC_266 - Admin Users & Permissions: Last Name 1 character (minimum) is accepted,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter Last Name = 1 characters ('A' x 1)
+4. Click Save
+
+*Test data:*
+Last Name: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under Last Name and the form is submitted.
+
+*Actual result (Cycle_1):* Last Name 1 character (minimum) is accepted -> alert 'Success: You have modified users!'
+*Status:* Passed",Medium,test-case,Req_015,passed
+TC_267 - Admin Users & Permissions: Last Name 32 characters (maximum) is accepted,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter Last Name = 32 characters ('A' x 32)
+4. Click Save
+
+*Test data:*
+Last Name: 32 characters ('A' x 32)
+
+*Expected result:* The value is accepted: no message under Last Name and the form is submitted.
+
+*Actual result (Cycle_1):* Last Name 32 characters (maximum) is accepted -> alert 'Success: You have modified users!'
+*Status:* Passed",Medium,test-case,Req_015,passed
+TC_268 - Admin Users & Permissions: Last Name 33 characters (above maximum) is rejected,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter Last Name = 33 characters ('A' x 33)
+4. Click Save
+
+*Test data:*
+Last Name: 33 characters ('A' x 33)
+
+*Expected result:* The form is not submitted and 'Last Name must be between 1 and 32 characters!' is shown under Last Name.
+
+*Actual result (Cycle_1):* Last Name 33 characters (above maximum) is rejected -> lastname: 'Last Name must be between 1 and 32 characters!'
+*Status:* Passed",High,test-case,Req_015,passed
+"TC_269 - Admin Users & Permissions: E-Mail invalid - plain text, no @ ('john.smith') is rejected",Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john.smith'
+4. Click Save
+
+*Test data:*
+E-Mail: 'john.smith'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - plain text, no @ ('john.smith') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",High,test-case,Req_015,passed
+TC_270 - Admin Users & Permissions: E-Mail invalid - nothing after @ ('john@') is rejected,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter E-Mail = 'john@'
+4. Click Save
+
+*Test data:*
+E-Mail: 'john@'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - nothing after @ ('john@') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",High,test-case,Req_015,passed
+TC_271 - Admin Users & Permissions: E-Mail invalid - nothing before @ ('@testmail.com') is rejected,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter E-Mail = '@testmail.com'
+4. Click Save
+
+*Test data:*
+E-Mail: '@testmail.com'
+
+*Expected result:* The form is not submitted and 'E-Mail Address does not appear to be valid!' is shown under E-Mail.
+
+*Actual result (Cycle_1):* E-Mail invalid - nothing before @ ('@testmail.com') is rejected -> email: 'E-Mail Address does not appear to be valid!'
+*Status:* Passed",High,test-case,Req_015,passed
+TC_272 - Admin Users & Permissions: Password 3 characters (below minimum) is rejected,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter Password = 3 characters ('A' x 3)
+4. Click Save
+
+*Test data:*
+Password: 3 characters ('A' x 3)
+
+*Expected result:* The form is not submitted and 'Password must be between 4 and 20 characters!' is shown under Password.
+
+*Actual result (Cycle_1):* Password 3 characters (below minimum) is rejected -> password: 'Password must be between 4 and 20 characters!'
+*Status:* Passed",High,test-case,Req_015,passed
+TC_273 - Admin Users & Permissions: Password 4 characters (minimum) is accepted,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter Password = 4 characters ('A' x 4)
+4. Click Save
+
+*Test data:*
+Password: 4 characters ('A' x 4)
+
+*Expected result:* The value is accepted: no message under Password and the form is submitted.
+
+*Actual result (Cycle_1):* Password 4 characters (minimum) is accepted -> alert 'Success: You have modified users!'
+*Status:* Passed",Medium,test-case,Req_015,passed
+TC_274 - Admin Users & Permissions: Password 20 characters (maximum) is accepted,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter Password = 20 characters ('A' x 20)
+4. Click Save
+
+*Test data:*
+Password: 20 characters ('A' x 20)
+
+*Expected result:* The value is accepted: no message under Password and the form is submitted.
+
+*Actual result (Cycle_1):* Password 20 characters (maximum) is accepted -> alert 'Success: You have modified users!'
+*Status:* Passed",Medium,test-case,Req_015,passed
+TC_275 - Admin Users & Permissions: Password 21 characters (above maximum) is rejected,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: System > Users > Users > Add New
+2. Fill every other field with valid data
+3. Enter Password = 21 characters ('A' x 21)
+4. Click Save
+
+*Test data:*
+Password: 21 characters ('A' x 21)
+
+*Expected result:* The form is not submitted and 'Password must be between 4 and 20 characters!' is shown under Password.
+
+*Actual result (Cycle_1):* Password 21 characters (above maximum) is rejected -> alert 'Success: You have modified users!'
+*Status:* Failed",High,test-case,Req_015,failed
+TC_276 - Admin Categories: Category Name empty (below minimum) is rejected,Task,"*Scenario:* Admin Categories (US_028)
+*Requirement:* Req_024
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Catalog > Categories > Add New
+2. Fill every other field with valid data
+3. Enter Category Name = empty
+4. Click Save
+
+*Test data:*
+Category Name: empty
+
+*Expected result:* The form is not submitted and 'Category Name must be between 1 and 255 characters!' is shown under Category Name.
+
+*Actual result (Cycle_1):* Category Name empty (below minimum) is rejected -> alert 'Warning: Please check the form carefully for errors!'; name-1: 'Category Name must be between 1 and 255 characters!'
+*Status:* Passed",Medium,test-case,Req_024,passed
+TC_277 - Admin Categories: Category Name 1 character (minimum) is accepted,Task,"*Scenario:* Admin Categories (US_028)
+*Requirement:* Req_024
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Catalog > Categories > Add New
+2. Fill every other field with valid data
+3. Enter Category Name = 1 characters ('A' x 1)
+4. Click Save
+
+*Test data:*
+Category Name: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under Category Name and the form is submitted.
+
+*Actual result (Cycle_1):* Category Name 1 character (minimum) is accepted -> alert 'Success: You have modified categories!'
+*Status:* Passed",Medium,test-case,Req_024,passed
+TC_278 - Admin Categories: Category Name 255 characters (maximum) is accepted,Task,"*Scenario:* Admin Categories (US_028)
+*Requirement:* Req_024
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Catalog > Categories > Add New
+2. Fill every other field with valid data
+3. Enter Category Name = 255 characters ('A' x 255)
+4. Click Save
+
+*Test data:*
+Category Name: 255 characters ('A' x 255)
+
+*Expected result:* The value is accepted: no message under Category Name and the form is submitted.
+
+*Actual result (Cycle_1):* Category Name 255 characters (maximum) is accepted -> alert 'Success: You have modified categories!'
+*Status:* Passed",Medium,test-case,Req_024,passed
+TC_279 - Admin Categories: Category Name 256 characters (above maximum) is rejected,Task,"*Scenario:* Admin Categories (US_028)
+*Requirement:* Req_024
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Catalog > Categories > Add New
+2. Fill every other field with valid data
+3. Enter Category Name = 256 characters ('A' x 256)
+4. Click Save
+
+*Test data:*
+Category Name: 256 characters ('A' x 256)
+
+*Expected result:* The form is not submitted and 'Category Name must be between 1 and 255 characters!' is shown under Category Name.
+
+*Actual result (Cycle_1):* Category Name 256 characters (above maximum) is rejected -> alert 'Warning: Please check the form carefully for errors!'; name-1: 'Category Name must be between 1 and 255 characters!'
+*Status:* Passed",Medium,test-case,Req_024,passed
+TC_280 - Admin Categories: Meta Tag Title empty is rejected,Task,"*Scenario:* Admin Categories (US_028)
+*Requirement:* Req_024
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Catalog > Categories > Add New
+2. Fill every other field with valid data
+3. Enter Meta Tag Title = empty
+4. Click Save
+
+*Test data:*
+Meta Tag Title: empty
+
+*Expected result:* The form is not submitted and 'Meta Title must be greater than 1 and less than 255 characters!' is shown under Meta Tag Title.
+
+*Actual result (Cycle_1):* Meta Tag Title empty is rejected -> alert 'Warning: Please check the form carefully for errors!'; meta-title-1: 'Meta Title must be greater than 1 and less than 255 characters!'
+*Status:* Passed",Medium,test-case,Req_024,passed
+TC_281 - Admin Categories: Meta Tag Title 256 characters is rejected,Task,"*Scenario:* Admin Categories (US_028)
+*Requirement:* Req_024
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Catalog > Categories > Add New
+2. Fill every other field with valid data
+3. Enter Meta Tag Title = 256 characters ('A' x 256)
+4. Click Save
+
+*Test data:*
+Meta Tag Title: 256 characters ('A' x 256)
+
+*Expected result:* The form is not submitted and 'Meta Title must be greater than 1 and less than 255 characters!' is shown under Meta Tag Title.
+
+*Actual result (Cycle_1):* Meta Tag Title 256 characters is rejected -> alert 'Warning: Please check the form carefully for errors!'; meta-title-1: 'Meta Title must be greater than 1 and less than 255 characters!'
+*Status:* Passed",Medium,test-case,Req_024,passed
+TC_282 - Admin Categories: SEO keyword empty is rejected,Task,"*Scenario:* Admin Categories (US_028)
+*Requirement:* Req_024
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Catalog > Categories > Add New
+2. Fill every other field with valid data
+3. Enter SEO Keyword = empty
+4. Click Save
+
+*Test data:*
+SEO Keyword: empty
+
+*Expected result:* The form is not submitted and 'SEO URL must be between 1 and 64 characters!' is shown under SEO Keyword.
+
+*Actual result (Cycle_1):* SEO keyword empty is rejected -> alert 'Warning: Please check the form carefully for errors!'; keyword-0-1: 'SEO URL must be between 1 and 64 characters!'
+*Status:* Passed",Medium,test-case,Req_024,passed
+"TC_283 - Admin Categories: SEO keyword with space and ""!"" is rejected",Task,"*Scenario:* Admin Categories (US_028)
+*Requirement:* Req_024
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Catalog > Categories > Add New
+2. Fill every other field with valid data
+3. Enter SEO Keyword = 'bad keyword!'
+4. Click Save
+
+*Test data:*
+SEO Keyword: 'bad keyword!'
+
+*Expected result:* The form is not submitted and 'Keyword can only use characters a-z, 0-9, - and _!' is shown under SEO Keyword.
+
+*Actual result (Cycle_1):* SEO keyword with space and ""!"" is rejected -> alert 'Warning: Please check the form carefully for errors!'; keyword-0-1: 'Keyword can only use characters a-z, 0-9, - and _!'
+*Status:* Passed",Medium,test-case,Req_024,passed
+"TC_284 - Admin Categories: SEO keyword already used (""desktops"") is rejected",Task,"*Scenario:* Admin Categories (US_028)
+*Requirement:* Req_024
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Catalog > Categories > Add New
+2. Fill every other field with valid data
+3. Enter SEO Keyword = 'desktops'
+4. Click Save
+
+*Test data:*
+SEO Keyword: 'desktops'
+
+*Expected result:* The form is not submitted and 'SEO URL must be unique!' is shown under SEO Keyword.
+
+*Actual result (Cycle_1):* SEO keyword already used (""desktops"") is rejected -> alert 'Warning: Please check the form carefully for errors!'; keyword-0-1: 'SEO URL must be unique!'
+*Status:* Passed",Medium,test-case,Req_024,passed
+TC_285 - Admin Information pages: Information Title empty (below minimum) is rejected,Task,"*Scenario:* Admin Information pages (US_029)
+*Requirement:* Req_025
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Catalog > Information > Add New
+2. Fill every other field with valid data
+3. Enter Information Title = empty
+4. Click Save
+
+*Test data:*
+Information Title: empty
+
+*Expected result:* The form is not submitted and 'Information Title must be between 1 and 64 characters!' is shown under Information Title.
+
+*Actual result (Cycle_1):* Information Title empty (below minimum) is rejected -> alert 'Warning: Please check the form carefully for errors!'; title-1: 'Information Title must be between 1 and 64 characters!'
+*Status:* Passed",Medium,test-case,Req_025,passed
+TC_286 - Admin Information pages: Information Title 1 character (minimum) is accepted,Task,"*Scenario:* Admin Information pages (US_029)
+*Requirement:* Req_025
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Catalog > Information > Add New
+2. Fill every other field with valid data
+3. Enter Information Title = 1 characters ('A' x 1)
+4. Click Save
+
+*Test data:*
+Information Title: 1 characters ('A' x 1)
+
+*Expected result:* The value is accepted: no message under Information Title and the form is submitted.
+
+*Actual result (Cycle_1):* Information Title 1 character (minimum) is accepted -> alert 'Success: You have modified information!'
+*Status:* Passed",Medium,test-case,Req_025,passed
+TC_287 - Admin Information pages: Information Title 64 characters (maximum) is accepted,Task,"*Scenario:* Admin Information pages (US_029)
+*Requirement:* Req_025
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Catalog > Information > Add New
+2. Fill every other field with valid data
+3. Enter Information Title = 64 characters ('A' x 64)
+4. Click Save
+
+*Test data:*
+Information Title: 64 characters ('A' x 64)
+
+*Expected result:* The value is accepted: no message under Information Title and the form is submitted.
+
+*Actual result (Cycle_1):* Information Title 64 characters (maximum) is accepted -> alert 'Success: You have modified information!'
+*Status:* Passed",Medium,test-case,Req_025,passed
+TC_288 - Admin Information pages: Information Title 65 characters (above maximum) is rejected,Task,"*Scenario:* Admin Information pages (US_029)
+*Requirement:* Req_025
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Catalog > Information > Add New
+2. Fill every other field with valid data
+3. Enter Information Title = 65 characters ('A' x 65)
+4. Click Save
+
+*Test data:*
+Information Title: 65 characters ('A' x 65)
+
+*Expected result:* The form is not submitted and 'Information Title must be between 1 and 64 characters!' is shown under Information Title.
+
+*Actual result (Cycle_1):* Information Title 65 characters (above maximum) is rejected -> alert 'Warning: Please check the form carefully for errors!'; title-1: 'Information Title must be between 1 and 64 characters!'
+*Status:* Passed",Medium,test-case,Req_025,passed
+TC_289 - Admin Information pages: Meta Tag Title empty is rejected,Task,"*Scenario:* Admin Information pages (US_029)
+*Requirement:* Req_025
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Catalog > Information > Add New
+2. Fill every other field with valid data
+3. Enter Meta Tag Title = empty
+4. Click Save
+
+*Test data:*
+Meta Tag Title: empty
+
+*Expected result:* The form is not submitted and 'Meta Title must be greater than 1 and less than 255 characters!' is shown under Meta Tag Title.
+
+*Actual result (Cycle_1):* Meta Tag Title empty is rejected -> alert 'Warning: Please check the form carefully for errors!'; meta-title-1: 'Meta Title must be greater than 1 and less than 255 characters!'
+*Status:* Passed",Medium,test-case,Req_025,passed
+TC_290 - Admin Information pages: SEO keyword empty is rejected,Task,"*Scenario:* Admin Information pages (US_029)
+*Requirement:* Req_025
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Admin: Catalog > Information > Add New
+2. Fill every other field with valid data
+3. Enter SEO Keyword = empty
+4. Click Save
+
+*Test data:*
+SEO Keyword: empty
+
+*Expected result:* The form is not submitted and 'SEO URL must be between 1 and 64 characters!' is shown under SEO Keyword.
+
+*Actual result (Cycle_1):* SEO keyword empty is rejected -> alert 'Warning: Please check the form carefully for errors!'; keyword-0-1: 'SEO URL must be between 1 and 64 characters!'
+*Status:* Passed",Medium,test-case,Req_025,passed
+TC_291 - Sort Desktops by Price (Low > High),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Desktops category
+2. Choose Sort By = Price (Low > High)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Desktops | Sort: Price (Low > High)
+
+*Expected result:* All products of the category are listed with prices in ascending order.
+
+*Actual result (Cycle_1):* Desktops sorted by price ASC: [98.0, 110.0, 122.0, 122.0, 122.0, 122.0, 123.2, 242.0, 337.99, 602.0, 1202.0, 1202.0]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_292 - Sort Desktops by Price (High > Low),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Desktops category
+2. Choose Sort By = Price (High > Low)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Desktops | Sort: Price (High > Low)
+
+*Expected result:* All products of the category are listed with prices in descending order.
+
+*Actual result (Cycle_1):* Desktops sorted by price DESC: [1202.0, 1202.0, 602.0, 337.99, 242.0, 123.2, 122.0, 122.0, 122.0, 122.0, 110.0, 98.0]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_293 - Sort Desktops by Name (A - Z),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Desktops category
+2. Choose Sort By = Name (A - Z)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Desktops | Sort: Name (A - Z)
+
+*Expected result:* All products of the category are listed with names in alphabetical order A-Z.
+
+*Actual result (Cycle_1):* Desktops sorted by name ASC: [Apple Cinema 30"", Canon EOS 5D, HP LP3065, HTC Touch HD, iPhone, iPod Classic, MacBook, MacBook Air, Palm Treo Pro, Product 8, Samsung SyncMaster 941BW, Sony VAIO]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_294 - Sort Desktops by Name (Z - A),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Desktops category
+2. Choose Sort By = Name (Z - A)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Desktops | Sort: Name (Z - A)
+
+*Expected result:* All products of the category are listed with names in reverse alphabetical order Z-A.
+
+*Actual result (Cycle_1):* Desktops sorted by name DESC: [Sony VAIO, Samsung SyncMaster 941BW, Product 8, Palm Treo Pro, MacBook Air, MacBook, iPod Classic, iPhone, HTC Touch HD, HP LP3065, Canon EOS 5D, Apple Cinema 30""]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_295 - Sort Laptops & Notebooks by Price (Low > High),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Laptops & Notebooks category
+2. Choose Sort By = Price (Low > High)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Laptops & Notebooks | Sort: Price (Low > High)
+
+*Expected result:* All products of the category are listed with prices in ascending order.
+
+*Actual result (Cycle_1):* Laptops & Notebooks sorted by price ASC: [122.0, 602.0, 1202.0, 1202.0, 2000.0]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_296 - Sort Laptops & Notebooks by Price (High > Low),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Laptops & Notebooks category
+2. Choose Sort By = Price (High > Low)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Laptops & Notebooks | Sort: Price (High > Low)
+
+*Expected result:* All products of the category are listed with prices in descending order.
+
+*Actual result (Cycle_1):* Laptops & Notebooks sorted by price DESC: [2000.0, 1202.0, 1202.0, 602.0, 122.0]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_297 - Sort Laptops & Notebooks by Name (A - Z),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Laptops & Notebooks category
+2. Choose Sort By = Name (A - Z)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Laptops & Notebooks | Sort: Name (A - Z)
+
+*Expected result:* All products of the category are listed with names in alphabetical order A-Z.
+
+*Actual result (Cycle_1):* Laptops & Notebooks sorted by name ASC: [HP LP3065, MacBook, MacBook Air, MacBook Pro, Sony VAIO]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_298 - Sort Laptops & Notebooks by Name (Z - A),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Laptops & Notebooks category
+2. Choose Sort By = Name (Z - A)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Laptops & Notebooks | Sort: Name (Z - A)
+
+*Expected result:* All products of the category are listed with names in reverse alphabetical order Z-A.
+
+*Actual result (Cycle_1):* Laptops & Notebooks sorted by name DESC: [Sony VAIO, MacBook Pro, MacBook Air, MacBook, HP LP3065]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_299 - Sort Monitors by Price (Low > High),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Monitors category
+2. Choose Sort By = Price (Low > High)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Monitors | Sort: Price (Low > High)
+
+*Expected result:* All products of the category are listed with prices in ascending order.
+
+*Actual result (Cycle_1):* Monitors sorted by price ASC: [110.0, 242.0]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_300 - Sort Monitors by Price (High > Low),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Monitors category
+2. Choose Sort By = Price (High > Low)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Monitors | Sort: Price (High > Low)
+
+*Expected result:* All products of the category are listed with prices in descending order.
+
+*Actual result (Cycle_1):* Monitors sorted by price DESC: [242.0, 110.0]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_301 - Sort Monitors by Name (A - Z),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Monitors category
+2. Choose Sort By = Name (A - Z)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Monitors | Sort: Name (A - Z)
+
+*Expected result:* All products of the category are listed with names in alphabetical order A-Z.
+
+*Actual result (Cycle_1):* Monitors sorted by name ASC: [Apple Cinema 30"", Samsung SyncMaster 941BW]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_302 - Sort Monitors by Name (Z - A),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Monitors category
+2. Choose Sort By = Name (Z - A)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Monitors | Sort: Name (Z - A)
+
+*Expected result:* All products of the category are listed with names in reverse alphabetical order Z-A.
+
+*Actual result (Cycle_1):* Monitors sorted by name DESC: [Samsung SyncMaster 941BW, Apple Cinema 30""]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_303 - Sort Phones & PDAs by Price (Low > High),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Phones & PDAs category
+2. Choose Sort By = Price (Low > High)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Phones & PDAs | Sort: Price (Low > High)
+
+*Expected result:* All products of the category are listed with prices in ascending order.
+
+*Actual result (Cycle_1):* Phones & PDAs sorted by price ASC: [122.0, 123.2, 337.99]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_304 - Sort Phones & PDAs by Price (High > Low),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Phones & PDAs category
+2. Choose Sort By = Price (High > Low)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Phones & PDAs | Sort: Price (High > Low)
+
+*Expected result:* All products of the category are listed with prices in descending order.
+
+*Actual result (Cycle_1):* Phones & PDAs sorted by price DESC: [337.99, 123.2, 122.0]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_305 - Sort Phones & PDAs by Name (A - Z),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Phones & PDAs category
+2. Choose Sort By = Name (A - Z)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Phones & PDAs | Sort: Name (A - Z)
+
+*Expected result:* All products of the category are listed with names in alphabetical order A-Z.
+
+*Actual result (Cycle_1):* Phones & PDAs sorted by name ASC: [HTC Touch HD, iPhone, Palm Treo Pro]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_306 - Sort Phones & PDAs by Name (Z - A),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Phones & PDAs category
+2. Choose Sort By = Name (Z - A)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Phones & PDAs | Sort: Name (Z - A)
+
+*Expected result:* All products of the category are listed with names in reverse alphabetical order Z-A.
+
+*Actual result (Cycle_1):* Phones & PDAs sorted by name DESC: [Palm Treo Pro, iPhone, HTC Touch HD]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_307 - Sort Cameras by Price (Low > High),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Cameras category
+2. Choose Sort By = Price (Low > High)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Cameras | Sort: Price (Low > High)
+
+*Expected result:* All products of the category are listed with prices in ascending order.
+
+*Actual result (Cycle_1):* Cameras sorted by price ASC: [98.0, 98.0]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_308 - Sort Cameras by Price (High > Low),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Cameras category
+2. Choose Sort By = Price (High > Low)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Cameras | Sort: Price (High > Low)
+
+*Expected result:* All products of the category are listed with prices in descending order.
+
+*Actual result (Cycle_1):* Cameras sorted by price DESC: [98.0, 98.0]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_309 - Sort Cameras by Name (A - Z),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Cameras category
+2. Choose Sort By = Name (A - Z)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Cameras | Sort: Name (A - Z)
+
+*Expected result:* All products of the category are listed with names in alphabetical order A-Z.
+
+*Actual result (Cycle_1):* Cameras sorted by name ASC: [Canon EOS 5D, Nikon D300]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_310 - Sort Cameras by Name (Z - A),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the Cameras category
+2. Choose Sort By = Name (Z - A)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: Cameras | Sort: Name (Z - A)
+
+*Expected result:* All products of the category are listed with names in reverse alphabetical order Z-A.
+
+*Actual result (Cycle_1):* Cameras sorted by name DESC: [Nikon D300, Canon EOS 5D]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_311 - Sort MP3 Players by Price (Low > High),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the MP3 Players category
+2. Choose Sort By = Price (Low > High)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: MP3 Players | Sort: Price (Low > High)
+
+*Expected result:* All products of the category are listed with prices in ascending order.
+
+*Actual result (Cycle_1):* MP3 Players sorted by price ASC: [122.0, 122.0, 122.0, 122.0]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_312 - Sort MP3 Players by Price (High > Low),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the MP3 Players category
+2. Choose Sort By = Price (High > Low)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: MP3 Players | Sort: Price (High > Low)
+
+*Expected result:* All products of the category are listed with prices in descending order.
+
+*Actual result (Cycle_1):* MP3 Players sorted by price DESC: [122.0, 122.0, 122.0, 122.0]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_313 - Sort MP3 Players by Name (A - Z),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the MP3 Players category
+2. Choose Sort By = Name (A - Z)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: MP3 Players | Sort: Name (A - Z)
+
+*Expected result:* All products of the category are listed with names in alphabetical order A-Z.
+
+*Actual result (Cycle_1):* MP3 Players sorted by name ASC: [iPod Classic, iPod Nano, iPod Shuffle, iPod Touch]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_314 - Sort MP3 Players by Name (Z - A),Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open the MP3 Players category
+2. Choose Sort By = Name (Z - A)
+3. Read the product list (Show = 100)
+
+*Test data:*
+Category: MP3 Players | Sort: Name (Z - A)
+
+*Expected result:* All products of the category are listed with names in reverse alphabetical order Z-A.
+
+*Actual result (Cycle_1):* MP3 Players sorted by name DESC: [iPod Touch, iPod Shuffle, iPod Nano, iPod Classic]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_315 - Show 25 per page in Desktops,Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open Desktops
+2. Choose Show = 25
+
+*Test data:*
+Category: Desktops | Show: 25
+
+*Expected result:* 12 products are shown on the first page (all of them when the category has fewer than 25).
+
+*Actual result (Cycle_1):* Desktops with Show = 25: 12 products on page 1
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_316 - Show 10 per page in Desktops,Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open Desktops
+2. Choose Show = 10
+
+*Test data:*
+Category: Desktops | Show: 10
+
+*Expected result:* 10 products are shown on the first page (all of them when the category has fewer than 10).
+
+*Actual result (Cycle_1):* Desktops with Show = 10: 10 products on page 1
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_317 - Show 100 per page in Laptops & Notebooks,Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open Laptops & Notebooks
+2. Choose Show = 100
+
+*Test data:*
+Category: Laptops & Notebooks | Show: 100
+
+*Expected result:* 5 products are shown on the first page (all of them when the category has fewer than 100).
+
+*Actual result (Cycle_1):* Laptops & Notebooks with Show = 100: 5 products on page 1
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_318 - Show 25 per page in Phones & PDAs,Task,"*Scenario:* Browse / Search (US_004)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Open Phones & PDAs
+2. Choose Show = 25
+
+*Test data:*
+Category: Phones & PDAs | Show: 25
+
+*Expected result:* 3 products are shown on the first page (all of them when the category has fewer than 25).
+
+*Actual result (Cycle_1):* Phones & PDAs with Show = 25: 3 products on page 1
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_319 - Search is case-insensitive ('MAC'),Task,"*Scenario:* Browse / Search (US_005)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Type the keyword in the header search box
+2. Press Search
+
+*Test data:*
+Keyword: 'MAC'
+
+*Expected result:* iMac, MacBook, MacBook Air, MacBook Pro are found (same as 'mac').
+
+*Actual result (Cycle_1):* 'MAC' -> [iMac, MacBook, MacBook Air, MacBook Pro]; same search in lower case 'mac' -> [iMac, MacBook, MacBook Air, MacBook Pro]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_320 - Search with part of a word ('iph'),Task,"*Scenario:* Browse / Search (US_005)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Type the keyword in the header search box
+2. Press Search
+
+*Test data:*
+Keyword: 'iph'
+
+*Expected result:* iPhone is found.
+
+*Actual result (Cycle_1):* 'iph' -> [iPhone]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_321 - Search with two words ('apple cinema'),Task,"*Scenario:* Browse / Search (US_005)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Type the keyword in the header search box
+2. Press Search
+
+*Test data:*
+Keyword: 'apple cinema'
+
+*Expected result:* Apple Cinema 30"" is found.
+
+*Actual result (Cycle_1):* 'apple cinema' -> [Apple Cinema 30""]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_322 - Search ignores leading/trailing spaces (' iphone '),Task,"*Scenario:* Browse / Search (US_005)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Type the keyword in the header search box
+2. Press Search
+
+*Test data:*
+Keyword: ' iphone '
+
+*Expected result:* iPhone is found.
+
+*Actual result (Cycle_1):* ' iphone ' -> [iPhone]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_323 - Search with SQL injection text,Task,"*Scenario:* Browse / Search (US_005)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Type the keyword in the header search box
+2. Press Search
+
+*Test data:*
+Keyword: '' OR '1'='1'
+
+*Expected result:* 'There is no product that matches the search criteria.'; no database error is shown.
+
+*Actual result (Cycle_1):* '' OR '1'='1' -> no results
+*Status:* Passed",Medium,test-case,Req_003,passed
+TC_324 - Search with a script tag (XSS),Task,"*Scenario:* Browse / Search (US_005)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Type the keyword in the header search box
+2. Press Search
+
+*Test data:*
+Keyword: '<script>alert(1)</script>'
+
+*Expected result:* No browser alert runs; the text is shown as plain text in the search box; no results.
+
+*Actual result (Cycle_1):* '<script>alert(1)</script>' -> no results; browser alert: ''; search box shows: <script>alert(1)</script>
+*Status:* Passed",Medium,test-case,Req_003,passed
+TC_325 - Search in subcategories ('mac' in Desktops),Task,"*Scenario:* Browse / Search (US_005)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Type the keyword in the header search box
+2. Press Search
+3. Use the extra options: category_id=20, sub_category=true
+
+*Test data:*
+Keyword: 'mac'
+
+*Expected result:* iMac (subcategory Mac) is included with MacBook and MacBook Air.
+
+*Actual result (Cycle_1):* 'mac' &category_id=20&sub_category=true -> [iMac, MacBook, MacBook Air]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_326 - Empty search,Task,"*Scenario:* Browse / Search (US_005)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Type the keyword in the header search box
+2. Press Search
+
+*Test data:*
+Keyword: ''
+
+*Expected result:* 'There is no product that matches the search criteria.'
+
+*Actual result (Cycle_1):* '' -> no results
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_327 - Search results sorted by price,Task,"*Scenario:* Browse / Search (US_005)
+*Requirement:* Req_003
+
+*Preconditions:* Demo catalogue loaded.
+
+*Steps:*
+1. Type the keyword in the header search box
+2. Press Search
+3. Use the extra options: sort=p.price, order=ASC
+
+*Test data:*
+Keyword: 'mac'
+
+*Expected result:* Results are listed with prices in ascending order ($122.00, $602.00, $1,202.00, $2,000.00).
+
+*Actual result (Cycle_1):* 'mac' &sort=p.price&order=ASC -> [iMac, MacBook, MacBook Air, MacBook Pro]; prices: [122.0, 602.0, 1202.0, 2000.0]
+*Status:* Passed",Low,test-case,Req_003,passed
+TC_328 - Guest adds a product to the wish list,Task,"*Scenario:* Wishlist (US_020)
+*Requirement:* Req_016
+
+*Preconditions:* Visitor not logged in.
+
+*Steps:*
+1. Open the iPhone product page
+2. Click the heart (Add to Wish List)
+
+*Test data:*
+Product: iPhone
+
+*Expected result:* 'You must login or create an account to save iPhone to your wish list!'; nothing is saved.
+
+*Actual result (Cycle_1):* Alert: 'You must login or create an account to save iPhone to your wish list!'
+*Status:* Passed",Medium,test-case,Req_016,passed
+TC_329 - Logged-in customer adds a product to the wish list,Task,"*Scenario:* Wishlist (US_020)
+*Requirement:* Req_016
+
+*Preconditions:* Customer account created and logged in.
+
+*Steps:*
+1. Open iPhone
+2. Click Add to Wish List
+
+*Test data:*
+Product: iPhone
+
+*Expected result:* 'Success: You have added iPhone to your wish list!'
+
+*Actual result (Cycle_1):* Alert: 'Success: You have added iPhone to your wish list!'
+*Status:* Passed",High,test-case,Req_016,passed
+TC_330 - Adding the same product twice keeps one entry,Task,"*Scenario:* Wishlist (US_020)
+*Requirement:* Req_016
+
+*Preconditions:* Customer account created and logged in.
+
+*Steps:*
+1. Add iPhone to the wish list twice
+2. Look at the header link
+
+*Test data:*
+Product: iPhone x2
+
+*Expected result:* Header shows 'Wish List (1)' and one row is stored in oc_customer_wishlist.
+
+*Actual result (Cycle_1):* Added twice -> header 'Wish List (1)', rows in oc_customer_wishlist: 1
+*Status:* Passed",Medium,test-case,Req_016,passed
+TC_331 - Wish list page shows the product details,Task,"*Scenario:* Wishlist (US_020)
+*Requirement:* Req_016
+
+*Preconditions:* Customer account created and logged in. iPhone is in the wish list.
+
+*Steps:*
+1. Open My Account > Wish List
+
+*Test data:*
+-
+
+*Expected result:* One row: iPhone, model 'product 11', stock 'In Stock', price $123.20.
+
+*Actual result (Cycle_1):* Wish list row: iPhone product 11 In Stock $123.20
+*Status:* Passed",Medium,test-case,Req_016,passed
+TC_332 - Add to cart from the wish list,Task,"*Scenario:* Wishlist (US_020)
+*Requirement:* Req_016
+
+*Preconditions:* Customer account created and logged in. iPhone is in the wish list.
+
+*Steps:*
+1. Open the wish list
+2. Click Add to Cart on iPhone
+
+*Test data:*
+-
+
+*Expected result:* 'Success: You have added iPhone to your shopping cart!'
+
+*Actual result (Cycle_1):* Add to Cart from the wish list -> 'Success: You have added iPhone to your shopping cart!'
+*Status:* Passed",Medium,test-case,Req_016,passed
+TC_333 - Remove a product from the wish list,Task,"*Scenario:* Wishlist (US_020)
+*Requirement:* Req_016
+
+*Preconditions:* Customer account created and logged in. iPhone is in the wish list.
+
+*Steps:*
+1. Open the wish list
+2. Click Remove
+
+*Test data:*
+-
+
+*Expected result:* 'Success: You have removed an item from your wishlist' and 'Your wish list is empty.'
+
+*Actual result (Cycle_1):* Remove -> 'Success: You have removed an item from your wishlist'; list now: 'Your wish list is empty.'
+*Status:* Passed",Medium,test-case,Req_016,passed
+TC_334 - Wish list is stored for the customer,Task,"*Scenario:* Wishlist (US_020)
+*Requirement:* Req_016
+
+*Preconditions:* Customer account created and logged in.
+
+*Steps:*
+1. Add iPhone
+2. Check oc_customer_wishlist
+
+*Test data:*
+-
+
+*Expected result:* Exactly one row for the customer and product_id 40 (checked in the database).
+
+*Actual result (Cycle_1):* oc_customer_wishlist rows for the customer: 1 (product_id 40)
+*Status:* Passed",Low,test-case,Req_016,passed
+TC_335 - Add a product to the comparison from the product page,Task,"*Scenario:* Product comparison (US_021)
+*Requirement:* Req_017
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open iPhone
+2. Click Compare this Product
+
+*Test data:*
+Product: iPhone
+
+*Expected result:* 'Success: You have added iPhone to your product comparison!'
+
+*Actual result (Cycle_1):* Alert: 'Success: You have added iPhone to your product comparison!'
+*Status:* Passed",Medium,test-case,Req_017,passed
+TC_336 - Add a product to the comparison from a category list,Task,"*Scenario:* Product comparison (US_021)
+*Requirement:* Req_017
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Phones & PDAs
+2. Click the compare icon of the first product
+
+*Test data:*
+Category: Phones & PDAs
+
+*Expected result:* 'Success: You have added HTC Touch HD to your product comparison!'
+
+*Actual result (Cycle_1):* Compare icon on Phones & PDAs -> 'Success: You have added HTC Touch HD to your product comparison!'
+*Status:* Passed",Low,test-case,Req_017,passed
+TC_337 - Comparison page lists the chosen products,Task,"*Scenario:* Product comparison (US_021)
+*Requirement:* Req_017
+
+*Preconditions:* Visitor on the storefront. Products added to the comparison.
+
+*Steps:*
+1. Open Product Comparison
+
+*Test data:*
+iPhone, MacBook
+
+*Expected result:* The comparison table shows the added products side by side.
+
+*Actual result (Cycle_1):* Comparison page lists product ids [40, 43] (iPhone 40, MacBook 43)
+*Status:* Passed",Medium,test-case,Req_017,passed
+TC_338 - At most 4 products are compared,Task,"*Scenario:* Product comparison (US_021)
+*Requirement:* Req_017
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Add iPhone, MacBook, Apple Cinema 30"", Samsung Galaxy Tab 10.1 and HP LP3065
+2. Open Product Comparison
+
+*Test data:*
+5 products
+
+*Expected result:* Only the last 4 are shown; iPhone (the first) was dropped.
+
+*Actual result (Cycle_1):* After adding 5 products the comparison shows ids [43, 42, 49, 47] (iPhone 40 dropped)
+*Status:* Passed",Low,test-case,Req_017,passed
+TC_339 - Remove the last product from the comparison,Task,"*Scenario:* Product comparison (US_021)
+*Requirement:* Req_017
+
+*Preconditions:* Visitor on the storefront. One product in the comparison.
+
+*Steps:*
+1. Open Product Comparison
+2. Click Remove
+
+*Test data:*
+-
+
+*Expected result:* 'You have not chosen any products to compare.'
+
+*Actual result (Cycle_1):* After Remove: 'Product Comparison You have not chosen any products to compare. Continue'
+*Status:* Passed",Low,test-case,Req_017,passed
+TC_340 - Empty comparison page,Task,"*Scenario:* Product comparison (US_021)
+*Requirement:* Req_017
+
+*Preconditions:* Visitor on the storefront. Nothing added.
+
+*Steps:*
+1. Open Product Comparison
+
+*Test data:*
+-
+
+*Expected result:* 'You have not chosen any products to compare.'
+
+*Actual result (Cycle_1):* Empty comparison page: 'Product Comparison You have not chosen any products to compare. Continue'
+*Status:* Passed",Low,test-case,Req_017,passed
+TC_341 - Switch the currency to Euro,Task,"*Scenario:* Currency (US_022)
+*Requirement:* Req_018
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open iPhone ($123.20)
+2. Currency > Euro
+
+*Test data:*
+Rate EUR 0.7846
+
+*Expected result:* Price shows 96.66€ (123.20 x 0.7846).
+
+*Actual result (Cycle_1):* iPhone $123.20 -> Euro: 96.66€
+*Status:* Passed",Medium,test-case,Req_018,passed
+TC_342 - Switch the currency to Pound Sterling,Task,"*Scenario:* Currency (US_022)
+*Requirement:* Req_018
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open iPhone
+2. Currency > Pound Sterling
+
+*Test data:*
+Rate GBP 0.6125
+
+*Expected result:* Price shows £75.46 (123.20 x 0.6125).
+
+*Actual result (Cycle_1):* Pound Sterling: £75.46
+*Status:* Passed",Medium,test-case,Req_018,passed
+TC_343 - The chosen currency is kept on other pages,Task,"*Scenario:* Currency (US_022)
+*Requirement:* Req_018
+
+*Preconditions:* Visitor on the storefront. Euro selected.
+
+*Steps:*
+1. Open the Phones & PDAs category
+
+*Test data:*
+-
+
+*Expected result:* Prices and 'Ex Tax' values in the list are shown in € .
+
+*Actual result (Cycle_1):* Phones & PDAs list in Euro: 95.72€ Ex Tax: 78.46€
+*Status:* Passed",Low,test-case,Req_018,passed
+TC_344 - Switch back to US Dollar,Task,"*Scenario:* Currency (US_022)
+*Requirement:* Req_018
+
+*Preconditions:* Visitor on the storefront. Euro selected.
+
+*Steps:*
+1. Currency > US Dollar
+2. Open iPhone
+
+*Test data:*
+-
+
+*Expected result:* Price shows $123.20 again.
+
+*Actual result (Cycle_1):* Back to US Dollar: $123.20
+*Status:* Passed",Low,test-case,Req_018,passed
+TC_345 - Send a valid enquiry,Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Contact Us
+2. Name, e-mail and a 30-character enquiry
+3. Submit
+
+*Test data:*
+Name: QA Enquiry <code> | john.contact@testmail.com
+
+*Expected result:* Success page: 'Your enquiry has been successfully sent to the store owner!'
+
+*Actual result (Cycle_1):* page changed to information/contact.success; page: 'Contact Us Your enquiry has been successfully sent to the store owner! Continue'
+*Status:* Passed",High,test-case,Req_019,passed
+TC_346 - The store owner receives the enquiry by e-mail,Task,"*Scenario:* Contact Us (US_023)
+*Requirement:* Req_019
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Send a valid enquiry
+2. Check the store mailbox (mail catcher)
+
+*Test data:*
+Store e-mail: store@opencart.test
+
+*Expected result:* An e-mail 'Enquiry QA Enquiry <code>' arrives at the store address with the enquiry text.
+
+*Actual result (Cycle_1):* E-mail to store@opencart.test: 'Enquiry QA Enquiry M4NMZ', contains the enquiry: true
+*Status:* Passed",Medium,test-case,Req_019,passed
+TC_347 - Guest submits a valid return request,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Returns
+2. Fill order, product and contact details, reason 'Dead On Arrival'
+3. Submit
+
+*Test data:*
+Order ID 1, iPhone, model 'product 11'
+
+*Expected result:* 'Thank you for submitting your return request...' is shown.
+
+*Actual result (Cycle_1):* page changed to account/returns.success; page: 'Product Returns Thank you for submitting your return request. Your request has been sent to the relevant department for processing. You will be notified via e-mail as to the status of your request. Continue'
+*Status:* Passed",High,test-case,Req_020,passed
+TC_348 - The return request is stored,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Submit a valid return
+2. Check oc_return
+
+*Test data:*
+-
+
+*Expected result:* One oc_return row with the customer e-mail, product iPhone and a status.
+
+*Actual result (Cycle_1):* oc_return rows for ret.1796847900143105@testmail.com: 1
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_349 - Logged-in customer sees the return in Product Returns,Task,"*Scenario:* Product returns (US_024)
+*Requirement:* Req_020
+
+*Preconditions:* Customer account created and logged in.
+
+*Steps:*
+1. Submit a return while logged in
+2. Open My Account > View your return requests
+
+*Test data:*
+-
+
+*Expected result:* The return is listed with its ID, status and order ID 1.
+
+*Actual result (Cycle_1):* Return #30 in 'Product Returns': Product Returns Return ID Status Date Added Order ID Customer #30 Awaiting Products 09/12/2026 1 John Smith Showing 1 to 1 of 1 (1 Pages) Continue
+*Status:* Passed",Medium,test-case,Req_020,passed
+TC_350 - Subscribe to the newsletter,Task,"*Scenario:* Newsletter (US_025)
+*Requirement:* Req_021
+
+*Preconditions:* Customer account created and logged in.
+
+*Steps:*
+1. My Account > Newsletter
+2. Tick Subscribe
+3. Continue
+
+*Test data:*
+-
+
+*Expected result:* Saved: oc_customer.newsletter = 1.
+
+*Actual result (Cycle_1):* Subscribe -> page changed to account/account; oc_customer.newsletter = 1
+*Status:* Passed",Low,test-case,Req_021,passed
+TC_351 - Unsubscribe from the newsletter,Task,"*Scenario:* Newsletter (US_025)
+*Requirement:* Req_021
+
+*Preconditions:* Customer account created and logged in. Subscribed.
+
+*Steps:*
+1. My Account > Newsletter
+2. Untick
+3. Continue
+
+*Test data:*
+-
+
+*Expected result:* Saved: oc_customer.newsletter = 0.
+
+*Actual result (Cycle_1):* Unsubscribe -> page changed to account/account; oc_customer.newsletter = 0
+*Status:* Passed",Low,test-case,Req_021,passed
+TC_352 - Buy a valid gift certificate,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Gift Certificates
+2. Recipient Sara Ali, sender John Smith, theme, $50, agree
+3. Continue
+
+*Test data:*
+Amount: 50
+
+*Expected result:* 'Thank you for purchasing a gift certificate!...' is shown.
+
+*Actual result (Cycle_1):* page changed to checkout/voucher.success; page: 'Purchase a Gift Certificate Thank you for purchasing a gift certificate! Once you have completed your order your gift certificate recipient will be sent an e-mail with details how to redeem their gift certificate. Continue'
+*Status:* Passed",High,test-case,Req_022,passed
+TC_353 - The gift certificate is added to the cart,Task,"*Scenario:* Gift certificates (US_026)
+*Requirement:* Req_022
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Buy a valid gift certificate
+2. Open the cart
+
+*Test data:*
+-
+
+*Expected result:* Cart shows '$50.00 Gift Certificate for Sara Ali' and Total $50.00.
+
+*Actual result (Cycle_1):* Cart: Shopping Cart (0.00kg) Image Product Name Model Quantity Unit Price Total $50.00 Gift Certificate for Sara Ali $50.00 $50.00 Sub-Total $50.00 Total $50.00 What would you like to do next? Choose if you have a discount code or reward points you want to use or would like to estimate your delivery cost. Use Coupon Code Use Gift Certificate  Continue Shopping Checkout
+*Status:* Passed",Medium,test-case,Req_022,passed
+TC_354 - Brand index lists all brands,Task,"*Scenario:* Brands and specials (US_027)
+*Requirement:* Req_023
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Footer > Brands
+
+*Test data:*
+-
+
+*Expected result:* Apple, Canon, Hewlett-Packard, HTC, Palm and Sony are listed under their letters.
+
+*Actual result (Cycle_1):* Brand index: Find Your Favorite Brand Brand Index:    A    C    H    P    S A Apple C Canon H Hewlett-Packard HTC P Palm S Sony
+*Status:* Passed",Low,test-case,Req_023,passed
+TC_355 - A brand page lists only that brand's products,Task,"*Scenario:* Brands and specials (US_027)
+*Requirement:* Req_023
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open the Apple brand page
+
+*Test data:*
+manufacturer_id 8
+
+*Expected result:* The number of products shown equals the number of enabled Apple products in the database (10).
+
+*Actual result (Cycle_1):* Apple page shows 10 products; enabled Apple products in the database: 10
+*Status:* Passed",Low,test-case,Req_023,passed
+TC_356 - Brand link on the product page opens the brand,Task,"*Scenario:* Brands and specials (US_027)
+*Requirement:* Req_023
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open iPhone
+2. Click Brand: Apple
+
+*Test data:*
+-
+
+*Expected result:* The Apple brand page opens.
+
+*Actual result (Cycle_1):* Brand link -> Apple (product/manufacturer.info)
+*Status:* Passed",Low,test-case,Req_023,passed
+TC_357 - Special Offers page lists discounted products,Task,"*Scenario:* Brands and specials (US_027)
+*Requirement:* Req_023
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Footer > Specials
+
+*Test data:*
+-
+
+*Expected result:* Products with a special price are listed with the new price and the old price.
+
+*Actual result (Cycle_1):* Special Offers: 2 products, 2 with an old price
+*Status:* Passed",Low,test-case,Req_023,passed
+TC_358 - Product page shows the special price and the old price,Task,"*Scenario:* Brands and specials (US_027)
+*Requirement:* Req_023
+
+*Preconditions:* Visitor on the storefront.
+
+*Steps:*
+1. Open Apple Cinema 30""
+
+*Test data:*
+-
+
+*Expected result:* New price $110.00 and old price $122.00 (struck through).
+
+*Actual result (Cycle_1):* Apple Cinema 30"": new $110.00, old $122.00
+*Status:* Passed",Low,test-case,Req_023,passed
+TC_359 - Create a top-menu category,Task,"*Scenario:* Admin Categories (US_028)
+*Requirement:* Req_024
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Catalog > Categories > Add New
+2. Name, meta title, SEO keyword, Top = on
+3. Save
+4. Open the storefront
+
+*Test data:*
+Name: AAA QA Cat <code>
+
+*Expected result:* 'Success: You have modified categories!' and the category appears in the storefront top menu.
+
+*Actual result (Cycle_1):* Save -> alert 'Success: You have modified categories!'; category_id 65; in the top menu: true
+*Status:* Passed",High,test-case,Req_024,passed
+TC_360 - Edit a category name,Task,"*Scenario:* Admin Categories (US_028)
+*Requirement:* Req_024
+
+*Preconditions:* Admin is logged in. Category from the previous case exists.
+
+*Steps:*
+1. Edit the category name
+2. Save
+3. Open the category in the storefront
+
+*Test data:*
+Name + ' X'
+
+*Expected result:* The storefront page shows the new name.
+
+*Actual result (Cycle_1):* Edit -> alert 'Success: You have modified categories!'; storefront: 'AAA QA Cat 62U6 X'
+*Status:* Passed",Medium,test-case,Req_024,passed
+TC_361 - Disable a category,Task,"*Scenario:* Admin Categories (US_028)
+*Requirement:* Req_024
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Edit the category, Status = off
+2. Save
+3. Open its storefront URL
+
+*Test data:*
+-
+
+*Expected result:* The storefront shows the not-found page.
+
+*Actual result (Cycle_1):* Disable -> alert 'Success: You have modified categories!'; storefront: 'The page you requested cannot be found!'
+*Status:* Passed",Medium,test-case,Req_024,passed
+TC_362 - Delete a category,Task,"*Scenario:* Admin Categories (US_028)
+*Requirement:* Req_024
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Tick the category in the list
+2. Delete and confirm
+
+*Test data:*
+-
+
+*Expected result:* 'Success: You have modified categories!' and the category is removed from oc_category.
+
+*Actual result (Cycle_1):* Delete -> 'Success: You have modified categories!'; rows left in oc_category: 0
+*Status:* Passed",Medium,test-case,Req_024,passed
+TC_363 - Create an information page,Task,"*Scenario:* Admin Information pages (US_029)
+*Requirement:* Req_025
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Catalog > Information > Add New
+2. Title, meta title, SEO keyword
+3. Save
+4. Open it in the storefront
+
+*Test data:*
+Title: QA Page <code>
+
+*Expected result:* 'Success: You have modified information!' and the storefront page shows the title.
+
+*Actual result (Cycle_1):* Save -> alert 'Success: You have modified information!'; storefront: 'QA Page VDT7'
+*Status:* Passed",Medium,test-case,Req_025,passed
+TC_364 - Disable an information page,Task,"*Scenario:* Admin Information pages (US_029)
+*Requirement:* Req_025
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Edit the page, Status = off
+2. Save
+3. Open its storefront URL
+
+*Test data:*
+-
+
+*Expected result:* The storefront shows the not-found page.
+
+*Actual result (Cycle_1):* Disable -> alert 'Success: You have modified information!'; storefront: 'The page you requested cannot be found!'
+*Status:* Passed",Low,test-case,Req_025,passed
+TC_365 - Delete an information page,Task,"*Scenario:* Admin Information pages (US_029)
+*Requirement:* Req_025
+
+*Preconditions:* Admin is logged in.
+
+*Steps:*
+1. Tick the page in the list
+2. Delete and confirm
+
+*Test data:*
+-
+
+*Expected result:* 'Success: You have modified information!' and the page is removed from oc_information.
+
+*Actual result (Cycle_1):* Delete -> 'Success: You have modified information!'; rows left: 0
+*Status:* Passed",Low,test-case,Req_025,passed
+TC_366 - Affiliate with Cheque but no payee name,Task,"*Scenario:* Affiliate (US_030)
+*Requirement:* Req_026
+
+*Preconditions:* Customer account created and logged in.
+
+*Steps:*
+1. My Account > Register for an affiliate account
+2. Payment = Cheque, payee empty, agree
+3. Continue
+
+*Test data:*
+-
+
+*Expected result:* 'Cheque Payee Name required!'
+
+*Actual result (Cycle_1):* cheque: 'Cheque Payee Name required!'
+*Status:* Passed",Low,test-case,Req_026,passed
+TC_367 - Affiliate with an invalid PayPal e-mail,Task,"*Scenario:* Affiliate (US_030)
+*Requirement:* Req_026
+
+*Preconditions:* Customer account created and logged in.
+
+*Steps:*
+1. Payment = PayPal, e-mail 'john@'
+2. Continue
+
+*Test data:*
+PayPal: john@
+
+*Expected result:* 'PayPal Email Address does not appear to be valid!'
+
+*Actual result (Cycle_1):* paypal: 'PayPal Email Address does not appear to be valid!'
+*Status:* Passed",Low,test-case,Req_026,passed
+TC_368 - Affiliate without agreeing to the terms,Task,"*Scenario:* Affiliate (US_030)
+*Requirement:* Req_026
+
+*Preconditions:* Customer account created and logged in.
+
+*Steps:*
+1. Payment = Cheque, payee John Smith, do not agree
+2. Continue
+
+*Test data:*
+-
+
+*Expected result:* 'Warning: You must agree to the ...' (terms page title).
+
+*Actual result (Cycle_1):* alert 'Warning: You must agree to the Delivery Information!'
+*Status:* Passed",Low,test-case,Req_026,passed
+TC_369 - Register as an affiliate,Task,"*Scenario:* Affiliate (US_030)
+*Requirement:* Req_026
+
+*Preconditions:* Customer account created and logged in.
+
+*Steps:*
+1. Payment = Cheque, payee John Smith, agree
+2. Continue
+
+*Test data:*
+-
+
+*Expected result:* The affiliate account is stored (oc_customer_affiliate, status 1) with a tracking code.
+
+*Actual result (Cycle_1):* page changed to account/account; oc_customer_affiliate status 1, tracking code '064edba511'
+*Status:* Passed",Medium,test-case,Req_026,passed
+TC_370 - Affiliate tracking page,Task,"*Scenario:* Affiliate (US_030)
+*Requirement:* Req_026
+
+*Preconditions:* Customer account created and logged in. Affiliate account exists.
+
+*Steps:*
+1. My Account > Custom Affiliate Tracking Code
+
+*Test data:*
+-
+
+*Expected result:* The page 'Affiliate Tracking' opens with the tracking code explanation.
+
+*Actual result (Cycle_1):* Tracking page: 'Affiliate Tracking'
+*Status:* Passed",Low,test-case,Req_026,passed
+TC_371 - Reward points page for a new customer,Task,"*Scenario:* My Account (US_031)
+*Requirement:* Req_027
+
+*Preconditions:* Customer account created and logged in.
+
+*Steps:*
+1. Open My Account
+2. Open the reward points page
+
+*Test data:*
+New customer, no history
+
+*Expected result:* The page opens and shows 'Your total number of reward points is: 0.'
+
+*Actual result (Cycle_1):* account/reward -> Your Reward Points; Your total number of reward points is: 0.; Date Added Description Points; You do not have any reward points!; Showing 0 to 0 of 0 (0 Pages); Continue
+*Status:* Passed",Low,test-case,Req_027,passed
+TC_372 - Transactions page for a new customer,Task,"*Scenario:* My Account (US_031)
+*Requirement:* Req_027
+
+*Preconditions:* Customer account created and logged in.
+
+*Steps:*
+1. Open My Account
+2. Open the transactions page
+
+*Test data:*
+New customer, no history
+
+*Expected result:* The page opens and shows 'Your current balance is: $0.00.'
+
+*Actual result (Cycle_1):* account/transaction -> Your Transactions; Your current balance is: $0.00.; Date Added Description Amount (USD); You do not have any transactions!; Showing 0 to 0 of 0 (0 Pages); Continue
+*Status:* Passed",Low,test-case,Req_027,passed
+TC_373 - Downloads page for a new customer,Task,"*Scenario:* My Account (US_031)
+*Requirement:* Req_027
+
+*Preconditions:* Customer account created and logged in.
+
+*Steps:*
+1. Open My Account
+2. Open the downloads page
+
+*Test data:*
+New customer, no history
+
+*Expected result:* The page opens and shows 'You have not made any previous downloadable orders!'
+
+*Actual result (Cycle_1):* account/download -> Downloads; You have not made any previous downloadable orders!; Continue
+*Status:* Passed",Low,test-case,Req_027,passed
+TC_374 - Returns list page (no returns) for a new customer,Task,"*Scenario:* My Account (US_031)
+*Requirement:* Req_027
+
+*Preconditions:* Customer account created and logged in.
+
+*Steps:*
+1. Open My Account
+2. Open the returns list page
+
+*Test data:*
+New customer, no history
+
+*Expected result:* The page opens and shows 'You have not made any previous returns!'
+
+*Actual result (Cycle_1):* account/returns -> Product Returns; You have not made any previous returns!; Continue
+*Status:* Passed",Low,test-case,Req_027,passed
+TC_375 - Subscriptions page for a new customer,Task,"*Scenario:* My Account (US_031)
+*Requirement:* Req_027
+
+*Preconditions:* Customer account created and logged in.
+
+*Steps:*
+1. Open My Account
+2. Open the subscriptions page
+
+*Test data:*
+New customer, no history
+
+*Expected result:* The page opens and shows 'No subscriptions found!'
+
+*Actual result (Cycle_1):* account/subscription -> Subscriptions; No subscriptions found!; Continue
+*Status:* Passed",Low,test-case,Req_027,passed
+TC_376 - account/edit requires login,Task,"*Scenario:* Login / Security (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Visitor not logged in.
+
+*Steps:*
+1. Open index.php?route=account/edit
+
+*Test data:*
+route=account/edit
+
+*Expected result:* The visitor is redirected to the login page (account/login); no account data is shown.
+
+*Actual result (Cycle_1):* Logged out, opened account/edit -> account/login
+*Status:* Passed",High,test-case,Req_002,passed
+TC_377 - account/password requires login,Task,"*Scenario:* Login / Security (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Visitor not logged in.
+
+*Steps:*
+1. Open index.php?route=account/password
+
+*Test data:*
+route=account/password
+
+*Expected result:* The visitor is redirected to the login page (account/login); no account data is shown.
+
+*Actual result (Cycle_1):* Logged out, opened account/password -> account/login
+*Status:* Passed",High,test-case,Req_002,passed
+TC_378 - account/address requires login,Task,"*Scenario:* Login / Security (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Visitor not logged in.
+
+*Steps:*
+1. Open index.php?route=account/address
+
+*Test data:*
+route=account/address
+
+*Expected result:* The visitor is redirected to the login page (account/login); no account data is shown.
+
+*Actual result (Cycle_1):* Logged out, opened account/address -> account/login
+*Status:* Passed",High,test-case,Req_002,passed
+TC_379 - account/address.form requires login,Task,"*Scenario:* Login / Security (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Visitor not logged in.
+
+*Steps:*
+1. Open index.php?route=account/address.form
+
+*Test data:*
+route=account/address.form
+
+*Expected result:* The visitor is redirected to the login page (account/login); no account data is shown.
+
+*Actual result (Cycle_1):* Logged out, opened account/address.form -> account/login
+*Status:* Passed",High,test-case,Req_002,passed
+TC_380 - account/wishlist requires login,Task,"*Scenario:* Login / Security (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Visitor not logged in.
+
+*Steps:*
+1. Open index.php?route=account/wishlist
+
+*Test data:*
+route=account/wishlist
+
+*Expected result:* The visitor is redirected to the login page (account/login); no account data is shown.
+
+*Actual result (Cycle_1):* Logged out, opened account/wishlist -> account/login
+*Status:* Passed",High,test-case,Req_002,passed
+TC_381 - account/download requires login,Task,"*Scenario:* Login / Security (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Visitor not logged in.
+
+*Steps:*
+1. Open index.php?route=account/download
+
+*Test data:*
+route=account/download
+
+*Expected result:* The visitor is redirected to the login page (account/login); no account data is shown.
+
+*Actual result (Cycle_1):* Logged out, opened account/download -> account/login
+*Status:* Passed",High,test-case,Req_002,passed
+TC_382 - account/reward requires login,Task,"*Scenario:* Login / Security (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Visitor not logged in.
+
+*Steps:*
+1. Open index.php?route=account/reward
+
+*Test data:*
+route=account/reward
+
+*Expected result:* The visitor is redirected to the login page (account/login); no account data is shown.
+
+*Actual result (Cycle_1):* Logged out, opened account/reward -> account/login
+*Status:* Passed",High,test-case,Req_002,passed
+TC_383 - account/transaction requires login,Task,"*Scenario:* Login / Security (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Visitor not logged in.
+
+*Steps:*
+1. Open index.php?route=account/transaction
+
+*Test data:*
+route=account/transaction
+
+*Expected result:* The visitor is redirected to the login page (account/login); no account data is shown.
+
+*Actual result (Cycle_1):* Logged out, opened account/transaction -> account/login
+*Status:* Passed",High,test-case,Req_002,passed
+TC_384 - account/returns requires login,Task,"*Scenario:* Login / Security (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Visitor not logged in.
+
+*Steps:*
+1. Open index.php?route=account/returns
+
+*Test data:*
+route=account/returns
+
+*Expected result:* The visitor is redirected to the login page (account/login); no account data is shown.
+
+*Actual result (Cycle_1):* Logged out, opened account/returns -> account/login
+*Status:* Passed",High,test-case,Req_002,passed
+TC_385 - account/newsletter requires login,Task,"*Scenario:* Login / Security (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Visitor not logged in.
+
+*Steps:*
+1. Open index.php?route=account/newsletter
+
+*Test data:*
+route=account/newsletter
+
+*Expected result:* The visitor is redirected to the login page (account/login); no account data is shown.
+
+*Actual result (Cycle_1):* Logged out, opened account/newsletter -> account/login
+*Status:* Passed",High,test-case,Req_002,passed
+TC_386 - account/affiliate requires login,Task,"*Scenario:* Login / Security (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Visitor not logged in.
+
+*Steps:*
+1. Open index.php?route=account/affiliate
+
+*Test data:*
+route=account/affiliate
+
+*Expected result:* The visitor is redirected to the login page (account/login); no account data is shown.
+
+*Actual result (Cycle_1):* Logged out, opened account/affiliate -> account/login
+*Status:* Passed",High,test-case,Req_002,passed
+TC_387 - account/tracking requires login,Task,"*Scenario:* Login / Security (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Visitor not logged in.
+
+*Steps:*
+1. Open index.php?route=account/tracking
+
+*Test data:*
+route=account/tracking
+
+*Expected result:* The visitor is redirected to the login page (account/login); no account data is shown.
+
+*Actual result (Cycle_1):* Logged out, opened account/tracking -> account/login
+*Status:* Passed",High,test-case,Req_002,passed
+TC_388 - account/subscription requires login,Task,"*Scenario:* Login / Security (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Visitor not logged in.
+
+*Steps:*
+1. Open index.php?route=account/subscription
+
+*Test data:*
+route=account/subscription
+
+*Expected result:* The visitor is redirected to the login page (account/login); no account data is shown.
+
+*Actual result (Cycle_1):* Logged out, opened account/subscription -> account/login
+*Status:* Passed",High,test-case,Req_002,passed
+TC_389 - Limited user cannot open catalog/filter,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=catalog/filter&user_token=<token>
+
+*Test data:*
+route=catalog/filter
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened catalog/filter -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_390 - Limited user cannot open catalog/download,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=catalog/download&user_token=<token>
+
+*Test data:*
+route=catalog/download
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened catalog/download -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_391 - Limited user cannot open marketing/affiliate,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=marketing/affiliate&user_token=<token>
+
+*Test data:*
+route=marketing/affiliate
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened marketing/affiliate -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_392 - Limited user cannot open catalog/category,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=catalog/category&user_token=<token>
+
+*Test data:*
+route=catalog/category
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened catalog/category -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_393 - Limited user cannot open catalog/information,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=catalog/information&user_token=<token>
+
+*Test data:*
+route=catalog/information
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened catalog/information -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_394 - Limited user cannot open catalog/manufacturer,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=catalog/manufacturer&user_token=<token>
+
+*Test data:*
+route=catalog/manufacturer
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened catalog/manufacturer -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_395 - Limited user cannot open catalog/review,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=catalog/review&user_token=<token>
+
+*Test data:*
+route=catalog/review
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened catalog/review -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_396 - Limited user cannot open catalog/attribute,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=catalog/attribute&user_token=<token>
+
+*Test data:*
+route=catalog/attribute
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened catalog/attribute -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_397 - Limited user cannot open catalog/option,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=catalog/option&user_token=<token>
+
+*Test data:*
+route=catalog/option
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened catalog/option -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_398 - Limited user cannot open customer/customer,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=customer/customer&user_token=<token>
+
+*Test data:*
+route=customer/customer
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened customer/customer -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_399 - Limited user cannot open customer/customer_group,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=customer/customer_group&user_token=<token>
+
+*Test data:*
+route=customer/customer_group
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened customer/customer_group -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_400 - Limited user cannot open marketing/coupon,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=marketing/coupon&user_token=<token>
+
+*Test data:*
+route=marketing/coupon
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened marketing/coupon -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_401 - Limited user cannot open marketing/marketing,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=marketing/marketing&user_token=<token>
+
+*Test data:*
+route=marketing/marketing
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened marketing/marketing -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_402 - Limited user cannot open user/user,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=user/user&user_token=<token>
+
+*Test data:*
+route=user/user
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened user/user -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_403 - Limited user cannot open user/user_permission,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=user/user_permission&user_token=<token>
+
+*Test data:*
+route=user/user_permission
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened user/user_permission -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_404 - Limited user cannot open setting/setting,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=setting/setting&user_token=<token>
+
+*Test data:*
+route=setting/setting
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened setting/setting -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_405 - Limited user cannot open localisation/currency,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=localisation/currency&user_token=<token>
+
+*Test data:*
+route=localisation/currency
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened localisation/currency -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_406 - Limited user cannot open localisation/country,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=localisation/country&user_token=<token>
+
+*Test data:*
+route=localisation/country
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened localisation/country -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_407 - Limited user cannot open design/layout,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=design/layout&user_token=<token>
+
+*Test data:*
+route=design/layout
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened design/layout -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_408 - Limited user cannot open design/banner,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=design/banner&user_token=<token>
+
+*Test data:*
+route=design/banner
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened design/banner -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_409 - Limited user cannot open sale/returns,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=sale/returns&user_token=<token>
+
+*Test data:*
+route=sale/returns
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened sale/returns -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_410 - Limited user cannot open sale/voucher,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=sale/voucher&user_token=<token>
+
+*Test data:*
+route=sale/voucher
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened sale/voucher -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_411 - Limited user cannot open report/report,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=report/report&user_token=<token>
+
+*Test data:*
+route=report/report
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened report/report -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_412 - Limited user cannot open extension/payment,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=extension/payment&user_token=<token>
+
+*Test data:*
+route=extension/payment
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened extension/payment -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_413 - Limited user cannot open tool/backup,Task,"*Scenario:* Admin Users & Permissions (US_019)
+*Requirement:* Req_015
+
+*Preconditions:* User group with access/modify = sale/order only; a user in that group is logged in to the admin.
+
+*Steps:*
+1. Open admin index.php?route=tool/backup&user_token=<token>
+
+*Test data:*
+route=tool/backup
+
+*Expected result:* 'Permission Denied!' - 'You do not have permission to access this page'.
+
+*Actual result (Cycle_1):* User 'matrix66ab' (group: sale/order only) opened tool/backup -> 'Permission Denied!', permission denied: true
+*Status:* Passed",High,test-case,Req_015,passed
+TC_414 - Login with SQL injection in the e-mail field,Task,"*Scenario:* Login / Security (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Visitor not logged in.
+
+*Steps:*
+1. Open Login
+2. E-mail = ' OR '1'='1' -- , any password
+3. Login
+
+*Test data:*
+E-mail: ' OR '1'='1' -- 
+
+*Expected result:* 'Warning: No match for E-Mail Address and/or Password.'; the visitor is not logged in.
+
+*Actual result (Cycle_1):* E-mail ' OR '1'='1' -- -> 'Warning: No match for E-Mail Address and/or Password.'; logged in: false
+*Status:* Passed",High,test-case,Req_002,passed
+TC_415 - Account page with a tampered customer_token,Task,"*Scenario:* Login / Security (US_002)
+*Requirement:* Req_002
+
+*Preconditions:* Customer logged in.
+
+*Steps:*
+1. Open account/edit with customer_token=deadbeef00
+
+*Test data:*
+customer_token=deadbeef00
+
+*Expected result:* Redirected to the login page; the account page is not shown.
+
+*Actual result (Cycle_1):* account/edit with customer_token=deadbeef00 -> account/login
+*Status:* Passed",High,test-case,Req_002,passed
+TC_416 - Open another customer's address by ID,Task,"*Scenario:* My Account (US_013)
+*Requirement:* Req_009
+
+*Preconditions:* Customer A has an address; customer B is logged in.
+
+*Steps:*
+1. As B open account/address.form&address_id=<A's address>
+
+*Test data:*
+address_id of customer A
+
+*Expected result:* The form is empty: none of A's address data is shown.
+
+*Actual result (Cycle_1):* B opened address_id 48 of customer A -> first name '', address ''
+*Status:* Passed",High,test-case,Req_009,passed

@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Only the 300 test cases added in the Cycle_1 extension (TC_117 - TC_416). About 45-60 minutes. -->
+<suite name="OpenCart Extension" verbose="1">
+  <listeners>
+    <listener class-name="opencart.base.ResultsListener"/>
+  </listeners>
+  <test name="Extension (TC_117-TC_416)">
+    <classes>
+      <class name="opencart.tests.FormValidationTests"/>
+      <class name="opencart.tests.CatalogSortSearchTests"/>
+      <class name="opencart.tests.FeatureTests"/>
+      <class name="opencart.tests.AccessControlTests"/>
+    </classes>
+  </test>
+</suite>

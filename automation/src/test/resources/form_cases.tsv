@@ -1,0 +1,175 @@
+tc_id	form	field	value	expected	title
+TC_117	register	firstname		First Name must be between 1 and 32 characters!	First Name empty (below minimum) is rejected
+TC_118	register	firstname	A{1}	(accepted)	First Name 1 character (minimum) is accepted
+TC_119	register	firstname	A{32}	(accepted)	First Name 32 characters (maximum) is accepted
+TC_120	register	firstname	A{33}	First Name must be between 1 and 32 characters!	First Name 33 characters (above maximum) is rejected
+TC_121	register	lastname		Last Name must be between 1 and 32 characters!	Last Name empty (below minimum) is rejected
+TC_122	register	lastname	A{1}	(accepted)	Last Name 1 character (minimum) is accepted
+TC_123	register	lastname	A{32}	(accepted)	Last Name 32 characters (maximum) is accepted
+TC_124	register	lastname	A{33}	Last Name must be between 1 and 32 characters!	Last Name 33 characters (above maximum) is rejected
+TC_125	register	email	john.smith	E-Mail Address does not appear to be valid!	E-Mail invalid - plain text, no @ ('john.smith') is rejected
+TC_126	register	email	john@	E-Mail Address does not appear to be valid!	E-Mail invalid - nothing after @ ('john@') is rejected
+TC_127	register	email	@testmail.com	E-Mail Address does not appear to be valid!	E-Mail invalid - nothing before @ ('@testmail.com') is rejected
+TC_128	register	email	john smith@testmail.com	E-Mail Address does not appear to be valid!	E-Mail invalid - space inside ('john smith@testmail.com') is rejected
+TC_129	register	email	john@@testmail.com	E-Mail Address does not appear to be valid!	E-Mail invalid - two @ signs ('john@@testmail.com') is rejected
+TC_130	register	email	E{96}	(accepted)	E-Mail 96 characters (maximum) is accepted
+TC_131	register	email	E{97}	E-Mail Address does not appear to be valid!	E-Mail 97 characters (above maximum 96) is rejected
+TC_132	register	firstname	محمد	(accepted)	First Name in Arabic letters (محمد) is accepted
+TC_133	register	password	A{3}	Password must be between 4 and 20 characters!	Password 3 characters (below minimum) is rejected
+TC_134	register	password	A{4}	(accepted)	Password 4 characters (minimum) is accepted
+TC_135	register	password	A{20}	(accepted)	Password 20 characters (maximum) is accepted
+TC_136	register	password	A{21}	Password must be between 4 and 20 characters!	Password 21 characters (above maximum) is rejected
+TC_137	address	firstname		First Name must be between 1 and 32 characters!	First Name empty (below minimum) is rejected
+TC_138	address	firstname	A{1}	(accepted)	First Name 1 character (minimum) is accepted
+TC_139	address	firstname	A{32}	(accepted)	First Name 32 characters (maximum) is accepted
+TC_140	address	firstname	A{33}	First Name must be between 1 and 32 characters!	First Name 33 characters (above maximum) is rejected
+TC_141	address	lastname		Last Name must be between 1 and 32 characters!	Last Name empty (below minimum) is rejected
+TC_142	address	lastname	A{1}	(accepted)	Last Name 1 character (minimum) is accepted
+TC_143	address	lastname	A{32}	(accepted)	Last Name 32 characters (maximum) is accepted
+TC_144	address	lastname	A{33}	Last Name must be between 1 and 32 characters!	Last Name 33 characters (above maximum) is rejected
+TC_145	address	address-1	A{2}	Address must be between 3 and 128 characters!	Address 1 2 characters (below minimum) is rejected
+TC_146	address	address-1	A{3}	(accepted)	Address 1 3 characters (minimum) is accepted
+TC_147	address	address-1	A{128}	(accepted)	Address 1 128 characters (maximum) is accepted
+TC_148	address	address-1	A{129}	Address must be between 3 and 128 characters!	Address 1 129 characters (above maximum) is rejected
+TC_149	address	city	A{1}	City must be between 2 and 128 characters!	City 1 characters (below minimum) is rejected
+TC_150	address	city	A{2}	(accepted)	City 2 characters (minimum) is accepted
+TC_151	address	city	A{128}	(accepted)	City 128 characters (maximum) is accepted
+TC_152	address	city	A{129}	City must be between 2 and 128 characters!	City 129 characters (above maximum) is rejected
+TC_153	address	postcode	A{1}	Postcode must be between 2 and 10 characters!	Postcode (United Kingdom, postcode required) 1 characters (below minimum) is rejected
+TC_154	address	postcode	A{2}	(accepted)	Postcode (United Kingdom, postcode required) 2 characters (minimum) is accepted
+TC_155	address	postcode	A{10}	(accepted)	Postcode (United Kingdom, postcode required) 10 characters (maximum) is accepted
+TC_156	address	postcode	A{11}	Postcode must be between 2 and 10 characters!	Postcode (United Kingdom, postcode required) 11 characters (above maximum) is rejected
+TC_157	address	postcode-eg		(accepted)	Postcode empty is accepted when the country does not require one (Egypt)
+TC_158	address	country		Please select a country!	No country selected is rejected
+TC_159	address	zone		Please select a region / state!	No region / state selected is rejected
+TC_160	edit	firstname		First Name must be between 1 and 32 characters!	First Name empty (below minimum) is rejected
+TC_161	edit	firstname	A{1}	(accepted)	First Name 1 character (minimum) is accepted
+TC_162	edit	firstname	A{32}	(accepted)	First Name 32 characters (maximum) is accepted
+TC_163	edit	firstname	A{33}	First Name must be between 1 and 32 characters!	First Name 33 characters (above maximum) is rejected
+TC_164	edit	lastname		Last Name must be between 1 and 32 characters!	Last Name empty (below minimum) is rejected
+TC_165	edit	lastname	A{1}	(accepted)	Last Name 1 character (minimum) is accepted
+TC_166	edit	lastname	A{32}	(accepted)	Last Name 32 characters (maximum) is accepted
+TC_167	edit	lastname	A{33}	Last Name must be between 1 and 32 characters!	Last Name 33 characters (above maximum) is rejected
+TC_168	edit	email	john.smith	E-Mail Address does not appear to be valid!	E-Mail invalid - plain text, no @ ('john.smith') is rejected
+TC_169	edit	email	john@	E-Mail Address does not appear to be valid!	E-Mail invalid - nothing after @ ('john@') is rejected
+TC_170	edit	email	@testmail.com	E-Mail Address does not appear to be valid!	E-Mail invalid - nothing before @ ('@testmail.com') is rejected
+TC_171	edit	email	john smith@testmail.com	E-Mail Address does not appear to be valid!	E-Mail invalid - space inside ('john smith@testmail.com') is rejected
+TC_172	edit	email	john@@testmail.com	E-Mail Address does not appear to be valid!	E-Mail invalid - two @ signs ('john@@testmail.com') is rejected
+TC_173	edit	email	E{96}	(accepted)	E-Mail 96 characters (maximum) is accepted
+TC_174	edit	email	E{97}	E-Mail Address does not appear to be valid!	E-Mail 97 characters (above maximum 96) is rejected
+TC_175	password	password	A{3}	Password must be between 4 and 20 characters!	New password 3 characters (below minimum) is rejected
+TC_176	password	password	A{4}	(accepted)	New password 4 characters (minimum) is accepted
+TC_177	password	password	A{20}	(accepted)	New password 20 characters (maximum) is accepted
+TC_178	password	password	A{21}	Password must be between 4 and 20 characters!	New password 21 characters (above maximum) is rejected
+TC_179	contact	name	A{2}	Name must be between 3 and 32 characters!	Your Name 2 characters (below minimum) is rejected
+TC_180	contact	name	A{3}	(accepted)	Your Name 3 characters (minimum) is accepted
+TC_181	contact	name	A{32}	(accepted)	Your Name 32 characters (maximum) is accepted
+TC_182	contact	name	A{33}	Name must be between 3 and 32 characters!	Your Name 33 characters (above maximum) is rejected
+TC_183	contact	email	john.smith	E-Mail Address does not appear to be valid!	E-Mail invalid - plain text, no @ ('john.smith') is rejected
+TC_184	contact	email	john@	E-Mail Address does not appear to be valid!	E-Mail invalid - nothing after @ ('john@') is rejected
+TC_185	contact	email	@testmail.com	E-Mail Address does not appear to be valid!	E-Mail invalid - nothing before @ ('@testmail.com') is rejected
+TC_186	contact	email	john smith@testmail.com	E-Mail Address does not appear to be valid!	E-Mail invalid - space inside ('john smith@testmail.com') is rejected
+TC_187	contact	email	john@@testmail.com	E-Mail Address does not appear to be valid!	E-Mail invalid - two @ signs ('john@@testmail.com') is rejected
+TC_188	contact	enquiry	هل تشحنون إلى الإسكندرية؟	(accepted)	Enquiry written in Arabic (more than 10 characters) is accepted
+TC_189	contact	enquiry	A{9}	Enquiry must be between 10 and 3000 characters!	Enquiry 9 characters (below minimum) is rejected
+TC_190	contact	enquiry	A{10}	(accepted)	Enquiry 10 characters (minimum) is accepted
+TC_191	contact	enquiry	A{3000}	(accepted)	Enquiry 3000 characters (maximum) is accepted
+TC_192	contact	enquiry	A{3001}	Enquiry must be between 10 and 3000 characters!	Enquiry 3001 characters (above maximum) is rejected
+TC_193	returns	firstname		First Name must be between 1 and 32 characters!	First Name empty (below minimum) is rejected
+TC_194	returns	firstname	A{1}	(accepted)	First Name 1 character (minimum) is accepted
+TC_195	returns	firstname	A{32}	(accepted)	First Name 32 characters (maximum) is accepted
+TC_196	returns	firstname	A{33}	First Name must be between 1 and 32 characters!	First Name 33 characters (above maximum) is rejected
+TC_197	returns	lastname		Last Name must be between 1 and 32 characters!	Last Name empty (below minimum) is rejected
+TC_198	returns	lastname	A{1}	(accepted)	Last Name 1 character (minimum) is accepted
+TC_199	returns	lastname	A{32}	(accepted)	Last Name 32 characters (maximum) is accepted
+TC_200	returns	lastname	A{33}	Last Name must be between 1 and 32 characters!	Last Name 33 characters (above maximum) is rejected
+TC_201	returns	email	john.smith	E-Mail Address does not appear to be valid!	E-Mail invalid - plain text, no @ ('john.smith') is rejected
+TC_202	returns	email	john@	E-Mail Address does not appear to be valid!	E-Mail invalid - nothing after @ ('john@') is rejected
+TC_203	returns	email	@testmail.com	E-Mail Address does not appear to be valid!	E-Mail invalid - nothing before @ ('@testmail.com') is rejected
+TC_204	returns	telephone	A{2}	Telephone must be between 3 and 32 characters!	Telephone 2 characters (below minimum) is rejected
+TC_205	returns	telephone	A{3}	(accepted)	Telephone 3 characters (minimum) is accepted
+TC_206	returns	telephone	A{32}	(accepted)	Telephone 32 characters (maximum) is accepted
+TC_207	returns	telephone	A{33}	Telephone must be between 3 and 32 characters!	Telephone 33 characters (above maximum) is rejected
+TC_208	returns	order-id		Order ID required!	Order ID empty is rejected
+TC_209	returns	product	A{3}	Product Name must be greater than 3 and less than 255 characters!	Product Name 3 characters (below minimum) is rejected
+TC_210	returns	product	A{4}	(accepted)	Product Name 4 characters (minimum) is accepted
+TC_211	returns	product	A{255}	(accepted)	Product Name 255 characters (maximum) is accepted
+TC_212	returns	product	A{256}	Product Name must be greater than 3 and less than 255 characters!	Product Name 256 characters (above maximum) is rejected
+TC_213	returns	model	A{3}	Product Model must be greater than 3 and less than 64 characters!	Product Model 3 characters (below minimum) is rejected
+TC_214	returns	model	A{4}	(accepted)	Product Model 4 characters (minimum) is accepted
+TC_215	returns	model	A{64}	(accepted)	Product Model 64 characters (maximum) is accepted
+TC_216	returns	model	A{65}	Product Model must be greater than 3 and less than 64 characters!	Product Model 65 characters (above maximum) is rejected
+TC_217	returns	reason		You must select a return product reason!	No return reason selected is rejected
+TC_218	voucher	to-name		Recipient's Name must be between 1 and 64 characters!	Recipient's Name empty (below minimum) is rejected
+TC_219	voucher	to-name	A{1}	(accepted)	Recipient's Name 1 character (minimum) is accepted
+TC_220	voucher	to-name	A{64}	(accepted)	Recipient's Name 64 characters (maximum) is accepted
+TC_221	voucher	to-name	A{65}	Recipient's Name must be between 1 and 64 characters!	Recipient's Name 65 characters (above maximum) is rejected
+TC_222	voucher	to-email	john.smith	E-Mail Address does not appear to be valid!	Recipient's E-mail invalid - plain text, no @ ('john.smith') is rejected
+TC_223	voucher	to-email	john@	E-Mail Address does not appear to be valid!	Recipient's E-mail invalid - nothing after @ ('john@') is rejected
+TC_224	voucher	to-email	@testmail.com	E-Mail Address does not appear to be valid!	Recipient's E-mail invalid - nothing before @ ('@testmail.com') is rejected
+TC_225	voucher	from-name		Your Name must be between 1 and 64 characters!	Your Name empty (below minimum) is rejected
+TC_226	voucher	from-name	A{1}	(accepted)	Your Name 1 character (minimum) is accepted
+TC_227	voucher	from-name	A{64}	(accepted)	Your Name 64 characters (maximum) is accepted
+TC_228	voucher	from-name	A{65}	Your Name must be between 1 and 64 characters!	Your Name 65 characters (above maximum) is rejected
+TC_229	voucher	from-email	john.smith	E-Mail Address does not appear to be valid!	Your E-mail invalid - plain text, no @ ('john.smith') is rejected
+TC_230	voucher	from-email	john@	E-Mail Address does not appear to be valid!	Your E-mail invalid - nothing after @ ('john@') is rejected
+TC_231	voucher	from-email	@testmail.com	E-Mail Address does not appear to be valid!	Your E-mail invalid - nothing before @ ('@testmail.com') is rejected
+TC_232	voucher	theme		You must select a theme!	No gift certificate theme selected is rejected
+TC_233	voucher	amount	0	Amount must be between $1.00 and $1,000.00!	Amount 0 (below minimum $1.00) is rejected
+TC_234	voucher	amount	1	(accepted)	Amount 1 (minimum) is accepted
+TC_235	voucher	amount	1000	(accepted)	Amount 1000 (maximum) is accepted
+TC_236	voucher	amount	1001	Amount must be between $1.00 and $1,000.00!	Amount 1001 (above maximum $1,000.00) is rejected
+TC_237	voucher	agree		Warning: You must agree that the gift certificates are non-refundable!	Non-refundable agreement not ticked is rejected
+TC_238	a_coupon	name	A{2}	Coupon Name must be between 3 and 128 characters!	Coupon Name 2 characters (below minimum) is rejected
+TC_239	a_coupon	name	A{3}	(accepted)	Coupon Name 3 characters (minimum) is accepted
+TC_240	a_coupon	name	A{128}	(accepted)	Coupon Name 128 characters (maximum) is accepted
+TC_241	a_coupon	name	A{129}	Coupon Name must be between 3 and 128 characters!	Coupon Name 129 characters (above maximum) is rejected
+TC_242	a_customer	firstname		First Name must be between 1 and 32 characters!	First Name empty (below minimum) is rejected
+TC_243	a_customer	firstname	A{1}	(accepted)	First Name 1 character (minimum) is accepted
+TC_244	a_customer	firstname	A{32}	(accepted)	First Name 32 characters (maximum) is accepted
+TC_245	a_customer	firstname	A{33}	First Name must be between 1 and 32 characters!	First Name 33 characters (above maximum) is rejected
+TC_246	a_customer	lastname		Last Name must be between 1 and 32 characters!	Last Name empty (below minimum) is rejected
+TC_247	a_customer	lastname	A{1}	(accepted)	Last Name 1 character (minimum) is accepted
+TC_248	a_customer	lastname	A{32}	(accepted)	Last Name 32 characters (maximum) is accepted
+TC_249	a_customer	lastname	A{33}	Last Name must be between 1 and 32 characters!	Last Name 33 characters (above maximum) is rejected
+TC_250	a_customer	email	john.smith	E-Mail Address does not appear to be valid!	E-Mail invalid - plain text, no @ ('john.smith') is rejected
+TC_251	a_customer	email	john@	E-Mail Address does not appear to be valid!	E-Mail invalid - nothing after @ ('john@') is rejected
+TC_252	a_customer	email	@testmail.com	E-Mail Address does not appear to be valid!	E-Mail invalid - nothing before @ ('@testmail.com') is rejected
+TC_253	a_customer	password	A{3}	Password must be between 4 and 20 characters!	Password 3 characters (below minimum) is rejected
+TC_254	a_customer	password	A{4}	(accepted)	Password 4 characters (minimum) is accepted
+TC_255	a_customer	password	A{20}	(accepted)	Password 20 characters (maximum) is accepted
+TC_256	a_customer	password	A{21}	Password must be between 4 and 20 characters!	Password 21 characters (above maximum) is rejected
+TC_257	a_user	username	A{2}	Username must be between 3 and 20 characters!	Username 2 characters (below minimum) is rejected
+TC_258	a_user	username	R{3}	(accepted)	Username 3 characters (minimum) is accepted
+TC_259	a_user	username	R{20}	(accepted)	Username 20 characters (maximum) is accepted
+TC_260	a_user	username	A{21}	Username must be between 3 and 20 characters!	Username 21 characters (above maximum) is rejected
+TC_261	a_user	firstname		First Name must be between 1 and 32 characters!	First Name empty (below minimum) is rejected
+TC_262	a_user	firstname	A{1}	(accepted)	First Name 1 character (minimum) is accepted
+TC_263	a_user	firstname	A{32}	(accepted)	First Name 32 characters (maximum) is accepted
+TC_264	a_user	firstname	A{33}	First Name must be between 1 and 32 characters!	First Name 33 characters (above maximum) is rejected
+TC_265	a_user	lastname		Last Name must be between 1 and 32 characters!	Last Name empty (below minimum) is rejected
+TC_266	a_user	lastname	A{1}	(accepted)	Last Name 1 character (minimum) is accepted
+TC_267	a_user	lastname	A{32}	(accepted)	Last Name 32 characters (maximum) is accepted
+TC_268	a_user	lastname	A{33}	Last Name must be between 1 and 32 characters!	Last Name 33 characters (above maximum) is rejected
+TC_269	a_user	email	john.smith	E-Mail Address does not appear to be valid!	E-Mail invalid - plain text, no @ ('john.smith') is rejected
+TC_270	a_user	email	john@	E-Mail Address does not appear to be valid!	E-Mail invalid - nothing after @ ('john@') is rejected
+TC_271	a_user	email	@testmail.com	E-Mail Address does not appear to be valid!	E-Mail invalid - nothing before @ ('@testmail.com') is rejected
+TC_272	a_user	password	A{3}	Password must be between 4 and 20 characters!	Password 3 characters (below minimum) is rejected
+TC_273	a_user	password	A{4}	(accepted)	Password 4 characters (minimum) is accepted
+TC_274	a_user	password	A{20}	(accepted)	Password 20 characters (maximum) is accepted
+TC_275	a_user	password	A{21}	Password must be between 4 and 20 characters!	Password 21 characters (above maximum) is rejected
+TC_276	a_category	name-1		Category Name must be between 1 and 255 characters!	Category Name empty (below minimum) is rejected
+TC_277	a_category	name-1	A{1}	(accepted)	Category Name 1 character (minimum) is accepted
+TC_278	a_category	name-1	A{255}	(accepted)	Category Name 255 characters (maximum) is accepted
+TC_279	a_category	name-1	A{256}	Category Name must be between 1 and 255 characters!	Category Name 256 characters (above maximum) is rejected
+TC_280	a_category	meta-title-1		Meta Title must be greater than 1 and less than 255 characters!	Meta Tag Title empty is rejected
+TC_281	a_category	meta-title-1	A{256}	Meta Title must be greater than 1 and less than 255 characters!	Meta Tag Title 256 characters is rejected
+TC_282	a_category	keyword-0-1		SEO URL must be between 1 and 64 characters!	SEO keyword empty is rejected
+TC_283	a_category	keyword-0-1	bad keyword!	Keyword can only use characters a-z, 0-9, - and _!	SEO keyword with space and "!" is rejected
+TC_284	a_category	keyword-0-1	desktops	SEO URL must be unique!	SEO keyword already used ("desktops") is rejected
+TC_285	a_info	title-1		Information Title must be between 1 and 64 characters!	Information Title empty (below minimum) is rejected
+TC_286	a_info	title-1	A{1}	(accepted)	Information Title 1 character (minimum) is accepted
+TC_287	a_info	title-1	A{64}	(accepted)	Information Title 64 characters (maximum) is accepted
+TC_288	a_info	title-1	A{65}	Information Title must be between 1 and 64 characters!	Information Title 65 characters (above maximum) is rejected
+TC_289	a_info	meta-title-1		Meta Title must be greater than 1 and less than 255 characters!	Meta Tag Title empty is rejected
+TC_290	a_info	keyword-0-1		SEO URL must be between 1 and 64 characters!	SEO keyword empty is rejected

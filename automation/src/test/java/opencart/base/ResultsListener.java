@@ -10,6 +10,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -40,19 +43,36 @@ public class ResultsListener implements ITestListener, ISuiteListener {
     private static synchronized void record(ITestResult r, String status) {
         TC tc = r.getMethod().getConstructorOrMethod().getMethod().getAnnotation(TC.class);
         if (tc == null) return;
+        // data-driven tests: the first parameter is the TC_ID of the row
+        List<String> ids = new ArrayList<>(Arrays.asList(tc.value()));
+        Object[] params = r.getParameters();
+        if (params != null && params.length > 0 && params[0] instanceof String && ((String) params[0]).startsWith("TC_")) {
+            ids = new ArrayList<>(List.of((String) params[0]));
+        }
         String notes = "";
         String shot = "";
+        Map<String, String[]> checks = Map.of();
+        String name = r.getMethod().getMethodName() + (ids.size() == 1 && tc.value().length == 0 ? "_" + ids.get(0) : "");
         if (r.getInstance() instanceof BaseTest) {
             BaseTest t = (BaseTest) r.getInstance();
             notes = String.join(" | ", t.notes());
-            if ("Fail".equals(status)) shot = t.takeScreenshot(r.getMethod().getMethodName());
+            checks = t.checks();
+            if ("Fail".equals(status)) shot = t.takeScreenshot(name);
         }
         String error = r.getThrowable() == null ? "" : String.valueOf(r.getThrowable().getMessage());
         if (error.length() > 400) error = error.substring(0, 400);
         String test = r.getTestClass().getRealClass().getSimpleName() + "." + r.getMethod().getMethodName();
-        for (String id : tc.value()) {
-            RESULTS.put(id, "{\"test\": " + json(test) + ", \"status\": " + json(status) + ", \"actual\": " + json(notes)
-                    + ", \"error\": " + json(error) + ", \"screenshot\": " + json(shot) + "}");
+        for (String id : ids) {
+            String st = status;
+            String act = notes;
+            String err = error;
+            if (checks.containsKey(id)) {             // this test case was checked on its own inside the flow
+                st = checks.get(id)[0];
+                act = checks.get(id)[1];
+                if ("Pass".equals(st)) err = "";
+            }
+            RESULTS.put(id, "{\"test\": " + json(test) + ", \"status\": " + json(st) + ", \"actual\": " + json(act)
+                    + ", \"error\": " + json(err) + ", \"screenshot\": " + json("Pass".equals(st) ? "" : shot) + "}");
         }
     }
 

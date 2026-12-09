@@ -1,0 +1,65 @@
+Summary,Issue Type,Description,Priority,Labels,Labels
+"BUG_016 - Password rule 4-20 characters is not enforced on Change Password, admin Customer and admin User forms (21-40 accepted)",Bug,"The message says 'Password must be between 4 and 20 characters!', but a 21-character password is saved on My Account > Password, Admin > Customers and Admin > Users. Same root cause as BUG_005 (registration).
+
+*Steps to reproduce:*
+1. Open My Account > Password (or Admin > Customers / Users > Add New)
+2. Enter a 21-character password and the same confirmation
+3. Save
+
+*Expected:* Error 'Password must be between 4 and 20 characters!' and nothing saved.
+
+*Actual:* Saved without an error ('Success: ...').
+
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
+*Severity:* Minor
+*Test case:* TC_178, TC_256, TC_275
+*Requirement:* Req_009 / Req_013 / Req_015
+*Evidence:* automation/reports/results.json (TC_178, TC_256, TC_275); account/password.php line 79, admin customer.php line 700, admin user.php line 328 (> 40)",Medium,severity-minor,cycle-1
+BUG_017 - Returns form accepts a 3-character Product Name / Model although the message says 'greater than 3',Bug,"The messages say 'Product Name must be greater than 3 and less than 255 characters!' and 'Product Model must be greater than 3 ...', but the server accepts 1 character or more.
+
+*Steps to reproduce:*
+1. Open Returns (footer)
+2. Fill valid data, Product Name = 'AAA' (3 characters)
+3. Submit
+
+*Expected:* The error message under Product Name; the return is not submitted.
+
+*Actual:* The return request is accepted ('Thank you for submitting your return request').
+
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
+*Severity:* Minor
+*Test case:* TC_209, TC_213
+*Requirement:* Req_020 / US_024
+*Evidence:* automation/reports/results.json (TC_209, TC_213); catalog/controller/account/returns.php lines 375-379 (< 1)",Low,severity-minor,cycle-1
+BUG_018 - Gift certificate can be bought without agreeing that it is non-refundable,Bug,"The 'I understand that gift certificates are non-refundable' checkbox is not enforced: the form always sends a hidden agree=0 field, and the server only checks that 'agree' exists.
+
+*Steps to reproduce:*
+1. Open Gift Certificates (footer)
+2. Fill valid data, leave the non-refundable checkbox unticked
+3. Continue
+
+*Expected:* 'Warning: You must agree that the gift certificates are non-refundable!' and nothing added to the cart.
+
+*Actual:* Success page; the gift certificate is added to the cart.
+
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
+*Severity:* Major
+*Test case:* TC_237
+*Requirement:* Req_022 / US_026
+*Evidence:* automation/reports/results.json (TC_237); catalog/controller/checkout/voucher.php line 124 (isset instead of a value check)",High,severity-major,cycle-1
+BUG_019 - Address is saved without a country when '--- Please Select ---' is chosen,Bug,"Choosing '--- Please Select ---' sends country_id = 0; the server only rejects an empty value, so the address is stored with country 0 and region 0 (unusable at checkout).
+
+*Steps to reproduce:*
+1. Log in, open Address Book > New Address
+2. Fill valid data, set Country back to '--- Please Select ---'
+3. Continue
+
+*Expected:* 'Please select a country!' and the address is not saved.
+
+*Actual:* Address saved; oc_address.country_id = 0 and zone_id = 0.
+
+*Environment:* OpenCart 4.0.2.3 (local, PHP 8.3, MariaDB 10.11), Chrome, en-gb, USD
+*Severity:* Major
+*Test case:* TC_158
+*Requirement:* Req_009 / US_013
+*Evidence:* automation/reports/results.json (TC_158); catalog/controller/account/address.php line 344 (== '' check only); SELECT * FROM oc_address WHERE country_id = 0",Medium,severity-major,cycle-1

@@ -172,3 +172,98 @@ Acceptance criteria:
 4. The admin can disable or delete a user and that user can no longer log in.
 
 Requirement: Req_015",High,US_019,Req_015
+"US_020 - As a customer, I want to save products to a wish list, so that I can buy them later.",Story,"As a customer, I want to save products to a wish list, so that I can buy them later.
+
+Acceptance criteria:
+1. A guest is asked to log in.
+2. A logged-in customer sees 'Success: You have added <product> to your wish list!'.
+3. The wish list shows name, model, stock and price, without duplicates.
+4. Items can be added to the cart or removed ('Your wish list is empty.' when empty).
+
+Requirement: Req_016",Medium,US_020,Req_016
+"US_021 - As a shopper, I want to compare products side by side, so that I can choose the right one.",Story,"As a shopper, I want to compare products side by side, so that I can choose the right one.
+
+Acceptance criteria:
+1. Adding shows a success message.
+2. At most 4 products are compared (the oldest is dropped).
+3. Removing the last product shows 'You have not chosen any products to compare.'
+
+Requirement: Req_017",Low,US_021,Req_017
+"US_022 - As an international shopper, I want to see prices in my currency, so that I understand the cost.",Story,"As an international shopper, I want to see prices in my currency, so that I understand the cost.
+
+Acceptance criteria:
+1. Euro and Pound Sterling convert prices with the stored rate.
+2. The choice is kept on other pages.
+3. Switching back to US Dollar restores the original price.
+
+Requirement: Req_018",Medium,US_022,Req_018
+"US_023 - As a visitor, I want to send the store an enquiry, so that I can get answers before buying.",Story,"As a visitor, I want to send the store an enquiry, so that I can get answers before buying.
+
+Acceptance criteria:
+1. Name 3-32, valid e-mail and enquiry 10-3000 characters are required.
+2. A success page is shown.
+3. The store owner receives the enquiry by e-mail.
+
+Requirement: Req_019",Medium,US_023,Req_019
+"US_024 - As a customer, I want to request a product return, so that I can get a replacement or refund.",Story,"As a customer, I want to request a product return, so that I can get a replacement or refund.
+
+Acceptance criteria:
+1. All mandatory fields are validated with clear messages.
+2. A confirmation is shown and the return is stored.
+3. Logged-in customers see the return in Product Returns.
+
+Requirement: Req_020",Medium,US_024,Req_020
+"US_025 - As a customer, I want to manage my newsletter subscription, so that I only get e-mails I want.",Story,"As a customer, I want to manage my newsletter subscription, so that I only get e-mails I want.
+
+Acceptance criteria:
+1. Subscribing stores newsletter = 1.
+2. Unsubscribing stores newsletter = 0.
+
+Requirement: Req_021",Low,US_025,Req_021
+"US_026 - As a customer, I want to buy a gift certificate for a friend, so that they can choose a product.",Story,"As a customer, I want to buy a gift certificate for a friend, so that they can choose a product.
+
+Acceptance criteria:
+1. Recipient/sender names 1-64 characters and valid e-mails are required.
+2. A theme and an amount between $1.00 and $1,000.00 are required.
+3. The non-refundable agreement must be ticked.
+4. The certificate is added to the cart.
+
+Requirement: Req_022",Medium,US_026,Req_022
+"US_027 - As a shopper, I want to browse by brand and see special offers, so that I find deals quickly.",Story,"As a shopper, I want to browse by brand and see special offers, so that I find deals quickly.
+
+Acceptance criteria:
+1. The brand index lists all brands A-Z.
+2. A brand page lists only that brand's products.
+3. Special Offers shows the new and the old (struck-through) price.
+
+Requirement: Req_023",Low,US_027,Req_023
+"US_028 - As a store admin, I want to manage categories, so that the catalogue stays organised.",Story,"As a store admin, I want to manage categories, so that the catalogue stays organised.
+
+Acceptance criteria:
+1. Name 1-255, meta title 1-255 and a unique SEO keyword (a-z, 0-9, - and _) are validated.
+2. A new top category appears in the storefront menu.
+3. Disabled or deleted categories are not shown.
+
+Requirement: Req_024",Medium,US_028,Req_024
+"US_029 - As a store admin, I want to manage information pages, so that customers find store policies.",Story,"As a store admin, I want to manage information pages, so that customers find store policies.
+
+Acceptance criteria:
+1. Title 1-64 characters, meta title and SEO keyword are validated.
+2. An enabled page is shown in the storefront; a disabled one is not found.
+3. A deleted page is removed.
+
+Requirement: Req_025",Low,US_029,Req_025
+"US_030 - As a customer, I want to join the affiliate program, so that I earn commission on referrals.",Story,"As a customer, I want to join the affiliate program, so that I earn commission on referrals.
+
+Acceptance criteria:
+1. The payment method details are validated (cheque payee, PayPal e-mail).
+2. The terms must be agreed.
+3. A tracking code is generated.
+
+Requirement: Req_026",Low,US_030,Req_026
+"US_031 - As a customer, I want to see my reward points, transactions and downloads, so that I know my account status.",Story,"As a customer, I want to see my reward points, transactions and downloads, so that I know my account status.
+
+Acceptance criteria:
+Each page opens for a logged-in customer and shows a clear empty-state message or the total.
+
+Requirement: Req_027",Low,US_031,Req_027

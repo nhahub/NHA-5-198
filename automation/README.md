@@ -1,6 +1,7 @@
 # OpenCart 4.0.2.3 - UI automation (Java · Selenium WebDriver · TestNG · Maven)
 
-98 automated tests that execute the **116 workbook test cases**, plus **40 database checks**.
+Automated tests that execute all **416 workbook test cases** (TC_001-TC_416), plus **40 database checks**.
+Data-driven tests (TestNG `@DataProvider`) run one row per test case: field validation of 12 forms, sorting, search, permissions.
 Open this folder in IntelliJ IDEA (File → Open → select the folder with `pom.xml`).
 
 ## Structure (Page Object Model)
@@ -18,9 +19,11 @@ src/test/java/opencart/
 │   ├── Flows.java            add to cart, checkout, place order
 │   ├── MailCatcher.java      built-in local SMTP server: catches reset / order e-mails
 │   └── TestData.java         unique e-mails per run
-├── tests/                    8 test classes, one per area (Registration ... Admin)
+├── tests/                    8 classes for TC_001-TC_116 + FormValidationTests, CatalogSortSearchTests,
+│                             FeatureTests, AccessControlTests for TC_117-TC_416 (data in NewCaseData.java
+│                             and src/test/resources/form_cases.tsv)
 └── db/DatabaseTests.java     database testing (src/test/resources/db_checks.sql + order through the API)
-testng.xml                    full suite      testng-smoke.xml  smoke only      testng-db.xml  DB only
+testng.xml  full suite (~75 min) · testng-smoke.xml smoke · testng-new.xml TC_117-TC_416 only (~50 min) · testng-db.xml DB only
 ```
 
 ## Before running
@@ -38,11 +41,12 @@ DB `jdbc:mysql://localhost:3306/opencart` user `root`, empty password.
 |---|---|---|
 | Everything | Maven panel → Lifecycle → double-click **test** | `mvn test` |
 | Smoke suite | right-click `testng-smoke.xml` → Run | `mvn test -Dsuite=testng-smoke.xml` |
+| Only the 300 new test cases | right-click `testng-new.xml` → Run | `mvn test -Dsuite=testng-new.xml` |
 | Database checks | right-click `testng-db.xml` → Run | `mvn test -Dsuite=testng-db.xml` |
 | One class | right-click e.g. `CouponTests` → Run | `mvn test -Dtest=CouponTests` |
 | Without a visible browser | | `mvn test -Dheadless=true` |
 
-The full run takes about 10-15 minutes (one fresh Chrome per test).
+The full run takes about 75 minutes (one fresh Chrome per test case).
 
 ## Reports
 

@@ -20,7 +20,9 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Every test class extends this. It gives each test a fresh Chrome (driver), optional extra
@@ -32,6 +34,8 @@ public abstract class BaseTest {
     protected WebDriver driver;
     private final List<WebDriver> extraDrivers = new ArrayList<>();
     private final List<String> notes = new ArrayList<>();
+    /** Per-test-case results when one test method checks several workbook test cases: TC_ID -> {status, actual}. */
+    private final Map<String, String[]> checks = new LinkedHashMap<>();
 
     @BeforeSuite(alwaysRun = true)
     public void startMailCatcher() {
@@ -41,6 +45,7 @@ public abstract class BaseTest {
     @BeforeMethod(alwaysRun = true)
     public void openBrowser() {
         notes.clear();
+        checks.clear();
         driver = newDriver();
     }
 
@@ -58,6 +63,28 @@ public abstract class BaseTest {
             System.out.println("Screenshot failed: " + e.getMessage());
             return "";
         }
+    }
+
+    /**
+     * Records the result of ONE workbook test case inside a longer flow, so each test case gets its own
+     * Pass/Fail and actual result. Call assertVerified() at the end of the test method.
+     */
+    protected void verify(String tcId, boolean ok, String actualResult) {
+        checks.put(tcId, new String[]{ok ? "Pass" : "Fail", actualResult});
+        actual(tcId + (ok ? " PASS: " : " FAIL: ") + actualResult);
+    }
+
+    /** Fails the test method if any verify(...) failed (the listener still reports each test case separately). */
+    protected void assertVerified() {
+        List<String> failed = new ArrayList<>();
+        for (Map.Entry<String, String[]> e : checks.entrySet()) {
+            if ("Fail".equals(e.getValue()[0])) failed.add(e.getKey() + ": " + e.getValue()[1]);
+        }
+        if (!failed.isEmpty()) org.testng.Assert.fail("Failed test case(s): " + String.join(" || ", failed));
+    }
+
+    public Map<String, String[]> checks() {
+        return new LinkedHashMap<>(checks);
     }
 
     /** The actual-result notes of the current test (read by ResultsListener). */

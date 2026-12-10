@@ -1,0 +1,2 @@
+deepeval>=4.0
+google-genai>=1.0

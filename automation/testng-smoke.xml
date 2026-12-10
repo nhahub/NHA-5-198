@@ -3,6 +3,7 @@
 <suite name="OpenCart Smoke" verbose="1">
   <listeners>
     <listener class-name="opencart.base.ResultsListener"/>
+    <listener class-name="opencart.base.AllureListener"/>
   </listeners>
   <test name="Smoke">
     <groups><run><include name="smoke"/></run></groups>

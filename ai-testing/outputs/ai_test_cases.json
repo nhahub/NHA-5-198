@@ -1,0 +1,320 @@
+{
+  "generated_at": "2026-12-10T13:21:30",
+  "generator_model": "gemini-3.6-flash",
+  "judge_model": "gemini-3.5-flash",
+  "requirements": [
+    {
+      "req_id": "Req_002",
+      "ai_test_cases": [
+        {
+          "id": "AI_R002_01",
+          "title": "Successful customer login with valid credentials",
+          "preconditions": "Customer account is registered and active in OpenCart storefront. Customer is on the storefront login page (route=account/login).",
+          "steps": "1. Enter valid email address in the 'E-Mail Address' field.\n2. Enter valid password in the 'Password' field.\n3. Click the 'Login' button.",
+          "test_data": "E-Mail Address: john.doe@example.com, Password: Password123!",
+          "expected": "User is successfully logged in and redirected to the 'My Account' page (route=account/account). 'My Account' header is visible and user session is established."
+        },
+        {
+          "id": "AI_R002_02",
+          "title": "Failed customer login with incorrect password",
+          "preconditions": "Customer account exists in OpenCart storefront. Customer is on the login page (route=account/login).",
+          "steps": "1. Enter registered email address in the 'E-Mail Address' field.\n2. Enter an incorrect password in the 'Password' field.\n3. Click the 'Login' button.",
+          "test_data": "E-Mail Address: john.doe@example.com, Password: WrongPassword999!",
+          "expected": "Login fails. An alert message 'Warning: No match for E-Mail Address and/or Password.' is displayed at the top of the login page. User remains on the login page."
+        },
+        {
+          "id": "AI_R002_03",
+          "title": "Failed customer login with unregistered email address",
+          "preconditions": "Email address is not registered in the system. Customer is on the login page (route=account/login).",
+          "steps": "1. Enter unregistered email in the 'E-Mail Address' field.\n2. Enter any password in the 'Password' field.\n3. Click the 'Login' button.",
+          "test_data": "E-Mail Address: nonregistered.user@example.com, Password: Password123!",
+          "expected": "Login fails. An alert message 'Warning: No match for E-Mail Address and/or Password.' is displayed at the top of the login page."
+        },
+        {
+          "id": "AI_R002_04",
+          "title": "Temporary account blocking after repeated failed login attempts",
+          "preconditions": "Customer account exists in OpenCart storefront. Customer is on the login page (route=account/login). Allowed login attempts limit is set to 5.",
+          "steps": "1. Enter registered email and an incorrect password.\n2. Click the 'Login' button.\n3. Repeat steps 1-2 for a total of 5 consecutive failed attempts.\n4. Enter the same registered email and the correct password, then click the 'Login' button.",
+          "test_data": "E-Mail Address: john.doe@example.com, Incorrect Password: InvalidPassword!, Correct Password: Password123!",
+          "expected": "On the 5th failed attempt, an alert warning appears indicating that maximum login attempts have been reached. On step 4, login fails even with correct credentials, displaying: 'Warning: Your account has exceeded allowed number of login attempts. Please try again in 1 hour.'"
+        },
+        {
+          "id": "AI_R002_05",
+          "title": "Customer logout and session termination",
+          "preconditions": "Customer is currently logged into the storefront.",
+          "steps": "1. Click on the 'My Account' dropdown in the header menu.\n2. Click the 'Logout' option.\n3. Attempt to directly navigate to 'index.php?route=account/account' in the browser address bar.",
+          "test_data": "URL: index.php?route=account/account",
+          "expected": "User is redirected to the 'Account Logout' page with confirmation message 'You have been logged off your account.' Attempting step 3 redirects the user back to the login page (route=account/login), confirming the session has ended."
+        },
+        {
+          "id": "AI_R002_06",
+          "title": "Password reset request with a registered email address",
+          "preconditions": "Customer account exists in OpenCart storefront. User is on the 'Forgotten Password' page (route=account/forgotten). Access to email inbox.",
+          "steps": "1. Enter registered email address in the 'E-Mail Address' field.\n2. Click the 'Continue' button.\n3. Open customer email inbox and locate the password reset email.",
+          "test_data": "E-Mail Address: john.doe@example.com",
+          "expected": "System displays success banner: 'An email with a confirmation link has been sent your email address.' An email is delivered containing a valid password reset URL."
+        },
+        {
+          "id": "AI_R002_07",
+          "title": "Password reset request with an unregistered email address",
+          "preconditions": "Email address does not exist in store database. User is on the 'Forgotten Password' page (route=account/forgotten).",
+          "steps": "1. Enter unregistered email address in the 'E-Mail Address' field.\n2. Click the 'Continue' button.",
+          "test_data": "E-Mail Address: unregistered.mail@example.com",
+          "expected": "System displays alert error message: 'Warning: The E-Mail Address was not found in our records, please try again!' No password reset email is generated."
+        },
+        {
+          "id": "AI_R002_08",
+          "title": "Set new password via reset link and log in successfully",
+          "preconditions": "Customer has received a password reset link in email. Customer is NOT logged in.",
+          "steps": "1. Open the reset link received in the email.\n2. Enter new password in 'Password' field.\n3. Re-enter new password in 'Password Confirm' field.\n4. Click 'Continue' button.\n5. Navigate to login page, enter email and new password, and click 'Login'.",
+          "test_data": "New Password: NewSecurePassword123!, Password Confirm: NewSecurePassword123!",
+          "expected": "After step 4, user is redirected to login page with success alert: 'Success: Your password has been successfully updated.' After step 5, login succeeds and user is redirected to 'My Account' page."
+        },
+        {
+          "id": "AI_R002_09",
+          "title": "Failed login using old password after successful password reset",
+          "preconditions": "Customer password was successfully reset to 'NewSecurePassword123!'. User is on login page.",
+          "steps": "1. Enter registered email address in the 'E-Mail Address' field.\n2. Enter previous (old) password in the 'Password' field.\n3. Click the 'Login' button.",
+          "test_data": "E-Mail Address: john.doe@example.com, Old Password: Password123!",
+          "expected": "Login fails. System displays alert error message: 'Warning: No match for E-Mail Address and/or Password.'"
+        },
+        {
+          "id": "AI_R002_10",
+          "title": "Attempt password reset using an invalid or already used reset link",
+          "preconditions": "Reset link has already been used to change password once OR token in reset URL is corrupted.",
+          "steps": "1. Open browser and paste the already used or invalid reset link URL.\n2. Press Enter key.",
+          "test_data": "Invalid Reset Link: index.php?route=account/forgotten|reset&code=invalid_or_expired_code_123",
+          "expected": "System redirects to the login or forgotten password page with warning message: 'Warning: Password reset link is invalid or was used previously!'"
+        }
+      ]
+    },
+    {
+      "req_id": "Req_005",
+      "ai_test_cases": [
+        {
+          "id": "AI_R005_01",
+          "title": "Verify adding a product updates cart item count, total, and displays a success message",
+          "preconditions": "OpenCart storefront is accessible. Customer is on the home page or category page. Shopping cart is empty.",
+          "steps": "1. Search for or navigate to the product page 'MacBook'.\n2. Verify product unit price ($602.00) and quantity input default (1).\n3. Click the 'Add to Cart' button.\n4. Observe the notification banner and top header cart button.",
+          "test_data": "Product Name: MacBook, Quantity: 1, Unit Price: $602.00",
+          "expected": "1. A green success message banner appears: 'Success: You have added MacBook to your shopping cart!'.\n2. The header cart button updates to show '1 item(s) - $602.00'."
+        },
+        {
+          "id": "AI_R005_02",
+          "title": "Verify adding the same product again increases its quantity in the shopping cart",
+          "preconditions": "Product 'MacBook' (1 unit, $602.00) is already added to the cart.",
+          "steps": "1. Navigate to product page for 'MacBook'.\n2. Ensure quantity field is set to '1'.\n3. Click 'Add to Cart' button again.\n4. Open the Shopping Cart page by clicking the header cart button and selecting 'View Cart'.",
+          "test_data": "Product Name: MacBook, Additional Quantity: 1",
+          "expected": "1. Success banner displays upon adding product.\n2. On the Shopping Cart page, the quantity for 'MacBook' displays '2'.\n3. The line item total displays '$1,204.00' and total cart amount updates to '$1,204.00'."
+        },
+        {
+          "id": "AI_R005_03",
+          "title": "Verify an out of stock product cannot be checked out",
+          "preconditions": "Admin Panel settings disable stock checkout (System > Settings > Option > Stock Checkout = No). Product 'iPhone' is configured with Stock Quantity = 0.",
+          "steps": "1. Navigate to 'iPhone' product page.\n2. Click 'Add to Cart' button.\n3. Go to the Shopping Cart page.\n4. Observe warning indicators on the cart page.\n5. Attempt to click the 'Checkout' button.",
+          "test_data": "Product Name: iPhone, Stock: 0, Quantity: 1",
+          "expected": "1. A red warning banner is displayed: 'Products marked with *** are not available in the desired quantity or not in stock!'.\n2. Three asterisks (***) appear next to the 'iPhone' product name.\n3. The user is prevented from proceeding to Checkout (Checkout button is disabled or redirects back to Cart with error message)."
+        },
+        {
+          "id": "AI_R005_04",
+          "title": "Verify changing product quantity in cart updates line total and cart total",
+          "preconditions": "Shopping cart contains 1 unit of product 'iPhone' ($123.20).",
+          "steps": "1. Navigate to the Shopping Cart page ('index.php?route=checkout/cart').\n2. Locate the quantity field for 'iPhone'.\n3. Change the quantity value from '1' to '3'.\n4. Click the blue 'Update' (refresh icon) button adjacent to the quantity field.",
+          "test_data": "Product Name: iPhone, New Quantity: 3, Unit Price: $123.20",
+          "expected": "1. A notification banner displays: 'Success: You have modified your shopping cart!'.\n2. The line total for 'iPhone' updates to '$369.60'.\n3. The cart sub-total and grand total update to '$369.60'."
+        },
+        {
+          "id": "AI_R005_05",
+          "title": "Verify removing an item deletes it from cart and recalculates total",
+          "preconditions": "Shopping cart contains two items: 'MacBook' ($602.00) and 'iPhone' ($123.20). Current cart total is $725.20.",
+          "steps": "1. Navigate to the Shopping Cart page.\n2. Locate the row for 'iPhone'.\n3. Click the red 'Remove' (trash icon) button for 'iPhone'.",
+          "test_data": "Item to remove: iPhone",
+          "expected": "1. 'iPhone' item row is removed from the cart table.\n2. A notification banner displays: 'Success: You have modified your shopping cart!'.\n3. The cart grand total updates to '$602.00'."
+        },
+        {
+          "id": "AI_R005_06",
+          "title": "Verify empty cart displays empty message and Checkout button is unavailable",
+          "preconditions": "Shopping cart contains 1 item ('MacBook').",
+          "steps": "1. Open the Shopping Cart page.\n2. Click the red 'Remove' button next to 'MacBook'.\n3. Observe the cart page content and primary buttons.",
+          "test_data": "Item to remove: MacBook",
+          "expected": "1. The cart table is removed.\n2. The page content displays message: 'Your shopping cart is empty!'.\n3. The 'Checkout' button is not available/present on the page (only a 'Continue' button is displayed)."
+        },
+        {
+          "id": "AI_R005_07",
+          "title": "Verify cart contents are preserved after customer logs in",
+          "preconditions": "Customer account exists (Email: 'john.doe@example.com', Password: 'Password123'). Customer is currently NOT logged in (Guest session). Cart is empty.",
+          "steps": "1. As guest, search for product 'Canon EOS 5D' ($98.00) and click 'Add to Cart'.\n2. Click 'My Account' drop-down in top header and select 'Login'.\n3. Enter valid customer credentials and click 'Login'.\n4. After login, click on the Shopping Cart link or header cart button.",
+          "test_data": "Email: john.doe@example.com, Password: Password123, Product: Canon EOS 5D",
+          "expected": "1. User is successfully logged in.\n2. The item 'Canon EOS 5D' with quantity 1 remains present in the shopping cart.\n3. Cart total accurately reflects $98.00."
+        }
+      ]
+    },
+    {
+      "req_id": "Req_006",
+      "ai_test_cases": [
+        {
+          "id": "AI_R006_01",
+          "title": "Apply a valid percentage discount coupon in the shopping cart",
+          "preconditions": "1. Admin panel: A coupon with code 'SAVE10', Type 'Percentage' (10%), Status 'Enabled', valid date range, and unlimited uses exists.\n2. Storefront: At least one item (e.g. 'MacBook' priced at $602.00) is added to the shopping cart.",
+          "steps": "1. Navigate to the Shopping Cart page (index.php?route=checkout/cart).\n2. Click on the 'Use Coupon Code' accordion to expand it.\n3. Enter 'SAVE10' into the coupon input field.\n4. Click the 'Apply Coupon' button.",
+          "test_data": "Product: MacBook ($602.00), Coupon Code: SAVE10",
+          "expected": "1. A success notification alert appears indicating the coupon was applied.\n2. In the Order Totals section, a new line item 'Coupon (SAVE10)' is displayed with value '-$60.20'.\n3. The Total price is updated to reflect the 10% discount off the Sub-Total."
+        },
+        {
+          "id": "AI_R006_02",
+          "title": "Apply a valid fixed amount discount coupon in the shopping cart",
+          "preconditions": "1. Admin panel: A coupon with code 'FIXED15', Type 'Fixed Amount' ($15.00), Status 'Enabled', valid date range exists.\n2. Storefront: An item (e.g. 'iPhone' priced at $123.20) is in the shopping cart.",
+          "steps": "1. Navigate to the Shopping Cart page.\n2. Expand the 'Use Coupon Code' section.\n3. Enter 'FIXED15' in the coupon input field.\n4. Click the 'Apply Coupon' button.",
+          "test_data": "Product: iPhone ($123.20), Coupon Code: FIXED15",
+          "expected": "1. A success alert is displayed.\n2. A line item 'Coupon (FIXED15)' appears in the totals section with value '-$15.00'.\n3. The Total price is reduced by exactly $15.00."
+        },
+        {
+          "id": "AI_R006_03",
+          "title": "Attempt to apply a non-existent invalid coupon code",
+          "preconditions": "1. Storefront: Product 'MacBook' is added to the shopping cart.",
+          "steps": "1. Navigate to the Shopping Cart page.\n2. Expand 'Use Coupon Code'.\n3. Enter 'INVALID999' into the coupon input field.\n4. Click the 'Apply Coupon' button.",
+          "test_data": "Coupon Code: INVALID999",
+          "expected": "1. An error message 'Warning: Coupon is either invalid, expired or reached its usage limit!' is displayed.\n2. No coupon discount line item is added to the cart totals.\n3. Cart total remains unchanged."
+        },
+        {
+          "id": "AI_R006_04",
+          "title": "Attempt to apply an expired coupon code",
+          "preconditions": "1. Admin panel: A coupon 'EXPIRED10' exists with Date End set to a past date (e.g. 2020-01-01) and Status 'Enabled'.\n2. Storefront: Item in shopping cart.",
+          "steps": "1. Navigate to the Shopping Cart page.\n2. Expand 'Use Coupon Code'.\n3. Enter 'EXPIRED10' into the coupon input field.\n4. Click 'Apply Coupon'.",
+          "test_data": "Coupon Code: EXPIRED10 (Date End: 2020-01-01)",
+          "expected": "1. An error message 'Warning: Coupon is either invalid, expired or reached its usage limit!' is displayed.\n2. No discount is applied to cart totals."
+        },
+        {
+          "id": "AI_R006_05",
+          "title": "Attempt to apply a coupon whose start date is in the future",
+          "preconditions": "1. Admin panel: A coupon 'FUTURE20' exists with Date Start set to a future date (e.g. 2099-01-01) and Status 'Enabled'.\n2. Storefront: Item in shopping cart.",
+          "steps": "1. Open Shopping Cart page.\n2. Expand 'Use Coupon Code'.\n3. Enter 'FUTURE20' into the coupon field.\n4. Click 'Apply Coupon'.",
+          "test_data": "Coupon Code: FUTURE20 (Date Start: 2099-01-01)",
+          "expected": "1. An error message 'Warning: Coupon is either invalid, expired or reached its usage limit!' is displayed.\n2. No discount is applied to cart totals."
+        },
+        {
+          "id": "AI_R006_06",
+          "title": "Attempt to apply a coupon code that has reached its usage limit",
+          "preconditions": "1. Admin panel: A coupon 'MAXUSED' has 'Uses Per Coupon' set to 1, and 1 order has already used this coupon.\n2. Storefront: User adds an item to cart.",
+          "steps": "1. Navigate to the Shopping Cart page.\n2. Expand 'Use Coupon Code'.\n3. Enter 'MAXUSED' in the input field.\n4. Click 'Apply Coupon'.",
+          "test_data": "Coupon Code: MAXUSED (Uses Per Coupon: 1, Total Uses count: 1)",
+          "expected": "1. An error message 'Warning: Coupon is either invalid, expired or reached its usage limit!' is displayed.\n2. No coupon discount line item is added to the totals."
+        },
+        {
+          "id": "AI_R006_07",
+          "title": "Apply a second valid coupon to replace an already applied coupon",
+          "preconditions": "1. Coupons 'SAVE10' (10%) and 'FIXED15' ($15.00) are enabled in Admin.\n2. Storefront: Cart contains 'MacBook' ($602.00) and coupon 'SAVE10' is currently applied (Line 'Coupon (SAVE10)' shows -$60.20).",
+          "steps": "1. On the Shopping Cart page, expand 'Use Coupon Code'.\n2. Clear the field and enter the second coupon code 'FIXED15'.\n3. Click 'Apply Coupon'.",
+          "test_data": "Initial Coupon: SAVE10, Replacement Coupon: FIXED15",
+          "expected": "1. A success message appears indicating the new coupon has been applied.\n2. The line 'Coupon (SAVE10)' is removed.\n3. A single new line item 'Coupon (FIXED15)' is displayed with value '-$15.00'.\n4. Only one coupon discount is applied to the Total at a time."
+        }
+      ]
+    },
+    {
+      "req_id": "Req_007",
+      "ai_test_cases": [
+        {
+          "id": "AI_R007_01",
+          "title": "Guest Checkout - Complete order flow with mandatory fields, Flat Rate, Cash On Delivery, and T&C",
+          "preconditions": "1. OpenCart storefront accessible.\n2. Admin setting 'Checkout Terms' is enabled.\n3. Mail configuration is active in environment.\n4. Shipping method 'Flat Rate' ($5.00) and Payment method 'Cash On Delivery' enabled.",
+          "steps": "1. Navigate to storefront and add 'MacBook' (Qty: 1) to cart.\n2. Click Checkout.\n3. Choose 'Guest Checkout' option.\n4. Enter mandatory fields: First Name, Last Name, E-Mail, Address 1, City, Postcode, Country, Region.\n5. Select Shipping Method 'Flat Rate - $5.00'.\n6. Select Payment Method 'Cash On Delivery'.\n7. Check 'I have read and agree to the Terms & Conditions'.\n8. Click 'Confirm Order'.",
+          "test_data": "First Name: John, Last Name: Doe, E-Mail: john.guest@example.com, Address 1: 123 Main St, City: New York, Postcode: 10001, Country: United States, Region: New York, Product: MacBook ($602.00)",
+          "expected": "1. Order completes and user is redirected to page titled 'Your order has been placed!'.\n2. Cart header shows 0 items.\n3. Confirmation e-mail is sent to john.guest@example.com containing order number, product details, quantities, and total cost."
+        },
+        {
+          "id": "AI_R007_02",
+          "title": "Registered Customer Checkout - Select saved address and verify Order History status",
+          "preconditions": "1. Customer account registered with a saved address.\n2. Customer is logged in to storefront.\n3. Product added to cart.",
+          "steps": "1. Navigate to Checkout.\n2. Select 'I want to use an existing address' for shipping.\n3. Select Shipping Method 'Flat Rate - $5.00' and Payment Method 'Cash On Delivery'.\n4. Accept Terms & Conditions and click 'Confirm Order'.\n5. On 'Your order has been placed!' page, click the 'history' link.\n6. Verify the newly created order entry in Order History.",
+          "test_data": "User: registered_user@example.com / Password123, Product: iPhone ($123.20)",
+          "expected": "1. Saved address is auto-selected without requiring manual address typing.\n2. Success page displays order completion text with a direct link to 'order history'.\n3. Order History page displays the newly placed order once with status 'Pending'.\n4. Shopping cart is cleared."
+        },
+        {
+          "id": "AI_R007_03",
+          "title": "Guest Checkout - Validation errors on missing required fields",
+          "preconditions": "1. Product added to cart.\n2. On Checkout page as Guest.",
+          "steps": "1. Proceed to Guest Checkout form.\n2. Leave First Name, Last Name, E-Mail, Address 1, City, Postcode, Country, and Region completely blank.\n3. Click 'Continue' to attempt moving to next step.",
+          "test_data": "All required address/contact input fields set to empty",
+          "expected": "1. Validation error messages appear directly below each missing required field (e.g., 'First Name must be between 1 and 32 characters!').\n2. Checkout process does not continue."
+        },
+        {
+          "id": "AI_R007_04",
+          "title": "Guest Checkout - Validation error for invalid email address format",
+          "preconditions": "1. Product added to cart.\n2. On Guest Checkout page.",
+          "steps": "1. Fill valid data for First Name, Last Name, Address 1, City, Postcode, Country, Region.\n2. Enter invalid email string into E-Mail field.\n3. Click 'Continue'.",
+          "test_data": "E-Mail: invalid-email-format@, First Name: John, Last Name: Doe, Address 1: 123 Main St, City: NY, Postcode: 10001, Country: United States, Region: New York",
+          "expected": "1. Error message 'E-Mail Address does not appear to be valid!' is displayed directly under the E-Mail field.\n2. Checkout does not proceed."
+        },
+        {
+          "id": "AI_R007_05",
+          "title": "Checkout - Prevent completion when Terms & Conditions are not agreed",
+          "preconditions": "1. Store setting 'Checkout Terms' is configured to an active terms article in Admin.\n2. Valid checkout details filled in.",
+          "steps": "1. Proceed to final step of Checkout.\n2. Select Flat Rate shipping and Cash On Delivery payment.\n3. Ensure the 'Terms & Conditions' checkbox is unchecked.\n4. Click 'Confirm Order' button.",
+          "test_data": "Terms & Conditions checkbox: Unchecked",
+          "expected": "1. Warning notification 'Warning: You must agree to the Terms & Conditions!' appears.\n2. Order is not placed and user remains on checkout step."
+        },
+        {
+          "id": "AI_R007_06",
+          "title": "Checkout Order Summary - Verification of Sub-Total, Shipping, Tax, and Total calculation",
+          "preconditions": "1. Storefront accessible.\n2. Product with fixed price added to cart.",
+          "steps": "1. Add 2 units of 'Canon EOS 5D' ($100.00 each) to cart.\n2. Proceed to Checkout and reach the Order Summary step.\n3. Select Shipping Method 'Flat Rate - $5.00'.\n4. Calculate sum of Sub-Total + Shipping + Taxes and compare with Total row.",
+          "test_data": "Product Price: $100.00, Quantity: 2, Flat Rate Shipping: $5.00, Tax Rate: $0.00",
+          "expected": "1. Summary displays:\n   - Sub-Total: $200.00\n   - Flat Shipping Rate: $5.00\n   - Total: $205.00\n2. Total value is equal to the exact sum of Sub-Total, Shipping, and Taxes."
+        },
+        {
+          "id": "AI_R007_07",
+          "title": "Guest Order Confirmation - Verification of cart reset and absence of order history",
+          "preconditions": "1. Guest customer completes order successfully.",
+          "steps": "1. Observe confirmation screen after placing a guest order.\n2. Check for presence of 'order history' link on success page.\n3. Click on Header Shopping Cart icon or visit '/index.php?route=checkout/cart'.\n4. Attempt to access '/index.php?route=account/order' as Guest.",
+          "test_data": "Completed Guest Order",
+          "expected": "1. 'Your order has been placed!' page is shown without any account order history link.\n2. Shopping cart is empty ('Your shopping cart is empty!').\n3. Guest user accessing order history route is redirected to Login page or denied access."
+        }
+      ]
+    },
+    {
+      "req_id": "Req_008",
+      "ai_test_cases": [
+        {
+          "id": "AI_R008_01",
+          "title": "Verify Order History lists only the logged-in customer's own orders with mandatory columns",
+          "preconditions": "OpenCart storefront is accessible. Customer 'John Doe' (john.doe@example.com) has placed Order #101. Customer 'Jane Smith' has placed Order #102.",
+          "steps": "1. Navigate to the storefront URL.\n2. Log in with customer credentials 'john.doe@example.com'.\n3. Click on 'My Account' dropdown in the top header and select 'Order History'.\n4. Inspect the listed orders and column headers in the table.",
+          "test_data": "Email: 'john.doe@example.com', Password: 'Password123'",
+          "expected": "Only Order #101 belonging to John Doe is listed in the history. Order #102 belonging to Jane Smith is not visible. Table displays columns: Order ID, Customer, No. of Products, Status, Total, and Date Added."
+        },
+        {
+          "id": "AI_R008_02",
+          "title": "Verify Order Details page displays comprehensive order details and history",
+          "preconditions": "Customer 'John Doe' is logged in and has an existing order (Order #101).",
+          "steps": "1. Go to 'Order History' page (route=account/order).\n2. Locate Order #101 and click the 'View' (eye icon) button in the Action column.\n3. Verify all displayed sections on the Order Information page.",
+          "test_data": "Order ID: 101",
+          "expected": "Order details page displays: list of products, quantities, individual unit prices, total prices, shipping address, payment method, shipping method, and order status history section."
+        },
+        {
+          "id": "AI_R008_03",
+          "title": "Security - Verify unauthorized access to another customer's order details via URL manipulation fails",
+          "preconditions": "Customer 'John Doe' is logged in. Order #102 exists in the database but belongs to Customer 'Jane Smith'.",
+          "steps": "1. Log in as Customer 'John Doe'.\n2. Manually enter the URL in browser address bar: index.php?route=account/order/info&order_id=102\n3. Press Enter to request the page.",
+          "test_data": "Target URL: index.php?route=account/order/info&order_id=102",
+          "expected": "Page displays error text 'Order could not be found!'. No order data, address, products, or sensitive customer details for Order #102 are shown."
+        },
+        {
+          "id": "AI_R008_04",
+          "title": "Security - Verify non-logged in guest user accessing order history or details is redirected to login",
+          "preconditions": "User is currently a non-logged in visitor (guest session).",
+          "steps": "1. Open a browser session without logging in.\n2. Directly enter URL for Order History: index.php?route=account/order and press Enter.\n3. Verify page response.\n4. Directly enter URL for specific Order Details: index.php?route=account/order/info&order_id=101 and press Enter.\n5. Verify page response.",
+          "test_data": "URLs: 'index.php?route=account/order', 'index.php?route=account/order/info&order_id=101'",
+          "expected": "For both URLs, user is automatically redirected to the Account Login page (route=account/login). No order history or order details are accessible."
+        },
+        {
+          "id": "AI_R008_05",
+          "title": "Verify empty state message for a logged-in customer with zero orders",
+          "preconditions": "Customer 'New User' (newuser@example.com) is registered and has never placed an order.",
+          "steps": "1. Navigate to Storefront login page.\n2. Log in using credentials for 'newuser@example.com'.\n3. Navigate to 'Order History' page via My Account menu.",
+          "test_data": "Email: 'newuser@example.com', Password: 'Password123'",
+          "expected": "No orders are listed in the table. The page displays the text message 'You have not made any previous orders!'."
+        }
+      ]
+    }
+  ]
+}

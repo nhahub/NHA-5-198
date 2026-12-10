@@ -1,0 +1,559 @@
+[
+  {
+    "req_id": "Req_002",
+    "type": "Functional",
+    "requirement": "Customer login, logout and password recovery by email, including temporary blocking after repeated failed attempts.",
+    "user_stories": [
+      {
+        "id": "US_002",
+        "story": "As a registered customer, I want to log in with my email and password, so that I can access my account and my order history.",
+        "acceptance_criteria": "1. Login succeeds with a valid email and password and redirects to the account page.\n2. An error message is shown for a wrong password or an unregistered email.\n3. Repeated failed attempts temporarily block further login attempts.\n4. The customer can log out and the session ends."
+      },
+      {
+        "id": "US_003",
+        "story": "As a customer who forgot my password, I want to reset it by email, so that I can regain access to my account.",
+        "acceptance_criteria": "1. A reset link is sent to the email only if it belongs to a registered account.\n2. The reset link opens a page where a new password can be set.\n3. After resetting, the customer can log in with the new password and not the old one.\n4. An invalid or already used reset link shows an error message."
+      }
+    ],
+    "team_test_cases": [
+      {
+        "id": "TC_008",
+        "title": "Login with valid credentials",
+        "preconditions": "Customer account exists and is enabled.",
+        "steps": "1. Click My Account > Login\n2. Enter the registered email and password\n3. Click Login",
+        "test_data": "Email: john.smith01@testmail.com\nPassword: Test@1234",
+        "expected": "Login succeeds and the My Account page is displayed."
+      },
+      {
+        "id": "TC_009",
+        "title": "Login with a wrong password",
+        "preconditions": "Customer account exists.",
+        "steps": "1. Open the Login page\n2. Enter the registered email and a wrong password\n3. Click Login",
+        "test_data": "Email: john.smith01@testmail.com\nPassword: WrongPass1!",
+        "expected": "Warning 'Warning: No match for E-Mail Address and/or Password.' Customer stays on the login page."
+      },
+      {
+        "id": "TC_010",
+        "title": "Login with an unregistered email",
+        "preconditions": "Email is not registered.",
+        "steps": "1. Open the Login page\n2. Enter an unregistered email and any password\n3. Click Login",
+        "test_data": "Email: nobody.here@testmail.com\nPassword: Test@1234",
+        "expected": "An error message is shown. Customer stays logged out."
+      },
+      {
+        "id": "TC_011",
+        "title": "Login blocked after repeated failed attempts",
+        "preconditions": "Customer account exists. Login attempt limit is configured (default is 5).",
+        "steps": "1. Open the Login page\n2. Enter the registered email with a wrong password and click Login\n3. Repeat until the attempt limit is exceeded\n4. Enter the correct password and click Login",
+        "test_data": "Email: john.smith01@testmail.com\nWrong password: WrongPass1! (6 consecutive attempts)\nThen correct password: Test@1234",
+        "expected": "After 5 failed attempts the message 'Warning: Your account has exceeded allowed number of login attempts. Please try again in 1 hour.' is shown; the correct password is refused during the block and NO logged-in session is created."
+      },
+      {
+        "id": "TC_012",
+        "title": "Logout ends the session",
+        "preconditions": "Customer is logged in.",
+        "steps": "1. Click My Account > Logout\n2. Click Continue on the logout page\n3. Press the browser Back button or open the My Account URL directly",
+        "test_data": "N/A",
+        "expected": "A logout confirmation is shown. The account page is not accessible and the login page is shown instead."
+      },
+      {
+        "id": "TC_013",
+        "title": "Login with empty email and password",
+        "preconditions": "Customer is logged out.",
+        "steps": "1. Open the Login page\n2. Leave email and password empty\n3. Click Login",
+        "test_data": "Email: (empty)\nPassword: (empty)",
+        "expected": "An error message is shown and the customer is not logged in."
+      },
+      {
+        "id": "TC_014",
+        "title": "Request reset link with a registered email",
+        "preconditions": "Customer account exists. Email inbox is accessible.",
+        "steps": "1. Open the Login page and click Forgotten Password\n2. Enter the registered email\n3. Click Continue\n4. Open the inbox",
+        "test_data": "Email: john.smith01@testmail.com",
+        "expected": "A message says a reset link was sent to the e-mail address, and the e-mail 'Password reset request' with a reset link arrives in the inbox (mail catcher)."
+      },
+      {
+        "id": "TC_015",
+        "title": "Request reset link with an unregistered email",
+        "preconditions": "Email is not registered.",
+        "steps": "1. Open the Forgotten Password page\n2. Enter an unregistered email\n3. Click Continue\n4. Check the inbox",
+        "test_data": "Email: nobody.here@testmail.com",
+        "expected": "An error message is shown and no reset email is sent."
+      },
+      {
+        "id": "TC_016",
+        "title": "Reset link opens the new password page",
+        "preconditions": "Reset email has been received.",
+        "steps": "1. Open the reset link from the email",
+        "test_data": "Valid reset link",
+        "expected": "A page with new password and confirm password fields is displayed."
+      },
+      {
+        "id": "TC_017",
+        "title": "Login with the new password after reset",
+        "preconditions": "Reset page is open from a valid link.",
+        "steps": "1. Enter and confirm the new password and submit\n2. Log in with the new password\n3. Log out and log in with the old password",
+        "test_data": "New password: NewPass@5678\nOld password: Test@1234",
+        "expected": "Login with the new password succeeds. Login with the old password fails with an error."
+      },
+      {
+        "id": "TC_018",
+        "title": "Open an invalid reset link",
+        "preconditions": "None.",
+        "steps": "1. Take a valid reset link and change part of its code\n2. Open the modified link",
+        "test_data": "Reset link with a tampered code",
+        "expected": "An error message is shown and the password cannot be changed."
+      },
+      {
+        "id": "TC_019",
+        "title": "Reuse an already used reset link",
+        "preconditions": "Password was already reset using the link.",
+        "steps": "1. Open the same reset link again",
+        "test_data": "Previously used reset link",
+        "expected": "An error message is shown and the password cannot be changed."
+      },
+      {
+        "id": "TC_376",
+        "title": "account/edit requires login",
+        "preconditions": "Visitor not logged in.",
+        "steps": "1. Open index.php?route=account/edit",
+        "test_data": "route=account/edit",
+        "expected": "The visitor is redirected to the login page (account/login); no account data is shown."
+      },
+      {
+        "id": "TC_377",
+        "title": "account/password requires login",
+        "preconditions": "Visitor not logged in.",
+        "steps": "1. Open index.php?route=account/password",
+        "test_data": "route=account/password",
+        "expected": "The visitor is redirected to the login page (account/login); no account data is shown."
+      },
+      {
+        "id": "TC_378",
+        "title": "account/address requires login",
+        "preconditions": "Visitor not logged in.",
+        "steps": "1. Open index.php?route=account/address",
+        "test_data": "route=account/address",
+        "expected": "The visitor is redirected to the login page (account/login); no account data is shown."
+      },
+      {
+        "id": "TC_379",
+        "title": "account/address.form requires login",
+        "preconditions": "Visitor not logged in.",
+        "steps": "1. Open index.php?route=account/address.form",
+        "test_data": "route=account/address.form",
+        "expected": "The visitor is redirected to the login page (account/login); no account data is shown."
+      },
+      {
+        "id": "TC_380",
+        "title": "account/wishlist requires login",
+        "preconditions": "Visitor not logged in.",
+        "steps": "1. Open index.php?route=account/wishlist",
+        "test_data": "route=account/wishlist",
+        "expected": "The visitor is redirected to the login page (account/login); no account data is shown."
+      },
+      {
+        "id": "TC_381",
+        "title": "account/download requires login",
+        "preconditions": "Visitor not logged in.",
+        "steps": "1. Open index.php?route=account/download",
+        "test_data": "route=account/download",
+        "expected": "The visitor is redirected to the login page (account/login); no account data is shown."
+      },
+      {
+        "id": "TC_382",
+        "title": "account/reward requires login",
+        "preconditions": "Visitor not logged in.",
+        "steps": "1. Open index.php?route=account/reward",
+        "test_data": "route=account/reward",
+        "expected": "The visitor is redirected to the login page (account/login); no account data is shown."
+      },
+      {
+        "id": "TC_383",
+        "title": "account/transaction requires login",
+        "preconditions": "Visitor not logged in.",
+        "steps": "1. Open index.php?route=account/transaction",
+        "test_data": "route=account/transaction",
+        "expected": "The visitor is redirected to the login page (account/login); no account data is shown."
+      },
+      {
+        "id": "TC_384",
+        "title": "account/returns requires login",
+        "preconditions": "Visitor not logged in.",
+        "steps": "1. Open index.php?route=account/returns",
+        "test_data": "route=account/returns",
+        "expected": "The visitor is redirected to the login page (account/login); no account data is shown."
+      },
+      {
+        "id": "TC_385",
+        "title": "account/newsletter requires login",
+        "preconditions": "Visitor not logged in.",
+        "steps": "1. Open index.php?route=account/newsletter",
+        "test_data": "route=account/newsletter",
+        "expected": "The visitor is redirected to the login page (account/login); no account data is shown."
+      },
+      {
+        "id": "TC_386",
+        "title": "account/affiliate requires login",
+        "preconditions": "Visitor not logged in.",
+        "steps": "1. Open index.php?route=account/affiliate",
+        "test_data": "route=account/affiliate",
+        "expected": "The visitor is redirected to the login page (account/login); no account data is shown."
+      },
+      {
+        "id": "TC_387",
+        "title": "account/tracking requires login",
+        "preconditions": "Visitor not logged in.",
+        "steps": "1. Open index.php?route=account/tracking",
+        "test_data": "route=account/tracking",
+        "expected": "The visitor is redirected to the login page (account/login); no account data is shown."
+      },
+      {
+        "id": "TC_388",
+        "title": "account/subscription requires login",
+        "preconditions": "Visitor not logged in.",
+        "steps": "1. Open index.php?route=account/subscription",
+        "test_data": "route=account/subscription",
+        "expected": "The visitor is redirected to the login page (account/login); no account data is shown."
+      },
+      {
+        "id": "TC_414",
+        "title": "Login with SQL injection in the e-mail field",
+        "preconditions": "Visitor not logged in.",
+        "steps": "1. Open Login\n2. E-mail = ' OR '1'='1' -- , any password\n3. Login",
+        "test_data": "E-mail: ' OR '1'='1' -- ",
+        "expected": "'Warning: No match for E-Mail Address and/or Password.'; the visitor is not logged in."
+      },
+      {
+        "id": "TC_415",
+        "title": "Account page with a tampered customer_token",
+        "preconditions": "Customer logged in.",
+        "steps": "1. Open account/edit with customer_token=deadbeef00",
+        "test_data": "customer_token=deadbeef00",
+        "expected": "Redirected to the login page; the account page is not shown."
+      }
+    ]
+  },
+  {
+    "req_id": "Req_005",
+    "type": "Functional",
+    "requirement": "Shopping cart: add products, change quantities, remove items, empty cart and cart kept after login.",
+    "user_stories": [
+      {
+        "id": "US_007",
+        "story": "As a shopper, I want to add products to my shopping cart, so that I can buy several items in one order.",
+        "acceptance_criteria": "1. Adding a product shows a success message and updates the cart item count and total.\n2. Adding the same product again increases its quantity.\n3. A product that is out of stock cannot be checked out."
+      },
+      {
+        "id": "US_008",
+        "story": "As a shopper, I want to update or remove items in my cart, so that I can correct my order before paying.",
+        "acceptance_criteria": "1. Changing the quantity updates the line total and the cart total.\n2. Removing an item deletes it from the cart and recalculates the total.\n3. An empty cart shows a message and the Checkout button is not available.\n4. Cart contents are kept after the customer logs in."
+      }
+    ],
+    "team_test_cases": [
+      {
+        "id": "TC_037",
+        "title": "Add a product to the cart",
+        "preconditions": "Cart is empty.",
+        "steps": "1. Open a product page\n2. Click Add to Cart\n3. Check the message and the cart summary",
+        "test_data": "Product: iPhone, Qty: 1",
+        "expected": "A success message is shown and the cart item count and total are updated."
+      },
+      {
+        "id": "TC_038",
+        "title": "Add the same product twice",
+        "preconditions": "The product is already in the cart with quantity 1.",
+        "steps": "1. Open the same product page\n2. Click Add to Cart again\n3. Open the cart",
+        "test_data": "Product: iPhone, Qty: 1 (twice)",
+        "expected": "The cart has one line for the product with quantity 2 and the total is doubled."
+      },
+      {
+        "id": "TC_039",
+        "title": "Checkout with an out-of-stock product",
+        "preconditions": "A product with zero stock exists and stock checkout is not allowed.",
+        "steps": "1. Add the out-of-stock product to the cart\n2. Open the cart\n3. Click Checkout",
+        "test_data": "Product with quantity 0 in stock",
+        "expected": "The cart marks the product as unavailable and checkout is not allowed."
+      },
+      {
+        "id": "TC_040",
+        "title": "Change quantity in the cart",
+        "preconditions": "Cart has one product with quantity 1.",
+        "steps": "1. Open the cart\n2. Change the quantity\n3. Click Update",
+        "test_data": "Quantity: 1 > 3",
+        "expected": "The line total and the cart total are recalculated for quantity 3."
+      },
+      {
+        "id": "TC_041",
+        "title": "Remove an item from the cart",
+        "preconditions": "Cart has at least two different products.",
+        "steps": "1. Open the cart\n2. Click Remove on one product",
+        "test_data": "Cart with 2 products",
+        "expected": "The product disappears from the cart and the total is recalculated."
+      },
+      {
+        "id": "TC_042",
+        "title": "Empty cart",
+        "preconditions": "Cart has one product.",
+        "steps": "1. Open the cart\n2. Remove all products",
+        "test_data": "N/A",
+        "expected": "A message that the cart is empty is shown and the Checkout button is not available."
+      },
+      {
+        "id": "TC_043",
+        "title": "Cart contents kept after login",
+        "preconditions": "Customer account exists and customer is logged out.",
+        "steps": "1. Add a product to the cart as a guest\n2. Log in\n3. Open the cart",
+        "test_data": "Product: iPhone, Qty: 1",
+        "expected": "The product is still in the cart after login."
+      },
+      {
+        "id": "TC_106",
+        "title": "Set the quantity to zero in the cart",
+        "preconditions": "Cart has iPhone with quantity 1.",
+        "steps": "1. Open the shopping cart.\n2. Change the quantity to 0.\n3. Click Update.",
+        "test_data": "Quantity: 1 > 0",
+        "expected": "The item is removed from the cart. No line with quantity 0 remains and the totals are recalculated."
+      }
+    ]
+  },
+  {
+    "req_id": "Req_006",
+    "type": "Functional",
+    "requirement": "Coupons in the cart: valid, invalid, expired and used-up coupons, and one coupon at a time.",
+    "user_stories": [
+      {
+        "id": "US_009",
+        "story": "As a shopper, I want to apply a coupon code in my cart, so that I can get a discount on my order.",
+        "acceptance_criteria": "1. A valid percentage coupon (e.g. SAVE10 = 10%) reduces the Sub-Total by that percentage; a fixed coupon reduces it by the fixed amount.\n2. An invalid code shows 'Coupon is either invalid, expired or reached its usage limit!' and the total does not change.\n3. An expired or not-yet-started coupon is rejected with the same message.\n4. A coupon whose 'uses per coupon' limit is reached is rejected.\n5. Only one coupon at a time: applying a second valid coupon replaces the first.\n6. The discount is shown as a separate line 'Coupon (CODE)' in the totals."
+      }
+    ],
+    "team_test_cases": [
+      {
+        "id": "TC_044",
+        "title": "Apply a valid coupon",
+        "preconditions": "Active coupon SAVE10 (10% discount) exists. Cart has products.",
+        "steps": "1. Open the cart\n2. Open Use Coupon Code\n3. Enter the code and click Apply",
+        "test_data": "Coupon: SAVE10\nCart sub-total: 100.00",
+        "expected": "A success message is shown and the total is reduced by 10.00."
+      },
+      {
+        "id": "TC_045",
+        "title": "Apply an invalid coupon",
+        "preconditions": "Cart has products.",
+        "steps": "1. Open the cart\n2. Enter an invalid code and click Apply",
+        "test_data": "Coupon: INVALID123",
+        "expected": "An error is shown and the total does not change."
+      },
+      {
+        "id": "TC_046",
+        "title": "Apply an expired coupon",
+        "preconditions": "A coupon with an end date in the past exists.",
+        "steps": "1. Open the cart\n2. Enter the expired coupon and click Apply",
+        "test_data": "Coupon: EXPIRED10",
+        "expected": "An error is shown and the total does not change."
+      },
+      {
+        "id": "TC_047",
+        "title": "Apply a coupon that is already used",
+        "preconditions": "A coupon with 'uses per coupon' = 1 was already used in an order.",
+        "steps": "1. Open the cart\n2. Enter the used coupon and click Apply",
+        "test_data": "Coupon: ONCE10 (already used)",
+        "expected": "An error is shown and the total does not change."
+      },
+      {
+        "id": "TC_048",
+        "title": "Apply a second coupon",
+        "preconditions": "A first valid coupon is already applied. A second valid coupon exists.",
+        "steps": "1. Open the cart\n2. Apply the second coupon code",
+        "test_data": "Coupons: SAVE10 (10%) then SAVE20 (20%)",
+        "expected": "Store rule (OpenCart): the second coupon REPLACES the first. Totals show one line 'Coupon (SAVE20)' only; never two coupon lines."
+      },
+      {
+        "id": "TC_049",
+        "title": "Discount shown as separate total line",
+        "preconditions": "A valid coupon is applied.",
+        "steps": "1. Open the cart\n2. Check the totals section",
+        "test_data": "Coupon: SAVE10",
+        "expected": "The totals show sub-total, a separate coupon discount line, and the final total."
+      }
+    ]
+  },
+  {
+    "req_id": "Req_007",
+    "type": "Functional",
+    "requirement": "Checkout (guest and registered customer) and order confirmation, including summary, email and cart reset.",
+    "user_stories": [
+      {
+        "id": "US_010",
+        "story": "As a shopper, I want to complete checkout as a guest or as a registered user, so that I can buy products in the way that suits me. (Split in tests: guest checkout TC_050/052/053, registered checkout TC_051.)",
+        "acceptance_criteria": "1. Guest checkout requires first name, last name, e-mail, address 1, city, postcode, country and region (shipping address; payment address step is off by default in 4.0.2.3).\n2. A registered customer can choose a saved address instead of typing it.\n3. Missing or invalid fields show an error under each field and checkout does not continue.\n4. A shipping method (Flat Rate $5.00) and a payment method (Cash On Delivery) must be chosen; Terms & Conditions must be agreed when the store setting 'Checkout Terms' is set.\n5. The order summary shows products, quantities, Sub-Total, shipping, taxes (if any) and Total = sum of the lines."
+      },
+      {
+        "id": "US_011",
+        "story": "As a customer, I want to receive confirmation after placing an order, so that I know the order was recorded.",
+        "acceptance_criteria": "1. After Confirm Order the page 'Your order has been placed!' is shown (registered customers get a link to their order history).\n2. The cart is empty after the order.\n3. An e-mail with the order number, products, quantities and total is sent to the checkout e-mail (precondition: mail is configured in the environment).\n4. For registered customers the order appears once in Order History with status 'Pending' (store default). Guests have no order history."
+      }
+    ],
+    "team_test_cases": [
+      {
+        "id": "TC_050",
+        "title": "Guest checkout with valid details",
+        "preconditions": "Customer is logged out. Cart has products.",
+        "steps": "1. Open the cart and click Checkout\n2. Select Guest Checkout and click Continue\n3. Enter billing details and email\n4. Select a delivery method\n5. Select a payment method and tick Terms & Conditions\n6. Click Continue to reach the order summary",
+        "test_data": "Name: Sara Ali\nEmail: sara.ali@testmail.com\nAddress 1: 12 Test Street\nCity: Alexandria\nPostcode: 21500\nCountry: Egypt\nRegion: Al Iskandariyah\n(4.0.2.3 default: payment address step is off, so only the shipping address is asked)",
+        "expected": "All steps are accepted and the order summary is displayed."
+      },
+      {
+        "id": "TC_051",
+        "title": "Registered checkout with a saved address",
+        "preconditions": "Customer is logged in and has a saved address. Cart has products.",
+        "steps": "1. Click Checkout\n2. Choose 'I want to use an existing address' for billing\n3. Complete delivery and payment steps",
+        "test_data": "Saved address in address book",
+        "expected": "The saved address is pre-selected and checkout proceeds without retyping it."
+      },
+      {
+        "id": "TC_052",
+        "title": "Mandatory billing fields empty",
+        "preconditions": "Cart has products. Guest checkout selected.",
+        "steps": "1. Leave name, address, city, country and region empty\n2. Click Continue",
+        "test_data": "All billing fields empty",
+        "expected": "Clear error messages are shown for each mandatory field and checkout does not continue."
+      },
+      {
+        "id": "TC_053",
+        "title": "Guest checkout with an invalid email",
+        "preconditions": "Cart has products. Guest checkout selected.",
+        "steps": "1. Fill in billing details with an invalid email\n2. Click Continue",
+        "test_data": "Email: sara.ali@",
+        "expected": "An invalid email error is shown and checkout does not continue."
+      },
+      {
+        "id": "TC_054",
+        "title": "Continue without a delivery method",
+        "preconditions": "Checkout has reached the delivery method step.",
+        "steps": "1. Do not select a delivery method\n2. Click Continue",
+        "test_data": "No delivery method selected",
+        "expected": "An error is shown asking to select a delivery method."
+      },
+      {
+        "id": "TC_055",
+        "title": "Continue without a payment method",
+        "preconditions": "Checkout has reached the payment method step.",
+        "steps": "1. Do not select a payment method\n2. Click Continue",
+        "test_data": "No payment method selected",
+        "expected": "An error is shown asking to select a payment method."
+      },
+      {
+        "id": "TC_056",
+        "title": "Continue without agreeing to Terms & Conditions",
+        "preconditions": "Checkout has reached the payment method step.",
+        "steps": "1. Select a payment method\n2. Leave Terms & Conditions unticked\n3. Click Continue",
+        "test_data": "Terms & Conditions: unchecked",
+        "expected": "A warning that the Terms & Conditions must be agreed is shown and the order cannot be confirmed (precondition: Settings > Option > Checkout Terms = 'Terms & Conditions')."
+      },
+      {
+        "id": "TC_057",
+        "title": "Order summary is correct",
+        "preconditions": "Flat shipping rate is enabled. Cart has two products.",
+        "steps": "1. Complete all checkout steps up to the order summary\n2. Compare the summary with the cart",
+        "test_data": "Cart: 2 x Product A, 1 x Product B\nShipping: flat rate",
+        "expected": "The summary shows the correct products, quantities, shipping cost and a total equal to the sum of items plus shipping (and tax if any)."
+      },
+      {
+        "id": "TC_058",
+        "title": "Success page after confirming an order",
+        "preconditions": "Checkout has reached the order summary.",
+        "steps": "1. Click Confirm Order",
+        "test_data": "Payment: Cash On Delivery",
+        "expected": "A success page with the order confirmation is displayed."
+      },
+      {
+        "id": "TC_059",
+        "title": "Cart is emptied after the order",
+        "preconditions": "An order was just confirmed.",
+        "steps": "1. Open the cart",
+        "test_data": "N/A",
+        "expected": "The cart is empty."
+      },
+      {
+        "id": "TC_060",
+        "title": "Confirmation email is sent",
+        "preconditions": "Order placed in TC_058 with a reachable mailbox. Mail engine = SMTP pointing to the mail catcher built into the Java suite (MailCatcher.java, environment/enable_mail.sql). If the environment cannot send mail, the TC is Blocked, not Failed.",
+        "steps": "1. Place the order (TC_058) with e-mail X\n2. Wait up to 10 seconds\n3. Open the mail catcher inbox (and spam)\n4. Open the e-mail sent to X\n5. Check its content",
+        "test_data": "Email: the same e-mail used in TC_058",
+        "expected": "One e-mail '<Store> - Order <order_id>' is received by the right recipient; it shows the order number, the products and quantities, the total and the store name."
+      },
+      {
+        "id": "TC_061",
+        "title": "New order appears in order history",
+        "preconditions": "Customer was LOGGED IN during checkout and just confirmed an order (a guest order never appears in history).",
+        "steps": "1. Go to My Account > Order History",
+        "test_data": "N/A",
+        "expected": "The new order is listed exactly once with its order ID, date, total and status 'Pending' (default order status of the store)."
+      }
+    ]
+  },
+  {
+    "req_id": "Req_008",
+    "type": "Security",
+    "requirement": "Order history and order details visible only to the owner of the orders.",
+    "user_stories": [
+      {
+        "id": "US_012",
+        "story": "As a customer, I want to view my order history and order details, so that I can track what I bought and its status.",
+        "acceptance_criteria": "1. Order History lists only the logged-in customer's own orders with order ID, customer, number of products, status, total and date.\n2. Order details show products, quantities, prices, totals, shipping address, payment/shipping method and status history.\n3. Changing order_id in the URL to another customer's order shows 'Order could not be found!' and no data of that order.\n4. A visitor who is not logged in is redirected to the login page.\n5. A customer without orders sees 'You have not made any previous orders!'."
+      }
+    ],
+    "team_test_cases": [
+      {
+        "id": "TC_062",
+        "title": "Order history lists only own orders",
+        "preconditions": "Customer A has 2 orders and customer B has 1 order.",
+        "steps": "1. Log in as customer A\n2. Open My Account > Order History\n3. Log out, log in as customer B\n4. Open Order History",
+        "test_data": "Customer A: a.<timestamp>@testmail.com (2 orders)\nCustomer B: b.<timestamp>@testmail.com (1 order)\nOrder IDs are recorded in Actual Result",
+        "expected": "A's history lists only A's 2 order IDs and does NOT contain B's order ID; B's history lists only B's 1 order."
+      },
+      {
+        "id": "TC_063",
+        "title": "View order details",
+        "preconditions": "Customer has at least one order.",
+        "steps": "1. Open Order History\n2. Click View on an order",
+        "test_data": "Order with 2 different products (iPhone x1, MacBook x1)",
+        "expected": "Details match the checkout summary: product names, quantities, unit prices, sub-total, shipping, total, shipping address, status and date."
+      },
+      {
+        "id": "TC_064",
+        "title": "Access another customer's order by URL",
+        "preconditions": "Customer A logged in. Customer B's order ID is known.",
+        "steps": "1. Open one of customer A's orders\n2. Change the order ID in the URL to customer B's order ID\n3. Press Enter",
+        "test_data": "URL: index.php?route=account/order.info&order_id=<B's order id>&customer_token=<A's token>",
+        "expected": "B's order is NOT displayed: the page shows 'Order could not be found!' (no data of B). A's own order still opens. (Not-logged-in access: TC_114; non-existing ID: TC_115)"
+      },
+      {
+        "id": "TC_107",
+        "title": "Customer with no orders",
+        "preconditions": "A newly registered customer with no orders is logged in.",
+        "steps": "1. Click My Account > Order History.",
+        "test_data": "New customer with no orders",
+        "expected": "Message 'You have not made any previous orders!' is shown."
+      },
+      {
+        "id": "TC_114",
+        "title": "Order history requires login",
+        "preconditions": "Customer is logged out.",
+        "steps": "1. Open index.php?route=account/order\n2. Open index.php?route=account/order.info&order_id=1",
+        "test_data": "order_id = 1",
+        "expected": "Both URLs redirect to the login page; no order data is shown."
+      },
+      {
+        "id": "TC_115",
+        "title": "Open a non-existing order ID",
+        "preconditions": "Customer is logged in.",
+        "steps": "1. Open account/order.info with order_id=999999 (keep customer_token)",
+        "test_data": "order_id = 999999",
+        "expected": "'Order could not be found!' (or the not-found page); no data shown."
+      }
+    ]
+  }
+]

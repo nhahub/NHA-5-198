@@ -1,0 +1,18 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Re-run of single test methods (after fixing a test problem). Edit the method names as needed. -->
+<suite name="OpenCart Re-run" verbose="1">
+  <listeners>
+    <listener class-name="opencart.base.ResultsListener"/>
+    <listener class-name="opencart.base.AllureListener"/>
+  </listeners>
+  <test name="Re-run">
+    <classes>
+      <class name="opencart.tests.AdminTests">
+        <methods>
+          <include name="disabledAndDeletedCoupon"/>
+          <include name="deletedAdminUserCannotLogin"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

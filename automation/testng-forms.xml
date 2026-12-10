@@ -3,6 +3,7 @@
 <suite name="OpenCart Field Validation" verbose="1">
   <listeners>
     <listener class-name="opencart.base.ResultsListener"/>
+    <listener class-name="opencart.base.AllureListener"/>
   </listeners>
   <test name="Field validation">
     <classes>

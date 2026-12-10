@@ -3,7 +3,7 @@
 Full test cycle on **OpenCart 4.0.2.3** (storefront + admin panel): static review, manual and automated UI testing
 (Java, Selenium WebDriver, TestNG), API testing (Postman) and database testing (SQL).
 
-| | Cycle_1 (7 + 9 Dec 2026) |
+| | Cycle_1 (7 + 9 Dec 2026, full regression re-run 10 Dec with Allure: same results) |
 |---|---|
 | UI test cases | **397 / 416 passed** (95.4%) |
 | API requests (Postman / Newman, 131 checks) | **26 / 31 passed** (83.9%) |
@@ -13,6 +13,13 @@ Full test cycle on **OpenCart 4.0.2.3** (storefront + admin panel): static revie
 | Defects reported | **19** (1 Critical, 6 Major, 10 Minor, 2 Trivial) |
 
 Every failure is a product defect, logged in the workbook `Bug_Report` sheet and in Jira.
+
+**Extras (10 Dec):**
+- **Allure Report** for the automation: every test named by its TC_ID, linked to its bug, with notes and a screenshot at failure,
+  failure categories (product defect vs. test problem), environment panel. Run `mvn allure:serve` in `automation/`; screenshots in [docs/allure/](docs/allure/).
+- **AI test design evaluated with DeepEval** ([ai-testing/](ai-testing/)): Gemini wrote test cases for 5 requirements, a second
+  Gemini model scored them and ours with DeepEval G-Eval, and the team checked every AI expected result against what OpenCart really does
+  ([human review](ai-testing/outputs/human_review.md)). AI test cases are not part of the 416 executed test cases.
 
 ## Team
 
@@ -34,6 +41,7 @@ automation/          Maven project (open in IntelliJ): Selenium WebDriver + Test
                      all 416 test cases (data-driven where a rule has many values) + DatabaseTests (40 DB checks), built-in mail catcher
 api-testing/         Postman collection + environment, Newman reports
 database-testing/    db_checks.sql (run in phpMyAdmin) - automated by automation/.../db/DatabaseTests.java
+ai-testing/          DeepEval experiment: AI-generated test cases, G-Eval scores (TEAM vs AI), human review
 run_all.sh           Runs the UI + DB suite (mvn test) and the API collection (newman)
 ```
 

@@ -77,11 +77,29 @@ public class AdminPage extends BasePage {
 
     /** Ticks rows in a list and clicks the red Delete button (accepts the browser confirm). */
     public String deleteSelected(String formId, long... ids) {
-        for (long id : ids) setChecked(By.cssSelector("input[name='selected[]'][value='" + id + "']"), true);
+        for (long id : ids) {
+            By box = By.cssSelector("input[name='selected[]'][value='" + id + "']");
+            showPageWith(box);
+            setChecked(box, true);
+        }
         clearAlerts();
         click(By.cssSelector("button.btn-danger[form=" + formId + "]"));
         driver.switchTo().alert().accept();
         return alertTextOrEmpty(6);
+    }
+
+    /**
+     * Admin lists show 10 rows per page. After many test runs the row we need can be on page 2, 3, ...
+     * so open the next pages of the same list until the row is there.
+     */
+    private void showPageWith(By row) {
+        if (!driver.findElements(row).isEmpty()) return;
+        String base = driver.getCurrentUrl().replaceAll("&page=\\d+", "");
+        for (int page = 2; page <= 60; page++) {
+            driver.get(base + "&page=" + page);
+            if (!driver.findElements(row).isEmpty()) return;
+            if (driver.findElements(By.cssSelector("input[name='selected[]']")).isEmpty()) return; // past the last page
+        }
     }
 
     // ---------- products ----------

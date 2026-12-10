@@ -32,6 +32,12 @@
       <artifactId>mysql-connector-j</artifactId>
       <version>8.4.0</version>
     </dependency>
+    <!-- Allure report: this adapter records every TestNG test into target/allure-results -->
+    <dependency>
+      <groupId>io.qameta.allure</groupId>
+      <artifactId>allure-testng</artifactId>
+      <version>2.29.1</version>
+    </dependency>
   </dependencies>
 
   <build>
@@ -45,6 +51,15 @@
             <suiteXmlFile>${suite}</suiteXmlFile>
           </suiteXmlFiles>
           <testFailureIgnore>true</testFailureIgnore>
+        </configuration>
+      </plugin>
+      <!-- Allure report: mvn allure:serve (open in browser) or mvn allure:report (static HTML) -->
+      <plugin>
+        <groupId>io.qameta.allure</groupId>
+        <artifactId>allure-maven</artifactId>
+        <version>3.2.0</version>
+        <configuration>
+          <reportVersion>2.39.0</reportVersion>
         </configuration>
       </plugin>
     </plugins>

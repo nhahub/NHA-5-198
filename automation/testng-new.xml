@@ -3,6 +3,7 @@
 <suite name="OpenCart Extension" verbose="1">
   <listeners>
     <listener class-name="opencart.base.ResultsListener"/>
+    <listener class-name="opencart.base.AllureListener"/>
   </listeners>
   <test name="Extension (TC_117-TC_416)">
     <classes>

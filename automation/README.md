@@ -45,13 +45,15 @@ DB `jdbc:mysql://localhost:3306/opencart` user `root`, empty password.
 | Database checks | right-click `testng-db.xml` → Run | `mvn test -Dsuite=testng-db.xml` |
 | One class | right-click e.g. `CouponTests` → Run | `mvn test -Dtest=CouponTests` |
 | Without a visible browser | | `mvn test -Dheadless=true` |
+| Re-run single tests | right-click `testng-rerun.xml` → Run (edit the method names) | `mvn test -Dsuite=testng-rerun.xml` |
 
-The full run takes about 75 minutes (one fresh Chrome per test case).
+The full run takes about 40-75 minutes (one fresh Chrome per test case; headless is faster).
 
 ## Reports
 
 | File | Content |
 |---|---|
+| **Allure report** | after a run: Maven panel → Plugins → allure → **allure:serve** (or `mvn allure:serve`). Results are in `target/allure-results`; `AllureListener` names tests by TC_ID, links the bug, attaches notes and a failure screenshot, and writes the Environment panel and Categories |
 | `target/surefire-reports/index.html` | TestNG HTML report (pass/fail per test, errors) |
 | `reports/results.json` | per TC_ID: status, actual result observed, screenshot - fills the workbook |
 | `reports/screenshots/` | screenshot of every failed test |
